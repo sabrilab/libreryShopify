@@ -14,6 +14,26 @@
   </div></div>
 </section>
 
+<!-- SECTION : noel — accueil de Noël 2026 (Rafiq, 28/11). Visible quand NOEL.on (data.js), retiré sinon.
+     Les cadres « slot » attendent les photos de la campagne de Noël de Rafiq et Nolwenn. -->
+<section class="noel-home" data-noel hidden aria-labelledby="noel-t">
+  <div class="wrap">
+    <div class="noel-home__head">
+      <span class="noel-home__kick">Noël chez LIBRERY</span>
+      <h2 class="h1" id="noel-t">Un chapitre à <em>offrir</em></h2>
+      <p>Composez votre coffret de Noël, glissez une bougie sous le sapin : dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml.</p>
+    </div>
+    <div class="noel-home__grid">
+      <a class="noel-home__main slot" href="/produit?p=coffret-noel"><span class="slot__note">Photo de la campagne de Noël, à venir</span>
+        <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Vos trois extraits 30 ml, dans leur coffret rouge</b><span class="tlink">Composer mon coffret</span></span></a>
+      <a class="noel-home__tile slot" href="/collection?c=coffrets"><span class="slot__note">Photo de la bougie, à venir</span>
+        <span class="noel-home__cap"><span class="ui">La bougie</span><b><span data-noel-bougie>40&nbsp;€</span></b></span></a>
+      <a class="noel-home__tile noel-home__tile--offre" href="/bibliotheque"><span class="noel-home__flocon" aria-hidden="true"></span>
+        <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
+    </div>
+  </div>
+</section>
+
 <!-- SECTION : product-grid — nouveau chapitre -->
 <section class="block">
   <div class="wrap">

@@ -42,6 +42,7 @@ const SERVICES = [
 const FORMATS = [
   { id: '100', label: '100 ml', price: 170 },
   { id: '30', label: '30 ml', price: 90 },
+  { id: '10', label: '10 ml', price: 40 },   // Noël 2026 (Rafiq, 28/11) : 10 ml sur toutes les références, 40 € (prix à confirmer)
   { id: '2', label: '2 ml', price: 7 }
 ];
 /* Format pas encore en stock : `soon: ['100']` sur le produit (Skin Obsession, retour de Rafiq le 15/10).
@@ -50,6 +51,23 @@ const FORMATS = [
 const SOON_LABEL = 'Disponible le 30 octobre';
 const SOON_SHORT = 'Le 30 octobre';   // sous « 100 ml », dans le sélecteur de format
 const SOON_NOTE = 'Le 100 ml sort le 30 octobre et les précommandes ouvrent très bientôt. En attendant, le 30 ml et l’échantillon 2 ml sont disponibles.';
+// Libellés « bientôt » propres à un format (sinon ceux du 100 ml ci-dessus)
+const SOON_FMT = {
+  '10': { label: 'Disponible en janvier', short: 'En janvier', note: 'Le 10 ml de ce parfum arrive en janvier. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles dès maintenant.' }
+};
+
+/* ---------- Noël 2026 (appel de Rafiq, 28/11) ----------
+   NOEL.on = false éteint tout (flocons, accueil de Noël, 10 ml offert) ; rien d'autre à toucher.
+   10 ml : sur toutes les références ; seuls DIX_ML_DISPO sont en stock, les autres arrivent en janvier
+   (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
+   Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
+const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
+  coffret: 'coffret-noel', bougie: { name: 'La bougie LIBRERY', price: 40 } };
+// À CONFIRMER avec Rafiq : les quatre 10 ml disponibles (provisoire : Skin Obsession + Hot Sand)
+const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
+// Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
+const JUS = { 'sun-ice': '#c8c63a', 'ambert-sunset': '#dd7330', 'mango-wave': '#5b4ea2', 'palmeira': '#8b3a8d', 'hot-sand': '#e2a23c',
+  'tonka-love': '#ece2cc', 'magnetic-flowers': '#efe7d6', 'vanilla-plum': '#eadcc3' };
 
 // Emballage cadeau (Sabri, 29/10) : papier noir et or, ruban de satin LIBRERY, pour un flacon 100 ml ou 30 ml.
 // Shopify : produit « emballage-cadeau » (prix modifiable dans l'admin, il remplace celui-ci), une unité par flacon emballé.
@@ -275,6 +293,22 @@ const PRODUCTS = [
     ]
   },
   {
+    // Coffret de Noël à composer (Rafiq, 28/11) : sleeve rouge, carte « Merry Christmas » ; le client choisit ses 30 ml
+    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml : en attente de fabrication.
+    // PRIX À CONFIRMER avec Rafiq (provisoire : ceux des coffrets 30 ml actuels).
+    handle: 'coffret-noel', name: 'Coffret de Noël', subtitle: 'Vos extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, pick30: true,
+    card: 'discovery-so-ferme', scene: 'discovery-so-ouvert', placeholder: 'Photo du coffret rouge avec son ruban, à venir',
+    gallery: ['discovery-so-ferme', 'discovery-so-ouvert', 'coffret-30ml'],
+    formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
+    soon: ['5x30'],
+    keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
+    tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
+    description: [
+      "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois parfums aujourd’hui, cinq très bientôt.",
+      "Chaque coffret est accompagné de sa carte « Merry Christmas », prêt à être glissé sous le sapin."
+    ]
+  },
+  {
     handle: 'coffret-decouverte-summer-vibes', name: 'Coffret Découverte Summer Vibes', subtitle: 'Les cinq extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, setOf: 'summer-vibes',
     card: 'discovery-sv-ouvert', scene: 'discovery-sv-ferme',
     gallery: ['discovery-sv-ouvert', 'discovery-sv-ferme', 'coffret-30ml', 'camp-coffrets'],
@@ -394,6 +428,10 @@ const STORES = [
   { name: 'ParfuMaria Parfumsalon', address: 'Tinbergenlaan 5', city: '3401 MT IJsselstein', country: 'Pays-Bas', note: 'Sur rendez-vous', lat: 52.0148, lng: 5.0605 },
   { name: 'Oligarch Perfumery', address: '765 Glen Huntly Rd', city: 'Caulfield VIC 3162', country: 'Australie', url: 'https://oligarch.com.au/', lat: -37.8866, lng: 145.0211 }
 ];
+
+/* Noël : le 10 ml « bientôt » sur les parfums hors DIX_ML_DISPO */
+for (const p of PRODUCTS) if (!p.type && !p.formats && !DIX_ML_DISPO.includes(p.handle)) p.soon = (p.soon || []).concat('10');
+if (typeof SOON_FMT !== 'undefined') SOON_FMT['5x30'] = { label: 'Disponible très bientôt', short: 'Bientôt', note: 'Le coffret de cinq 30 ml arrive très bientôt. Le coffret de trois est disponible dès maintenant.' };
 
 /* Produits en pause : retirés des listes, réactivés en supprimant leur `paused: true`. */
 const PAUSED_PRODUCTS = PRODUCTS.filter(p => p.paused);

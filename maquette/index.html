@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=9e485cac">
+<link rel="stylesheet" href="/assets/css/style.css?v=4f7fcd9c">
 <!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -37,6 +37,26 @@
       <button type="button" class="coll-hero__play" data-film>Pause</button>
     </div>
   </div></div>
+</section>
+
+<!-- SECTION : noel — accueil de Noël 2026 (Rafiq, 28/11). Visible quand NOEL.on (data.js), retiré sinon.
+     Les cadres « slot » attendent les photos de la campagne de Noël de Rafiq et Nolwenn. -->
+<section class="noel-home" data-noel hidden aria-labelledby="noel-t">
+  <div class="wrap">
+    <div class="noel-home__head">
+      <span class="noel-home__kick">Noël chez LIBRERY</span>
+      <h2 class="h1" id="noel-t">Un chapitre à <em>offrir</em></h2>
+      <p>Composez votre coffret de Noël, glissez une bougie sous le sapin : dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml.</p>
+    </div>
+    <div class="noel-home__grid">
+      <a class="noel-home__main slot" href="/produit?p=coffret-noel"><span class="slot__note">Photo de la campagne de Noël, à venir</span>
+        <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Vos trois extraits 30 ml, dans leur coffret rouge</b><span class="tlink">Composer mon coffret</span></span></a>
+      <a class="noel-home__tile slot" href="/collection?c=coffrets"><span class="slot__note">Photo de la bougie, à venir</span>
+        <span class="noel-home__cap"><span class="ui">La bougie</span><b><span data-noel-bougie>40&nbsp;€</span></b></span></a>
+      <a class="noel-home__tile noel-home__tile--offre" href="/bibliotheque"><span class="noel-home__flocon" aria-hidden="true"></span>
+        <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
+    </div>
+  </div>
 </section>
 
 <!-- SECTION : product-grid — nouveau chapitre -->
@@ -125,8 +145,8 @@
 <div id="site-footer"></div>
 <script src="/assets/js/logo.js?v=5a17e5f9"></script>
 <script src="/assets/js/imgw.js?v=c25cc69a"></script>
-<script src="/assets/js/data.js?v=37dea790"></script>
+<script src="/assets/js/data.js?v=11c4323f"></script>
 <script src="/assets/js/paiement.js?v=7ab22a53"></script>
-<script src="/assets/js/main.js?v=4192e0e7"></script>
+<script src="/assets/js/main.js?v=e7a0195a"></script>
 </body>
 </html>

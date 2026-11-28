@@ -135,11 +135,15 @@
     if (!items.length) return;
     const essai = [...new Set(lignes.filter(l => l.f === '100' || l.f === '30').map(l => nom(l.h)))];
     // les deux échantillons offerts accompagnent un flacon (100 ml, 30 ml ou coffret de 30 ml), pas une commande d'échantillons
-    const flacon = lignes.some(l => l.f === '100' || l.f === '30' || /^coffret-decouverte-/.test(l.h));
+    const flacon = lignes.some(l => l.f === '100' || l.f === '30' || /^coffret-decouverte-|^coffret-noel/.test(l.h));
+    // Noël : 10 ml offert dès NOEL.seuil € (choisi dans le panier) ; noté sur la commande, préparé avec le colis
+    const montant = lignes.reduce((t, l) => { const f = formatDe(l.h, l.f); return t + (f ? f.price * l.q : 0) + (l.g && !GIFT_WRAP.off ? GIFT_WRAP.price * l.q : 0); }, 0);
+    const noel = typeof NOEL !== 'undefined' && NOEL.on && new Date() <= new Date(NOEL.fin + 'T23:59:59');
     const attributes = {
       'Échantillons offerts': flacon ? (extras.samples || []).filter(Boolean).map(nom).join(', ') : '',
       '2 ml pour essayer': essai.join(', ')
     };
+    if (noel && extras.dix && montant >= NOEL.seuil) attributes['10 ml offert (Noël)'] = nom(extras.dix);
     bouton.disabled = true; const texte = bouton.textContent; bouton.textContent = 'Ouverture de la caisse…';
     try {
       // le panier du site fait foi : on vide le panier Shopify avant d'y mettre ses lignes. Une ligne restée d'une
