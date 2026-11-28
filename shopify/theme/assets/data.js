@@ -63,7 +63,7 @@ const SOON_FMT = {
    Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
 const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
   coffret: 'coffret-noel', bougie: { name: 'La bougie LIBRERY', price: 40 } };
-// À CONFIRMER avec Rafiq : les quatre 10 ml disponibles (provisoire : Skin Obsession + Hot Sand)
+// Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
 // Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
 const JUS = { 'sun-ice': '#c8c63a', 'ambert-sunset': '#dd7330', 'mango-wave': '#5b4ea2', 'palmeira': '#8b3a8d', 'hot-sand': '#e2a23c',
