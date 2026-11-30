@@ -107,7 +107,8 @@
     host.outerHTML = `
       <div class="announce" id="announce">
         <span class="is-on">Un échantillon 2 ml offert avec chaque flacon</span>
-        <span>Livraison offerte dès 100 €</span>
+        <span>Livraison offerte dès 100 €</span>${noel ? `
+        <span>Noël : un 10 ml offert dès ${NOEL.seuil} € d’achat</span>` : ''}
       </div>
       <header class="header" id="header">
         <div class="header__in">
