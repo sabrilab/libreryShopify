@@ -65,10 +65,6 @@ const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
   coffret: 'coffret-noel', bougie: { name: 'La bougie LIBRERY', price: 40 } };
 // Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
-// Étuis (photos de Bola, 28/11) : ivoire titré or pour Skin Obsession, étui de couleur pour les Summer Vibes
-// (Hot Sand jaune, Mango Wave bleu outremer, Palmeira violet froid…) ; c = fond, t = titre. Aperçu du Coffret de Noël.
-const ETUI = { 'hot-sand': { c: '#f1bf1e', t: '#8a6410' }, 'mango-wave': { c: '#27348b', t: '#d9bb82' }, 'palmeira': { c: '#5b3487', t: '#dcc08a' },
-  'sun-ice': { c: '#d8d23c', t: '#6f6a12' }, 'ambert-sunset': { c: '#d9682a', t: '#f6dcae' } };
 // Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
 const JUS = { 'sun-ice': '#c8c63a', 'ambert-sunset': '#dd7330', 'mango-wave': '#5b4ea2', 'palmeira': '#8b3a8d', 'hot-sand': '#e2a23c',
   'tonka-love': '#ece2cc', 'magnetic-flowers': '#efe7d6', 'vanilla-plum': '#eadcc3' };
