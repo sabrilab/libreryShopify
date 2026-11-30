@@ -184,7 +184,7 @@ def construire():
     # 2. scripts
     js = MAQ / 'assets' / 'js'
     bilan = {}
-    for nom in ('logo.js', 'imgw.js', 'paiement.js', 'data.js', 'main.js', 'chevet3d.js', 'chevet-photo.js', 'sillage3d.js', 'coffret3d.js'):
+    for nom in ('logo.js', 'imgw.js', 'paiement.js', 'data.js', 'main.js', 'chevet3d.js', 'chevet-photo.js', 'sillage3d.js'):
         t = (js / nom).read_text(encoding='utf-8')
         if nom == 'main.js':
             for ancien, nouveau, fois in MAIN_JS:
