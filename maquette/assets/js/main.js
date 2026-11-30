@@ -10,12 +10,19 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
+  // sur Shopify, un visiteur hors zone euro voit les prix de la boutique dans sa monnaie (marché International) : on affiche donc cette monnaie
+  const MONNAIE = (window.LIBRERY_SHOP && window.LIBRERY_SHOP.monnaie) || 'EUR';
+  const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: MONNAIE, minimumFractionDigits: n % 1 ? 2 : 0 });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byHandle = h => PRODUCTS.find(p => p.handle === h);
   const formatsOf = p => p.formats || FORMATS;
   const minPrice = p => Math.min(...formatsOf(p).map(f => f.price));
   const isSoon = (p, f) => !!(p.soon && p.soon.includes(f.id));   // format pas encore en stock (data.js : soon)
+  // libellés « bientôt » du format (10 ml : « En janvier » ; par défaut ceux du 100 ml)
+  const soonTxt = f => (typeof SOON_FMT !== 'undefined' && f && SOON_FMT[f.id]) || { label: SOON_LABEL, short: SOON_SHORT, note: SOON_NOTE };
+  // Noël 2026 : flocons, accueil de Noël, 10 ml offert (data.js : NOEL) ; s'éteint seul après NOEL.fin
+  const noel = typeof NOEL !== 'undefined' && NOEL.on && new Date() <= new Date(NOEL.fin + 'T23:59:59');
+  const dixDispo = () => (typeof DIX_ML_DISPO === 'undefined' ? [] : DIX_ML_DISPO).map(byHandle).filter(p => p && formatsOf(p).some(f => f.id === '10' && f.available !== false && !f.absent));
   const FREE_SHIPPING = 100;
   const body = document.body;
   const page = body.dataset.page || '';
@@ -126,7 +133,7 @@
               </div>
               <a href="/preface" ${cur('preface')}>Préface</a>
               <a href="/lexique" ${cur('lexique')}>Lexique</a>
-              <a href="/points-de-vente" ${cur('carte')}>Carte</a>
+              <a href="/points-de-vente" ${cur('carte')}>Carte <span class="nav__aside">(nos points de vente)</span></a>
             </nav>
           </div>
           <a href="/" class="logo" aria-label="LIBRERY, accueil">${LOGO_SVG}</a>
@@ -150,7 +157,7 @@
           </div>
           <a href="/preface">Préface</a>
           <a href="/lexique">Lexique</a>
-          <a href="/points-de-vente">Carte</a>
+          <a href="/points-de-vente">Carte <span class="nav__aside">(nos points de vente)</span></a>
           <a href="/offrir">Offrir</a>
         </nav>
         <div class="drawer__foot"><a href="/services">Services</a><a href="/contact">Contact</a><span>LIBRERY, maison de parfum, Paris</span></div>
@@ -194,7 +201,7 @@
         <div class="wrap nl__in"><div class="nl__box">
           <span class="nl__kick">Lettre de la maison</span>
           <h2 class="nl__t" id="nl-t">10&nbsp;% offerts <em>sur tout le site</em></h2>
-          <p class="nl__p">Inscrivez-vous : votre code de bienvenue arrive aussitôt par e-mail. Puis, avant tout le monde, les nouveaux chapitres de la maison.</p>
+          <p class="nl__p">Inscrivez-vous : votre code de bienvenue s’affiche aussitôt. Puis, avant tout le monde, les nouveaux chapitres de la maison.</p>
           <form class="nl__form" data-news><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" autocomplete="email"><button class="btn">Recevoir mon code</button></form>
           <p class="nl__small">Un code par personne, non cumulable avec le code du Coffret Découverte. Désinscription en un clic.</p>
         </div></div></section>`}
@@ -239,14 +246,16 @@
   const CART_KEY = 'librery-cart-v2', EXTRA_KEY = 'librery-cart-extras';
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   let cart = load(CART_KEY, []);
-  let extras = { samples: (load(EXTRA_KEY, {}).samples || ['', '']) };
+  let extras = { samples: (load(EXTRA_KEY, {}).samples || ['', '']), dix: load(EXTRA_KEY, {}).dix || '' };
   const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} renderCart(); };
   const saveExtras = () => { try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extras)); } catch (e) {} };
 
-  function addToCart(handle, fmtId, sel) {
-    const key = sel ? sel.join(',') : '';
-    const line = cart.find(l => l.h === handle && l.f === fmtId && (l.sel || []).join(',') === key);
-    if (line) line.q += 1; else cart.push(sel ? { h: handle, f: fmtId, q: 1, sel } : { h: handle, f: fmtId, q: 1 });
+  // emballage cadeau : proposé pour un flacon 100 ml ou 30 ml (pas un coffret, pas un 2 ml), sauf s'il manque dans la boutique
+  const giftable = (p, fid) => !GIFT_WRAP.off && p && !p.type && GIFT_WRAP.formats.includes(fid);
+  function addToCart(handle, fmtId, sel, gift) {
+    const key = sel ? sel.join(',') : '', g = gift && giftable(byHandle(handle), fmtId) ? 1 : 0;
+    const line = cart.find(l => l.h === handle && l.f === fmtId && (l.sel || []).join(',') === key && (l.g || 0) === g);
+    if (line) line.q += 1; else cart.push({ h: handle, f: fmtId, q: 1, ...(sel ? { sel } : {}), ...(g ? { g } : {}) });
     saveCart(); openCart();
   }
   function renderCartShell() {
@@ -271,7 +280,8 @@
     const items = cart.map((l, ci) => {
       const p = byHandle(l.h); if (!p) return null;
       const f = formatsOf(p).find(x => x.id === l.f) || formatsOf(p)[0];
-      return { ...l, ci, p, fmt: f, total: f.price * l.q };
+      const g = l.g && giftable(p, f.id) ? 1 : 0;   // une unité d'emballage par flacon de la ligne
+      return { ...l, ci, p, fmt: f, g, total: (f.price + g * GIFT_WRAP.price) * l.q };
     }).filter(Boolean);
     const total = items.reduce((s, i) => s + i.total, 0);
     $$('[data-cart-count]').forEach(el => el.textContent = items.reduce((s, i) => s + i.q, 0));
@@ -281,8 +291,13 @@
     $('#cart-ship').innerHTML = (left > 0 ? `Encore ${eur(left)} pour la livraison offerte` : 'Livraison offerte')
       + `<div class="bar"><span style="width:${Math.min(100, total / FREE_SHIPPING * 100)}%"></span></div>`;
 
+    // les deux échantillons offerts accompagnent un flacon (100 ml, 30 ml ou coffret de 30 ml), pas une commande d'échantillons
+    const flacon = items.some(i => ['100', '30'].includes(i.f) || byHandle(i.h)?.setOf || byHandle(i.h)?.pick30);
+    // Noël : un 10 ml offert, au choix parmi ceux en stock, dès NOEL.seuil € d'achat
+    const dixOk = noel ? dixDispo() : [], dixLeft = noel ? Math.max(0, NOEL.seuil - total) : 0;
+    if (noel && !dixLeft && dixOk.length && !dixOk.some(p => p.handle === extras.dix)) { extras.dix = dixOk[0].handle; saveExtras(); }
     // échantillons présélectionnés parmi les parfums absents du panier
-    if (items.length && !extras.samples.every(Boolean)) {
+    if (flacon && !extras.samples.every(Boolean)) {
       const inCart = items.map(i => i.h);
       const pool = PRODUCTS.filter(p => !p.type && !inCart.includes(p.handle)).sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
       extras.samples = extras.samples.map((v, k) => v || (pool[k] ? pool[k].handle : ''));
@@ -292,13 +307,14 @@
     const perfumes = PRODUCTS.filter(p => !p.type);
     const opt = v => perfumes.map(p => `<option value="${p.handle}" ${v === p.handle ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
     // vignette 72 × 90 au nombre d'or : le packshot du format choisi (30 ml, version du coffret)
-    const thumb = (p, f) => packPic(f === '30' && p.pack30 ? p.pack30 : (p.fmtImages && p.fmtImages[f] || [])[0] || p.pack || p.card, '', '72px', '', true);
+    const thumb = (p, f) => packPic((f === '30' || f === '10') && p.pack30 ? p.pack30 : (p.fmtImages && p.fmtImages[f] || [])[0] || p.pack || p.card, '', '72px', '', true);
 
     $('#cart-items').innerHTML = items.length ? items.map(i => `
       <div class="line">
         <span class="line__img">${thumb(i.p, i.fmt.id)}</span>
         <div><div class="line__name">${nm(i.p.name)}</div><div class="line__var">${esc(i.fmt.label)}</div>
           ${i.sel ? `<div class="line__sel">${i.sel.map(h => esc(byHandle(h)?.name || h)).join(', ')}</div>` : ''}
+          ${giftable(i.p, i.fmt.id) ? `<label class="line__gift"><input type="checkbox" data-gift="${i.ci}"${i.g ? ' checked' : ''}><span>Emballage cadeau, +${eur(GIFT_WRAP.price)}${i.q > 1 ? ' par flacon' : ''}</span></label>` : ''}
           <div class="qty"><button data-q="-1" data-i="${i.ci}" aria-label="Retirer un">−</button><span>${i.q}</span><button data-q="1" data-i="${i.ci}" aria-label="Ajouter un">+</button></div></div>
         <div class="line__right"><span>${eur(i.total)}</span><button data-rm="${i.ci}">Retirer</button></div>
       </div>`).join('') + tryFirst.map(p => `
@@ -307,20 +323,26 @@
         <div><div class="line__name">${nm(p.name)}, 2 ml</div><div class="line__var">Pour l’essayer avant d’ouvrir le flacon</div></div>
         <div class="line__right"><span>Offert</span></div>
       </div>`).join('') + `
-      <div class="cart__opts">
+      <div class="cart__opts">${flacon ? `
         <div class="cart__opt"><span class="ui">Vos deux échantillons offerts (modifiables)</span>
-          <div class="cart__selects"><select data-sample="0" aria-label="Premier échantillon">${opt(extras.samples[0])}</select><select data-sample="1" aria-label="Second échantillon">${opt(extras.samples[1])}</select></div></div>
+          <div class="cart__selects"><select data-sample="0" aria-label="Premier échantillon">${opt(extras.samples[0])}</select><select data-sample="1" aria-label="Second échantillon">${opt(extras.samples[1])}</select></div></div>` : `
+        <p class="pdp__small">Deux échantillons offerts, au choix, avec chaque flacon 100&nbsp;ml ou 30&nbsp;ml.</p>`}
+        ${noel && dixOk.length ? (dixLeft ? `<p class="cart__noel">Plus que ${eur(dixLeft)} pour recevoir un 10&nbsp;ml offert, le cadeau de Noël de la maison.</p>` : `
+        <div class="cart__opt cart__opt--noel"><span class="ui">Votre 10 ml offert pour Noël</span>
+          <div class="cart__selects"><select data-dix aria-label="10 ml offert">${dixOk.map(p => `<option value="${p.handle}" ${extras.dix === p.handle ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div></div>`) : ''}
       </div>`
       : `<div class="cart__empty"><p>Votre panier est vide.</p><a class="btn btn--line" href="/bibliotheque">Voir les parfums</a>
           <p class="pdp__small" style="margin-top:24px">Vous hésitez ? <a class="tlink" href="/portrait-olfactif">Portrait olfactif</a></p></div>`;
     $('#cart-foot').innerHTML = items.length ? `
       <div class="cart__total"><span>Sous-total</span><span>${eur(total)}</span></div>
-      <small>Taxes incluses · paiement en 3 fois possible · retours offerts sous 30 jours</small>
+      <small>Taxes incluses · retours offerts sous 30 jours</small>
       <button class="btn btn--block" data-toast="Le paiement sera celui de Shopify">Commander</button>` : '';
 
     $$('#cart-items [data-q]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; cart[i].q += +b.dataset.q; if (cart[i].q < 1) cart.splice(i, 1); saveCart(); }));
+    $$('#cart-items [data-gift]').forEach(c => c.addEventListener('change', () => { const l = cart[+c.dataset.gift]; if (c.checked) l.g = 1; else delete l.g; saveCart(); }));
     $$('#cart-items [data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); saveCart(); }));
     $$('#cart-items [data-sample]').forEach(el => el.addEventListener('change', () => { extras.samples[+el.dataset.sample] = el.value; saveExtras(); }));
+    $('#cart-items [data-dix]')?.addEventListener('change', e => { extras.dix = e.target.value; saveExtras(); });
     bindToasts($('#cart-foot'));
   }
 
@@ -343,8 +365,8 @@
       ? `<video class="card__scene" src="${p.video}" poster="${src(p.scene)}" muted loop playsinline preload="none"></video>`
       : p.scene ? packPic(p.scene, '', S_CARD, 'card__scene') : '';
     const prices = isPerfume
-      ? `<span class="card__fmts"><span>${f[0].label} — ${isSoon(p, f[0]) ? SOON_LABEL.toLowerCase() : eur(f[0].price)}</span>${f30 && p.pack30 ? `<span class="card__f30" data-f30>${f30.label} — ${eur(f30.price)}</span>` : ''}</span>`
-      : `<span class="card__meta">${esc(p.subtitle || p.type)} — dès ${eur(minPrice(p))}</span>`;
+      ? `<span class="card__fmts"><span>${f[0].label} — ${isSoon(p, f[0]) ? soonTxt(f[0]).label.toLowerCase() : eur(f[0].price)}</span>${f30 && p.pack30 ? `<span class="card__f30" data-f30>${f30.label} — ${eur(f30.price)}</span>` : ''}</span>`
+      : `<span class="card__meta">${esc(p.subtitle || p.type)} — ${formatsOf(p).length > 1 ? 'dès ' : ''}${eur(minPrice(p))}</span>`;
     return `
       <a class="card" href="/produit?p=${p.handle}">
         <div class="card__media">
@@ -596,12 +618,32 @@
   /* ================================================================== */
   /* Pages                                                              */
   /* ================================================================== */
+  /* Noël : classe « noel » (flocons sur les boutons, accents rouges) et neige légère sur toutes les pages */
+  function initNoel() {
+    $$('[data-noel]').forEach(el => { if (!noel) el.remove(); else el.hidden = false; });
+    if (!noel) return;
+    body.classList.add('noel');
+    $$('[data-noel-seuil]').forEach(el => { el.textContent = eur(NOEL.seuil); });
+    $$('[data-noel-bougie]').forEach(el => { el.textContent = eur(NOEL.bougie.price); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const neige = document.createElement('div'); neige.className = 'neige'; neige.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 800 ? 14 : 26;
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('i'), t = 9 + Math.random() * 12;
+      f.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;--t:${t.toFixed(1)}s;--d:-${(Math.random() * t).toFixed(1)}s;--s:${(0.5 + Math.random() * 0.9).toFixed(2)};--x:${(Math.random() * 60 - 30).toFixed(0)}px;--o:${(0.35 + Math.random() * 0.5).toFixed(2)}`;
+      neige.appendChild(f);
+    }
+    body.appendChild(neige);
+  }
+
   function initHome() {
     const so = $('#so-grid'), sv = $('#sv-grid'); if (!so) return;
-    so.innerHTML = PRODUCTS.filter(p => p.collection === 'skin-obsession').map(card).join('');
+    // le coffret Skin Obsession suit les trois parfums, pour qu'on le trouve dès l'accueil (Sabri, 28/10)
+    so.innerHTML = PRODUCTS.filter(p => p.collection === 'skin-obsession' || p.setOf === 'skin-obsession').map(card).join('');
     const svp = PRODUCTS.filter(p => p.collection === 'summer-vibes').map(card);
     sv.innerHTML = svp.slice(0, 3).join('') + wideTile('summer-vibes', 'hero-summer') + svp.slice(3).join('') + trialTile() + quizTile();
     $$('[data-mosaic]').forEach(el => { el.innerHTML = mosaic(el.dataset.mosaic); });
+    if (GIFT_WRAP.off) $('#emballage-cadeau')?.remove(); else $$('[data-gift-price]').forEach(el => { el.textContent = eur(GIFT_WRAP.price); });
     const sh = $('#shelf');
     if (sh) sh.innerHTML = SHELF.map(m => { const p = byHandle(m.h); return `<a class="shelf__item" href="/produit?p=${m.h}"><figure>${pic(m.img, m.t, '(max-width: 800px) 62vw, 22vw')}</figure>
         <span class="fig">${esc(m.t)}</span><span class="shelf__name">${nm(p.name)}</span></a>`; }).join('');
@@ -1802,13 +1844,18 @@
     const fmts = formatsOf(p); let current = fmts[0];
     const defFmt = p.fmtImages ? fmts[0].id : '100';   // packshot montré au chargement
     const isPerfume = !p.type; let picks = [];
+    // coffret à composer : nombre de parfums du format choisi (Coffret de Noël : 3 ou 5) ; pick30 = parmi les 30 ml en stock
+    const nB = () => current.builder || p.builder || 0, hasB = !!(p.builder || fmts.some(f => f.builder));
+    const pool = p.pick30 ? PRODUCTS.filter(x => !x.type && formatsOf(x).some(f => f.id === '30' && !isSoon(x, f) && f.available !== false && !f.absent)) : PRODUCTS.filter(x => !x.type);
+    const dix = isPerfume && fmts.some(f => f.id === '10') && !(p.fmtImages && p.fmtImages['10']);
     document.title = `${p.name} — LIBRERY`;
     const sample = fmts.find(f => f.id === '2');
     const perfumes = PRODUCTS.filter(x => !x.type);
     const related = PRODUCTS.filter(x => x.handle !== p.handle && x.collection === p.collection).concat(PRODUCTS.filter(x => x.collection !== p.collection && !x.type)).slice(0, 3);
     const acc = (t, c) => `<div class="acc"><button type="button" aria-expanded="false">${t}</button><div class="acc__panel">${c}</div></div>`;
-    const stLabel = () => isSoon(p, current) ? SOON_SHORT : `Ajouter — <span id="st-price">${eur(current.price)}</span>`;
-    const cta = () => isSoon(p, current) ? `${current.label} — ${SOON_LABEL.toLowerCase()}` : p.builder && picks.length < p.builder ? `Choisissez encore ${p.builder - picks.length} parfum${p.builder - picks.length > 1 ? 's' : ''}` : `Ajouter au panier — ${eur(current.price)}`;
+    const withGift = () => current.price + ($('#gift-cb')?.checked && giftable(p, current.id) ? GIFT_WRAP.price : 0);
+    const stLabel = () => isSoon(p, current) ? soonTxt(current).short : `Ajouter — <span id="st-price">${eur(withGift())}</span>`;
+    const cta = () => isSoon(p, current) ? `${current.label} — ${soonTxt(current).label.toLowerCase()}` : nB() && picks.length < nB() ? `Choisissez encore ${nB() - picks.length} parfum${nB() - picks.length > 1 ? 's' : ''}` : `Ajouter au panier — ${eur(withGift())}`;
     const story = p.description.slice(0, 2), more = p.description.slice(2);
     // une seule pyramide : si la « lecture des matières » (catalogue) existe, elle fait foi
     const notes = p.materials ? p.materials.list : p.notes;
@@ -1816,7 +1863,7 @@
     root.innerHTML = `
       <section class="pdp">
         <div class="pdp__media">
-          <div class="pdp__gallery" id="gallery">${p.gallery.map((g, i) => {
+          <div class="pdp__gallery" id="gallery">${dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
             // ordinateur : une image par ligne, pleine colonne ; mobile : galerie à glisser
             // un seul packshot à la fois : celui du format choisi (le 30 ml n'apparaît qu'au clic sur « 30 ml »)
             const fmt = g === p.pack ? '100' : g === p.pack30 ? '30' : (p.fmtImages && Object.keys(p.fmtImages).find(k => p.fmtImages[k].includes(g))) || '';
@@ -1832,14 +1879,17 @@
           ${p.keyNotes && isPerfume ? `<p class="pdp__notes-line">${esc(p.keyNotes.replace(/ · /g, ', '))}</p>` : ''}
           ${p.families && isPerfume ? `<p class="pdp__fams">Famille ${p.families.map(f => `<a href="/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join(' · ')}</p>` : ''}
           <p class="pdp__desc">${p.tagline}</p>
-          ${fmts.length > 1 ? `<div class="sizes" id="sizes">${fmts.map((f, i) => `<button type="button" data-f="${f.id}" class="${i ? '' : 'is-active'}">${f.label}<small>${isSoon(p, f) ? SOON_SHORT : eur(f.price)}</small></button>`).join('')}</div>` : ''}
-          ${p.builder ? `<div class="builder"><div class="builder__head"><span>Vos parfums</span><b id="b-count">0 / ${p.builder}</b></div>
-            <div class="builder__grid">${perfumes.map(x => `<button type="button" class="builder__item" data-h="${x.handle}"><span class="builder__thumb">${packPic(x.pack, '', '(max-width: 800px) 30vw, 9vw', '', true)}</span><span>${esc(x.name)}</span></button>`).join('')}</div></div>` : ''}
-          <button class="btn btn--block" id="add" ${p.builder || isSoon(p, current) ? 'disabled' : ''}>${cta()}</button>
-          ${p.soon ? `<p class="pdp__soon" id="soon"${isSoon(p, current) ? '' : ' hidden'}>${esc(SOON_NOTE)}</p>` : ''}
+          ${fmts.length > 1 ? `<div class="sizes" id="sizes">${fmts.map((f, i) => `<button type="button" data-f="${f.id}" class="${i ? '' : 'is-active'}">${f.label}<small>${isSoon(p, f) ? soonTxt(f).short : eur(f.price)}</small></button>`).join('')}</div>` : ''}
+          ${hasB ? `<div class="builder"><div class="builder__head"><span>Vos parfums${p.pick30 ? ' en 30 ml' : ''}</span><b id="b-count">0 / ${nB()}</b></div>
+            <div class="builder__grid">${pool.map(x => `<button type="button" class="builder__item" data-h="${x.handle}"><span class="builder__thumb">${packPic(p.pick30 && x.pack30 ? x.pack30 : x.pack, '', '(max-width: 800px) 30vw, 9vw', '', true)}</span><span>${esc(x.name)}</span></button>`).join('')}</div></div>` : ''}
+          ${isPerfume && !GIFT_WRAP.off && fmts.some(f => giftable(p, f.id)) ? `<label class="pdp__gift" id="gift"${giftable(p, current.id) ? '' : ' hidden'}>
+            <input type="checkbox" id="gift-cb"><span class="pdp__gift-img"><img src="${GIFT_WRAP.image}" alt="" width="56" height="70" loading="lazy"></span>
+            <span><b>Emballage cadeau, +${eur(GIFT_WRAP.price)}</b><small>Papier noir et or, ruban de satin LIBRERY, noué à la main à Paris.</small></span></label>` : ''}
+          <button class="btn btn--block" id="add" ${hasB || isSoon(p, current) ? 'disabled' : ''}>${cta()}</button>
+          ${p.soon ? `<p class="pdp__soon" id="soon"${isSoon(p, current) ? '' : ' hidden'}>${esc(soonTxt(current).note)}</p>` : ''}
           ${isPerfume && sample ? `<button type="button" class="tlink pdp__try" id="try">Essayer d’abord : échantillon 2 ml, ${eur(sample.price)}</button>` : ''}
-          <p class="pdp__small">${isPerfume ? `<b>Essayez-le avant de l’ouvrir.</b> Un 2 ml de ${esc(p.name)} accompagne chaque flacon ; s’il ne vous ressemble pas, renvoyez le flacon scellé, le retour est offert.` : p.handle === 'coffret-collection' ? `<b>Une collection entière.</b> Chaque parfum de la collection en extrait 30 ml, réunis dans un même coffret.` : `<b>Valeur recréditée.</b> Un code de la valeur du coffret vous est envoyé, à usage unique et valable 30 jours sur un flacon 100 ml, non cumulable avec un autre code.`}</p>
-          <p class="pdp__small">Expédié sous 24 h ouvrées depuis Paris, livré ${eta()}. Deux échantillons offerts.</p>
+          <p class="pdp__small">${isPerfume ? `<b>Essayez-le avant de l’ouvrir.</b> Un 2 ml de ${esc(p.name)} accompagne chaque flacon ; s’il ne vous ressemble pas, renvoyez le flacon scellé, le retour est offert.` : p.setOf ? `<b>Une collection entière.</b> Chaque parfum de la collection en extrait 30 ml, réunis dans un même coffret.` : p.pick30 ? `<b>Composé par vous.</b> Choisissez vos extraits parmi les 30 ml disponibles ; le coffret rouge et sa carte « Merry Christmas » les accompagnent.` : `<b>Valeur recréditée.</b> Après votre commande, saisissez le code <b>COFFRET40</b> au paiement d’un flacon 100 ml : 40&nbsp;€ déduits, une fois, pendant 30 jours, non cumulable avec un autre code.`}</p>
+          <p class="pdp__small">Expédié sous 24 h ouvrées depuis Paris, livré ${eta()}. Deux échantillons offerts avec chaque flacon.</p>
           ${perf ? `<p class="pdp__by">Composé par <a href="#parfumeur">${esc(perf.name)}</a></p>` : ''}
           <div class="accordion">
             ${notes ? acc('Notes', `<dl class="notes-dl"><div><dt>Tête</dt><dd>${notes.tete}</dd></div><div><dt>Cœur</dt><dd>${notes.coeur}</dd></div><div><dt>Fond</dt><dd>${notes.fond}</dd></div></dl>`) : ''}
@@ -1903,25 +1953,31 @@
       current = fmts.find(f => f.id === id) || current;
       $$('#sizes button').forEach(x => x.classList.toggle('is-active', x.dataset.f === current.id));
       $('#add').textContent = cta(); $('#st-var').textContent = current.label; $('#st-add').innerHTML = stLabel();
-      if (p.soon) { const soon = isSoon(p, current); $('#add').disabled = soon; $('#st-add').disabled = soon; $('#soon').hidden = !soon; }
-      showPack(p.fmtImages ? current.id : current.id === '30' ? '30' : '100');
+      if (hasB) { picks = picks.slice(0, nB()); syncPicks(); }
+      if (p.soon) { const soon = isSoon(p, current); $('#add').disabled = soon || (hasB && picks.length < nB()); $('#st-add').disabled = soon; $('#soon').hidden = !soon; $('#soon').textContent = soonTxt(current).note; }
+      showPack(p.fmtImages ? current.id : ['30', '10'].includes(current.id) ? current.id : '100');
+      if ($('#gift')) $('#gift').hidden = !giftable(p, current.id);
     };
+    $('#gift-cb')?.addEventListener('change', () => { $('#add').textContent = cta(); $('#st-add').innerHTML = stLabel(); });
     $$('#sizes button').forEach(b => b.addEventListener('click', () => setFormat(b.dataset.f)));
     const add = () => {
       if (isSoon(p, current)) return;
-      if (p.builder) { if (picks.length !== p.builder) { $('.builder').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(`Choisissez ${p.builder} parfums`); } return addToCart(p.handle, current.id, [...picks]); }
-      addToCart(p.handle, current.id);
+      if (hasB) { if (picks.length !== nB()) { $('.builder').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(`Choisissez ${nB()} parfums`); } return addToCart(p.handle, current.id, [...picks]); }
+      addToCart(p.handle, current.id, undefined, $('#gift-cb')?.checked);
     };
     $('#add').addEventListener('click', add); $('#st-add').addEventListener('click', add);
     $('#try')?.addEventListener('click', () => { setFormat('2'); addToCart(p.handle, '2'); });
     $('#more-btn')?.addEventListener('click', e => { $('#more').hidden = false; e.target.remove(); });
 
-    if (p.builder) $$('.builder__item').forEach(b => b.addEventListener('click', () => {
-      const h = b.dataset.h, i = picks.indexOf(h);
-      if (i > -1) picks.splice(i, 1); else if (picks.length < p.builder) picks.push(h); else return toast(`Votre coffret compte déjà ${p.builder} parfums`);
+    function syncPicks() {
       $$('.builder__item').forEach(x => x.classList.toggle('is-on', picks.includes(x.dataset.h)));
-      $('#b-count').textContent = `${picks.length} / ${p.builder}`;
-      $('#add').disabled = picks.length < p.builder; $('#add').textContent = cta();
+      $('#b-count').textContent = `${picks.length} / ${nB()}`;
+      $('#add').disabled = picks.length < nB() || isSoon(p, current); $('#add').textContent = cta();
+    }
+    if (hasB) $$('.builder__item').forEach(b => b.addEventListener('click', () => {
+      const h = b.dataset.h, i = picks.indexOf(h);
+      if (i > -1) picks.splice(i, 1); else if (picks.length < nB()) picks.push(h); else return toast(`Votre coffret compte déjà ${nB()} parfums`);
+      syncPicks();
     }));
 
     // compteur de la galerie (mobile)
@@ -1944,13 +2000,15 @@
     let filter = 'all', q = '';
     const countries = ['France', ...[...new Set(STORES.map(s => s.country).filter(c => c !== 'France'))].sort((a, b) => a.localeCompare(b, 'fr'))];
     $('#stores-tabs').innerHTML = `<button data-c="all" class="is-active">Tous</button>` + countries.map(c => `<button data-c="${c}">${c}</button>`).join('');
-    let map, markers = [];
+    let map, markers = [], icon;
+    // un repère seulement pour une boutique physique dont la position est connue (null garde l'alignement avec STORES)
+    const placed = s => !s.online && isFinite(s.lat) && isFinite(s.lng);
+    const pin = s => placed(s) ? L.marker([s.lat, s.lng], { icon }).bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.address)}<br>${esc(s.city)}, ${esc(s.country)}`) : null;
     if (window.L) {
       map = L.map('map', { scrollWheelZoom: false }).setView([47.5, 4.5], 5);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19, className: 'librery-tiles' }).addTo(map);
-      const icon = L.divIcon({ className: '', html: '<div class="librery-pin"></div>', iconSize: [12, 12], iconAnchor: [6, 6] });
-      // une boutique en ligne n'a pas de repère (null garde l'alignement avec STORES)
-      markers = STORES.map(s => s.online ? null : L.marker([s.lat, s.lng], { icon }).addTo(map).bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.address)}<br>${esc(s.city)}, ${esc(s.country)}`));
+      icon = L.divIcon({ className: '', html: '<div class="librery-pin"></div>', iconSize: [12, 12], iconAnchor: [6, 6] });
+      markers = STORES.map(pin);
     }
     const render = () => {
       const items = STORES.map((s, i) => ({ s, i })).filter(({ s }) => (filter === 'all' || s.country === filter) && (!q || (s.name + ' ' + s.address + ' ' + s.city + ' ' + s.country).toLowerCase().includes(q)));
@@ -1958,20 +2016,22 @@
         <div class="store" data-i="${i}" role="button" tabindex="0">
           <div class="store__name">${esc(s.name)}</div>
           <div class="store__addr">${s.online ? `Boutique en ligne, ${esc(s.country)}` : `${esc(s.address)}, ${esc(s.city)}, ${esc(s.country)}`}${s.note ? ` · ${esc(s.note)}` : ''}</div>
-          <div class="store__links">${s.phone ? `<a href="tel:${s.phone.replace(/\s/g, '')}">${esc(s.phone)}</a>` : ''}${s.url ? `<a href="${s.url}" target="_blank" rel="noopener">Site</a>` : ''}${s.online ? '' : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.address + ' ' + s.city)}" target="_blank" rel="noopener">Itinéraire</a>`}</div>
+          <div class="store__links">${s.url ? `<a href="${s.url}" target="_blank" rel="noopener">Site</a>` : ''}${s.online ? '' : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.address + ' ' + s.city)}" target="_blank" rel="noopener">Itinéraire</a>`}</div>
         </div>`).join('') : '<p class="store muted">Aucune adresse ne correspond.</p>';
       $('#stores-count').textContent = items.length + ' adresses';
       markers.forEach((m, i) => { if (map && m) items.some(x => x.i === i) ? m.addTo(map) : m.remove(); });
-      const placed = items.filter(({ s }) => !s.online);
-      if (map && placed.length) { const f = placed.filter(({ s }) => s.lng > -30 && s.lng < 60); map.fitBounds(L.latLngBounds((f.length ? f : placed).map(({ s }) => [s.lat, s.lng])), { padding: [50, 50], maxZoom: 13 }); }
+      const onMap = items.filter(({ s }) => placed(s));
+      if (map && onMap.length) { const f = onMap.filter(({ s }) => s.lng > -30 && s.lng < 60); map.fitBounds(L.latLngBounds((f.length ? f : onMap).map(({ s }) => [s.lat, s.lng])), { padding: [50, 50], maxZoom: 13 }); }
       $$('.store[data-i]', list).forEach(el => {
-        const go = () => { $$('.store', list).forEach(x => x.classList.remove('is-active')); el.classList.add('is-active'); const s = STORES[+el.dataset.i]; if (s.online) { if (s.url) window.open(s.url, '_blank', 'noopener'); return; } if (map) { map.flyTo([s.lat, s.lng], 15, { duration: .6 }); markers[+el.dataset.i].openPopup(); } };
+        const go = () => { $$('.store', list).forEach(x => x.classList.remove('is-active')); el.classList.add('is-active'); const s = STORES[+el.dataset.i]; if (s.online) { if (s.url) window.open(s.url, '_blank', 'noopener'); return; } if (map && markers[+el.dataset.i]) { map.flyTo([s.lat, s.lng], 15, { duration: .6 }); markers[+el.dataset.i].openPopup(); } };
         el.addEventListener('click', e => { if (!e.target.closest('a')) go(); }); el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
       });
     };
     $$('#stores-tabs button').forEach(b => b.addEventListener('click', () => { filter = b.dataset.c; $$('#stores-tabs button').forEach(x => x.classList.toggle('is-active', x === b)); render(); }));
     $('#stores-q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
     render();
+    // boutique sans position (ajoutée dans l'admin Shopify) : placée d'après son adresse, puis la carte est redessinée
+    if (map && window.LIBRERY_GEO) window.LIBRERY_GEO().then(found => { if (!found) return; markers.forEach(m => m && m.remove()); markers = STORES.map(pin); render(); });
   }
 
   function initQuiz() {
@@ -2045,7 +2105,7 @@
   initCollection();            // avant l'en-tête : fixe le titre courant
   renderHeader(); renderFooter(); renderCartShell();
   $('#open-cart')?.addEventListener('click', openCart);
-  initLoader(); initHero(); initHome(); initEntete(); initFlip(); filmControl(document); initLibrary(); initProduct(); initStores(); initQuiz(); initGifts(); initFamilies(); initLexClock(); initContact();
+  initNoel(); initLoader(); initHero(); initHome(); initEntete(); initFlip(); filmControl(document); initLibrary(); initProduct(); initStores(); initQuiz(); initGifts(); initFamilies(); initLexClock(); initContact();
   initLecteur();               // après les pages : tous les liens vers le catalogue existent
   renderCart(); bindToasts(); bindCards(); accordions(); newsletters(); balanceGrids();
   initEdito();                 // en dernier : toutes les images éditoriales sont rendues

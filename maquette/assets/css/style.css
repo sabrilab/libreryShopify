@@ -80,6 +80,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .nav > a, .has-sub > a, .utils a, .utils button { padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .15s; white-space: nowrap; }
 .utils button { font: inherit; letter-spacing: .08em; text-transform: uppercase; }
 .nav > a:hover, .nav a[aria-current], .has-sub:hover > a, .utils a:hover, .utils button:hover { border-color: currentColor; }
+.nav__aside { text-transform: none; letter-spacing: .02em; opacity: .7; }
+.drawer nav > a .nav__aside { margin: 0 auto 0 .45em; font-family: var(--sans); font-size: 14px; opacity: .6; }
 .logo { display: block; line-height: 0; }
 .logo svg { height: 22px; width: auto; display: block; }
 .menu-btn { display: none; font-family: var(--sans); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
@@ -216,6 +218,8 @@ input, textarea, select { font: inherit; color: inherit; }
 
 /* ---------- Cartes produit ---------- */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 20px; }
+/* accueil, Skin Obsession : les trois parfums et leur coffret sur une rangée de quatre (ordinateur) */
+@media (min-width: 801px) { .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .card { display: block; }
 .card__media { position: relative; aspect-ratio: 4 / 5; background: var(--studio); overflow: hidden; }
 .card__media img, .card__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -770,7 +774,8 @@ span.ed-r { display: block; }
 .store__links { display: flex; gap: 16px; margin-top: 8px; font-family: var(--sans); font-size: 12px; }
 .store__links a { text-decoration: underline; text-underline-offset: 3px; }
 .stores__map { position: relative; }
-#map { position: absolute; inset: 0; background: var(--paper-2); }
+/* la carte garde ses calques (Leaflet : 400 à 1000) pour elle : le menu (90) passe au-dessus */
+#map { position: absolute; inset: 0; z-index: 0; isolation: isolate; background: var(--paper-2); }
 .leaflet-container { font-family: var(--sans) !important; }
 .librery-tiles { filter: grayscale(1) sepia(.2) contrast(.92) brightness(1.04); }
 .librery-pin { width: 12px; height: 12px; background: var(--ink); border: 2px solid var(--paper); border-radius: 50%; }
@@ -1097,3 +1102,85 @@ html.lecteur-ouvert { overflow: hidden; scrollbar-gutter: stable; }
   .nl__form input { flex: none; background: #fff; border: 1px solid var(--ink); }
   .nl__form .btn { width: 100%; }
 }
+
+/* Emballage cadeau (29/10) : encart de l'accueil (bandeau comme la lettre de la maison), case sur la fiche et dans le panier */
+.gift { position: relative; background: #f1ece4; overflow: hidden; }
+.gift__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.gift__in { position: relative; min-height: clamp(480px, 40vw, 640px); display: flex; align-items: center; }
+.gift__txt { width: min(440px, 38%); padding: 72px 0; }
+.gift__kick { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+.gift__t { font-family: var(--serif-d); font-weight: 400; font-size: clamp(38px, 3.6vw, 56px); line-height: 1.04; letter-spacing: -.01em; margin: 0; }
+.gift__t em { display: block; font-style: italic; }
+.gift__txt p { margin: 20px 0 0; font-size: 17px; line-height: 1.55; color: var(--grey); }
+.gift__txt .gift__price { margin: 16px 0 28px; font-family: var(--serif-d); font-size: 24px; color: var(--ink); }
+@media (max-width: 800px) {
+  .gift__img { position: relative; aspect-ratio: 16 / 10; }
+  .gift__img img { object-position: 75% 50%; }
+  .gift__in { min-height: 0; display: block; }
+  .gift__txt { width: auto; padding: 32px 0 52px; }
+  .gift__txt p { font-size: 16px; }
+}
+.pdp__gift { display: flex; gap: 14px; align-items: center; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line, #e2d9cc); cursor: pointer; background: #fff; }
+.pdp__gift[hidden] { display: none; }
+.pdp__gift input { width: 18px; height: 18px; accent-color: var(--ink); flex: none; margin: 0; }
+.pdp__gift-img { flex: none; width: 44px; aspect-ratio: 4 / 5; overflow: hidden; background: #fff; }
+.pdp__gift-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pdp__gift b { display: block; font-family: var(--sans); font-weight: 500; font-size: 14px; }
+.pdp__gift small { display: block; font-family: var(--sans); font-size: 12px; line-height: 1.45; color: var(--grey); margin-top: 2px; }
+.line__gift { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-family: var(--sans); font-size: 12px; color: var(--grey); cursor: pointer; }
+.line__gift input { width: 15px; height: 15px; accent-color: var(--ink); margin: 0; }
+
+/* ==========================================================================
+   Noël 2026 (Rafiq, 28/11) — body.noel, posé par main.js quand NOEL.on (data.js)
+   Flocons : neige légère sur toute la page, petit flocon sur les boutons, rouge du sleeve du coffret.
+   ========================================================================== */
+:root { --noel: #8e1b1f; --noel-2: #6f1215;
+  --flocon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3Cpath d='M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2l3.4-.9-.9-3.4M20.4 13.8l-3.4.9.9 3.4M6.1 18.1l.9-3.4-3.4-.9M17.9 5.9l-.9 3.4 3.4.9'/%3E%3C/svg%3E"); }
+.neige { position: fixed; inset: 0; pointer-events: none; z-index: 55; overflow: hidden; }
+.neige i { position: absolute; top: -24px; width: 14px; height: 14px; background: #c9ad86; opacity: var(--o);
+  -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat;
+  transform: scale(var(--s));
+  animation: neige var(--t) linear var(--d) infinite; }
+@keyframes neige { to { transform: translate(var(--x), 105vh) rotate(200deg) scale(var(--s)); } }
+.noel .btn::before { content: ''; width: 11px; height: 11px; flex: none; background: currentColor; opacity: .85;
+  -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat; }
+.noel .btn:not(.btn--line) { background: var(--noel); border-color: var(--noel); }
+.noel .btn:not(.btn--line):hover { background: var(--noel-2); border-color: var(--noel-2); }
+.noel .btn--line:hover { background: var(--noel); border-color: var(--noel); }
+.noel .sizes button.is-active { border-color: var(--noel); }
+
+/* cadres en attente de photos (campagne, coffret rouge, 10 ml) */
+.slot { position: relative; display: block; background: repeating-linear-gradient(135deg, #efe8dc 0 14px, #f4eee5 14px 28px); border: 1px dashed #cdbfa9; overflow: hidden; }
+.slot__note { position: absolute; top: 14px; left: 14px; font-family: var(--sans); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); background: rgba(248,245,239,.9); padding: 6px 10px; }
+.slot--pdp { aspect-ratio: 4 / 5; }
+
+.noel-home { padding: var(--block) 0; background: linear-gradient(#fff 0, var(--paper) 100%); position: relative; }
+.noel-home__head { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+.noel-home__head p { color: var(--grey); }
+.noel-home__kick { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--noel); margin-bottom: 14px; }
+.noel-home__kick::before, .noel-home__kick::after { content: ''; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat; }
+.noel-home__grid { display: grid; grid-template-columns: 1.618fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; min-height: min(78vh, 760px); }
+.noel-home__main { grid-row: span 2; }
+.noel-home__tile { min-height: 260px; }
+.noel-home__main, .noel-home__tile { position: relative; color: var(--ink); }
+.noel-home__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 24px; display: grid; gap: 6px; background: linear-gradient(transparent, rgba(248,245,239,.94) 40%); }
+.noel-home__cap b { font-family: var(--serif-d); font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; }
+.noel-home__tile--offre { background: var(--noel); color: #fff; display: block; }
+.noel-home__tile--offre .noel-home__cap { background: none; }
+.noel-home__tile--offre .ui, .noel-home__tile--offre .tlink { color: #fff; }
+.noel-home__flocon { position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; margin: -90px 0 0 -60px; background: rgba(255,255,255,.22); -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat; }
+@media (max-width: 800px) {
+  .noel-home__grid { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+  .noel-home__main { grid-row: auto; aspect-ratio: 4 / 5; }
+}
+
+/* 10 ml : vignette provisoire à la couleur du jus (Librery Studio), en attendant la photo */
+.dix { position: relative; aspect-ratio: 4 / 5; background: radial-gradient(60% 50% at 50% 55%, color-mix(in srgb, var(--jus) 28%, #fff), var(--studio)); display: grid; place-items: center; align-content: center; gap: 22px; }
+.dix__fiole { width: 54px; height: 150px; border-radius: 10px 10px 14px 14px; background: linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,.1) 40%, rgba(255,255,255,.45)); border: 1px solid rgba(0,0,0,.08); position: relative; box-shadow: 0 18px 30px -18px rgba(0,0,0,.35); }
+.dix__fiole::before { content: ''; position: absolute; left: 8px; right: 8px; top: -34px; height: 34px; border-radius: 3px; background: linear-gradient(90deg, #a88654, #e6cf9b 45%, #9c7a48); }
+.dix__fiole i { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 78%; border-radius: 6px 6px 11px 11px; background: var(--jus); opacity: .9; }
+.dix__t { text-align: center; font-family: var(--serif-d); font-size: 24px; display: grid; gap: 4px; }
+.dix__t small { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+
+.cart__noel { font-family: var(--sans); font-size: 13px; color: var(--noel); margin: 14px 0 0; }
+.cart__opt--noel .ui { color: var(--noel); }
