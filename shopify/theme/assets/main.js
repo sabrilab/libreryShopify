@@ -53,7 +53,7 @@
   const PHI = (1 + Math.sqrt(5)) / 2;
   function gold(name) {
     const b = (IMGW[name] || [])[3]; if (!b) return null;
-    const r = /-pack30$/.test(name) && (IMGW[name.slice(0, -2)] || [])[3] || b, ia = b[4], rh = r[3] - r[1];
+    const r = /-pack(10|30)(-etui)?$/.test(name) && (IMGW[name.replace(/-pack(10|30)(-etui)?$/, '-pack')] || [])[3] || b, ia = b[4], rh = r[3] - r[1];
     return { ia, kh: 1 / (PHI * rh * ia), kw: .84 / (r[2] - r[0]), cx: (b[0] + b[2]) / 2, cy: ia * (rh / PHI / PHI - r[3]), edge: b[5].split(' ') };
   }
   // placement en pixels ; l'image couvre le cadre, ou y tient entière (bords prolongés par le fond, voir .gold).
