@@ -1858,13 +1858,16 @@
       const k = .8 / (b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
       return `<button type="button" class="ecrin__alv" data-rm="${x.handle}" title="Retirer ${esc(x.name)}" style="--k:${k.toFixed(3)};--ia:${b[4]};--cx:${cx.toFixed(3)};--cy:${cy.toFixed(3)};--bg:url('${src(pickImg(x), 1)}');--e:#${b[5].split(' ')[0]}"><span class="ecrin__win"></span><b>${esc(x.name)}</b></button>`;
     };
-    const ecrinHTML = () => `<div class="ecrin" style="--n:${nB()}">
-        <div class="ecrin__box"><div class="ecrin__lid"><span class="ecrin__mark">LIBRERY<small>Paris</small></span></div>
+    // version à plat (sans WebGL 2) ; en volume, assets/js/coffret3d.js prend sa place (vrais flacons, vrai emblème)
+    const ecrinCSS = () => `<div class="ecrin__box"><div class="ecrin__lid"><span class="ecrin__mark" style="--emb:url(/parfum/emblem-gravure.png)"></span></div>
         <div class="ecrin__base"><div class="ecrin__cale">${Array.from({ length: nB() }, (_, i) => alveole(byHandle(picks[i]), i)).join('')}</div></div>
-        <span class="ecrin__carte"><em>Merry Christmas</em><small>Maison LIBRERY · Paris</small></span></div>
-        <p class="ecrin__cap">${picks.length < nB() ? `Votre coffret · ${picks.length} parfum${picks.length > 1 ? 's' : ''} sur ${nB()}` : 'Votre coffret est complet'}</p>
-        <span class="slot__note">Aperçu · photo du coffret rouge à venir</span>
-      </div>`;
+        <span class="ecrin__carte"><em>Merry Christmas</em><small>Maison LIBRERY · Paris</small></span></div>`;
+    const ecrinCap = () => picks.length < nB()
+      ? `<b>Votre coffret</b> · ${picks.length ? picks.map(h => esc(byHandle(h).name)).join(', ') + ' · ' : ''}encore ${nB() - picks.length} à choisir`
+      : `<b>Votre coffret est prêt</b> · ${picks.map(h => esc(byHandle(h).name)).join(', ')}`;
+    const ecrinHTML = () => `<div class="ecrin" id="ecrin-css" style="--n:${nB()}">${ecrinCSS()}</div><div class="ecrin3d" id="ecrin3d"></div>
+        <p class="ecrin__cap" id="ecrin-cap">${ecrinCap()}</p>
+        <span class="slot__note">Aperçu · photo du coffret rouge à venir</span><span class="ecrin__aide">Faites-le pivoter · touchez un flacon pour le retirer</span>`;
     const trioHTML = () => Array.from({ length: nB() }, (_, i) => { const x = byHandle(picks[i]);
       return x ? `<button type="button" class="trio__s is-on" data-rm="${x.handle}" title="Retirer ${esc(x.name)}"><span class="trio__img">${packPic(pickImg(x), '', '80px', '', true)}</span><span>${esc(x.name)}</span><i aria-hidden="true">×</i></button>`
         : `<span class="trio__s"><span class="trio__img"><em>${i + 1}</em></span><span>À choisir</span></span>`; }).join('');
@@ -1903,8 +1906,10 @@
           ${p.ecrin && fmts.length > 1 ? '<p class="builder__step">1. Votre coffret</p>' : ''}
           ${fmts.length > 1 ? `<div class="sizes" id="sizes">${fmts.map((f, i) => `<button type="button" data-f="${f.id}" class="${i ? '' : 'is-active'}">${f.label}<small>${isSoon(p, f) ? soonTxt(f).short : eur(f.price)}</small></button>`).join('')}</div>` : ''}
           ${hasB ? `<div class="builder"><div class="builder__head"><span>${p.ecrin ? '2. ' : ''}Vos parfums${pickF ? ` en ${pickF} ml` : ''}</span><b id="b-count">0 / ${nB()}</b></div>
-            ${p.ecrin ? `<div class="trio" id="trio">${trioHTML()}</div><p class="builder__hint">Touchez un parfum pour le glisser dans votre coffret, touchez-le à nouveau pour le retirer.</p>` : ''}
-            <div class="builder__grid">${pool.map(x => `<button type="button" class="builder__item" data-h="${x.handle}"><span class="builder__thumb">${packPic(pickImg(x), '', '(max-width: 800px) 30vw, 9vw', '', true)}</span><span>${esc(x.name)}</span><em class="builder__n"></em></button>`).join('')}</div></div>` : ''}
+            ${p.ecrin ? `<div class="trio" id="trio">${trioHTML()}</div>
+            <div class="builder__acts"><button type="button" class="tlink" id="b-hasard">Laissez la maison choisir</button><button type="button" class="tlink" id="b-vider">Tout retirer</button></div>
+            <p class="builder__hint">Touchez un parfum pour le glisser dans votre coffret, touchez-le à nouveau pour le retirer.</p>` : ''}
+            <div class="builder__grid">${pool.map(x => `<button type="button" class="builder__item" data-h="${x.handle}"><span class="builder__thumb">${packPic(pickImg(x), '', '(max-width: 800px) 30vw, 9vw', '', true)}</span><span>${esc(x.name)}${p.ecrin && x.families ? `<small>${esc(x.families[0])}</small>` : ''}</span><em class="builder__n"></em></button>`).join('')}</div></div>` : ''}
           ${isPerfume && !GIFT_WRAP.off && fmts.some(f => giftable(p, f.id)) ? `<label class="pdp__gift" id="gift"${giftable(p, current.id) ? '' : ' hidden'}>
             <input type="checkbox" id="gift-cb"><span class="pdp__gift-img"><img src="${GIFT_WRAP.image}" alt="" width="56" height="70" loading="lazy"></span>
             <span><b>Emballage cadeau, +${eur(GIFT_WRAP.price)}</b><small>Papier noir et or, ruban de satin LIBRERY, noué à la main à Paris.</small></span></label>` : ''}
@@ -1996,11 +2001,28 @@
       $$('.builder__item').forEach(x => { const n = picks.indexOf(x.dataset.h); x.classList.toggle('is-on', n > -1); x.querySelector('.builder__n').textContent = n > -1 ? n + 1 : ''; });
       $('#b-count').textContent = `${picks.length} / ${nB()}`;
       if ($('#trio')) $('#trio').innerHTML = trioHTML();
-      if ($('#ecrin')) $('#ecrin').innerHTML = ecrinHTML();
+      if ($('#ecrin-css')) { $('#ecrin-css').style.setProperty('--n', nB()); $('#ecrin-css').innerHTML = ecrinCSS(); $('#ecrin-cap').innerHTML = ecrinCap(); }
+      coffret3d?.set(picks, nB());
       $('#add').disabled = picks.length < nB() || isSoon(p, current); $('#add').textContent = cta();
     }
     // retirer un parfum depuis le coffret ou la rangée « Vos parfums »
-    if (hasB) ['#trio', '#ecrin'].forEach(sel => $(sel)?.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; picks = picks.filter(h => h !== b.dataset.rm); syncPicks(); }));
+    const retirer = h => { picks = picks.filter(x => x !== h); syncPicks(); };
+    if (hasB) ['#trio', '#ecrin-css'].forEach(sel => $(sel)?.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) retirer(b.dataset.rm); }));
+    // « Laissez la maison choisir » : complète le coffret avec des parfums disponibles, pris au hasard
+    $('#b-hasard')?.addEventListener('click', () => {
+      const reste = pool.map(x => x.handle).filter(h => !picks.includes(h)).sort(() => Math.random() - .5);
+      picks = picks.concat(reste.slice(0, nB() - picks.length)); syncPicks();
+      if (innerWidth <= 800) $('#ecrin')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#b-vider')?.addEventListener('click', () => { picks = []; syncPicks(); });
+    // le coffret en volume (Three.js), si WebGL 2 ; sinon la version à plat reste
+    let coffret3d = null;
+    if (p.ecrin && hasB && $('#ecrin3d') && hasGL2()) {
+      import('coffret3d').then(m => {
+        coffret3d = m.mount($('#ecrin3d'), { n: nB(), picks, onRemove: retirer });
+        return coffret3d.ready.then(() => $('#ecrin').classList.add('is-3d'));
+      }).catch(() => { coffret3d?.dispose(); coffret3d = null; });
+    }
     if (hasB) $$('.builder__item').forEach(b => b.addEventListener('click', () => {
       const h = b.dataset.h, i = picks.indexOf(h);
       if (i > -1) picks.splice(i, 1); else if (picks.length < nB()) picks.push(h); else return toast(`Votre coffret compte déjà ${nB()} parfums`);
