@@ -13,7 +13,7 @@ def ver(path):
 from PIL import Image
 
 # packshots (flacons, coffrets sur fond studio) : cadrés au nombre d'or partout (gold() dans main.js)
-PACKSHOT = re.compile(r'-pack(30)?$|^discovery-')
+PACKSHOT = re.compile(r'-pack(10|30)?$|^discovery-')
 def gold(f):
     """boîte du produit [x0, y0, x1, y1] (fractions de l'image), hauteur/largeur de l'image,
     couleurs des bords gauche puis droit (5 + 5, de haut en bas) pour prolonger le fond"""

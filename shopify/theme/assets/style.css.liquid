@@ -1144,10 +1144,48 @@ html.lecteur-ouvert { overflow: hidden; scrollbar-gutter: stable; }
 @keyframes neige { to { transform: translate(var(--x), 105vh) rotate(200deg) scale(var(--s)); } }
 .noel .btn::before { content: ''; width: 11px; height: 11px; flex: none; background: currentColor; opacity: .85;
   -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat; }
-.noel .btn:not(.btn--line) { background: var(--noel); border-color: var(--noel); }
-.noel .btn:not(.btn--line):hover { background: var(--noel-2); border-color: var(--noel-2); }
+.noel .btn:not(.btn--line) { background-color: var(--noel); border-color: var(--noel); }
+.noel .btn:not(.btn--line):hover { background-color: var(--noel-2); border-color: var(--noel-2); }
 .noel .btn--line:hover { background: var(--noel); border-color: var(--noel); }
 .noel .sizes button.is-active { border-color: var(--noel); }
+
+/* Noël — boutons « paquet cadeau » (Bola, 30/11) : liseré d'or à l'intérieur, ruban vertical et petit nœud,
+   comme le sleeve rouge du coffret ; le bouton au trait garde un double liseré rouge et or */
+:root { --or: #c9a45c; --or-2: #e2c88f;
+  --noeud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M14 8C10 2 3 0 2 4s6 6 12 4zM14 8c4-6 11-8 12-4s-6 6-12 4z' fill='%23000'/%3E%3Cpath d='M13 8l-4 6h3l2-4 2 4h3l-4-6z' fill='%23000'/%3E%3Ccircle cx='14' cy='8' r='2.2' fill='%23000'/%3E%3C/svg%3E"); }
+.noel .btn { position: relative; overflow: visible; }
+.noel .btn:not(.btn--line) {
+  box-shadow: inset 0 0 0 3px var(--noel), inset 0 0 0 4px var(--or);
+  background-image: linear-gradient(90deg, transparent calc(100% - 34px), var(--or) calc(100% - 34px), var(--or-2) calc(100% - 31px), var(--or) calc(100% - 28px), transparent calc(100% - 28px));
+  padding-right: 52px; }
+.noel .btn:not(.btn--line)::after { content: ''; position: absolute; top: -8px; right: 17px; width: 28px; height: 14px; background: var(--or);
+  -webkit-mask: var(--noeud) center / contain no-repeat; mask: var(--noeud) center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.15)); transition: transform .25s ease; }
+.noel .btn:not(.btn--line):hover::after { transform: translateY(-2px) rotate(-4deg); }
+.noel .btn:not(.btn--line):hover { box-shadow: inset 0 0 0 3px var(--noel-2), inset 0 0 0 4px var(--or-2); }
+.noel .btn:disabled::after { opacity: .6; }
+.noel .btn--line { border-color: var(--noel); color: var(--noel); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--or); }
+.noel .btn--line:hover { color: #fff; box-shadow: inset 0 0 0 3px var(--noel), inset 0 0 0 4px var(--or); }
+.noel .sizes button.is-active { box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--or); }
+
+/* Noël — décor du thème : barre d'annonce rouge, guirlande d'or sous l'en-tête et sur le pied de page,
+   coin cadeau sur les vignettes, accents rouges dans les titres */
+.noel .announce { background: var(--noel); color: #f6e7c8; }
+.noel .announce::before, .noel .announce::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; background: var(--or-2); opacity: .8;
+  -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat; }
+.noel .announce::before { left: max(16px, calc(50% - 260px)); }
+.noel .announce::after { right: max(16px, calc(50% - 260px)); }
+.noel .header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--or) 18%, var(--or-2) 50%, var(--or) 82%, transparent); opacity: .75; }
+.noel .footer { border-top: 4px solid var(--noel); box-shadow: inset 0 1px 0 var(--or); }
+.noel .card__media::after { content: ''; position: absolute; top: 0; right: 0; width: 44px; height: 44px; z-index: 2; pointer-events: none;
+  background: linear-gradient(225deg, var(--noel) 50%, transparent 50%); }
+.noel .card__media::before { content: ''; position: absolute; top: 7px; right: 7px; width: 12px; height: 12px; z-index: 3; background: var(--or-2);
+  -webkit-mask: var(--flocon) center / contain no-repeat; mask: var(--flocon) center / contain no-repeat; }
+.noel .card__flag { color: var(--noel); }
+.noel .pdp h1 em, .noel .noel-home h2 em { color: var(--noel); }
+.noel .cart__head, .noel .cart > header { border-bottom: 2px solid var(--noel); }
+@media (max-width: 700px) { .noel .announce::before, .noel .announce::after { display: none; } }
 
 /* cadres en attente de photos (campagne, coffret rouge, 10 ml) */
 .slot { position: relative; display: block; background: repeating-linear-gradient(135deg, #efe8dc 0 14px, #f4eee5 14px 28px); border: 1px dashed #cdbfa9; overflow: hidden; }

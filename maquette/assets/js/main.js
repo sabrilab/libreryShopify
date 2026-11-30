@@ -107,7 +107,8 @@
     host.outerHTML = `
       <div class="announce" id="announce">
         <span class="is-on">Un échantillon 2 ml offert avec chaque flacon</span>
-        <span>Livraison offerte dès 100 €</span>
+        <span>Livraison offerte dès 100 €</span>${noel ? `
+        <span>Noël : un 10 ml offert dès ${NOEL.seuil} € d’achat</span>` : ''}
       </div>
       <header class="header" id="header">
         <div class="header__in">
@@ -307,7 +308,7 @@
     const perfumes = PRODUCTS.filter(p => !p.type);
     const opt = v => perfumes.map(p => `<option value="${p.handle}" ${v === p.handle ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
     // vignette 72 × 90 au nombre d'or : le packshot du format choisi (30 ml, version du coffret)
-    const thumb = (p, f) => packPic((f === '30' || f === '10') && p.pack30 ? p.pack30 : (p.fmtImages && p.fmtImages[f] || [])[0] || p.pack || p.card, '', '72px', '', true);
+    const thumb = (p, f) => packPic(f === '10' && p.fmtImages && p.fmtImages['10'] ? p.fmtImages['10'][0] : (f === '30' || f === '10') && p.pack30 ? p.pack30 : (p.fmtImages && p.fmtImages[f] || [])[0] || p.pack || p.card, '', '72px', '', true);
 
     $('#cart-items').innerHTML = items.length ? items.map(i => `
       <div class="line">
