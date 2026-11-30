@@ -297,9 +297,10 @@ const PRODUCTS = [
     // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml : en attente de fabrication.
     // PRIX À CONFIRMER avec Rafiq (provisoire : ceux des coffrets 30 ml actuels).
     handle: 'coffret-noel', name: 'Coffret de Noël', subtitle: 'Vos extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, pick30: true,
-    // ecrin : aperçu du coffret ouvert dont la cale se remplit au fil du choix (esprit Carner) ; plus d'images du coffret Skin Obsession
-    card: 'coffret-30ml', scene: 'coffret-30ml-2', ecrin: true, placeholder: 'Photo du coffret rouge avec son ruban, à venir',
-    gallery: ['coffret-30ml', 'coffret-30ml-2'],
+    // photo : le coffret Discovery de la maison, passé en rouge de Noël (30/11, demande de Bola) ; photoFirst → la photo
+    // ouvre la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
+    card: 'discovery-noel-rouge', scene: 'coffret-30ml-2', ecrin: true, photoFirst: true,
+    gallery: ['discovery-noel-rouge'],
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
     soon: ['5x30'],
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
