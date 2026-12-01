@@ -1259,3 +1259,21 @@ html.lecteur-ouvert { overflow: hidden; scrollbar-gutter: stable; }
   .is-ecrin .ecrin__cap { bottom: 16px; font-size: 11.5px; }
   .ecrin__aide { display: none; }
 }
+
+/* Accueil, Noël : la campagne en ouverture — la scène des coffrets à gauche, le texte sur le rouge du coffret à droite */
+.s-hero--noel { display: grid; grid-template-columns: 1fr 1fr; background: var(--noel); }
+.s-hero--noel[hidden] { display: none; }
+.s-hero--noel__pic { position: relative; display: block; overflow: hidden; }
+.s-hero--noel__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.s-hero--noel__txt { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; padding: 120px clamp(32px, 7vw, 120px) 80px; color: #fff; }
+.s-hero--noel__txt .noel-home__kick { color: #f3dcb0; margin: 0; }
+.s-hero--noel__t { font-family: var(--serif-d); font-weight: 400; font-size: clamp(44px, 5.6vw, 92px); line-height: 1.02; margin: 0; }
+.s-hero--noel__txt p { max-width: 30ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: rgba(255,255,255,.86); margin: 0; }
+body .s-hero--noel .btn.btn--light, body.noel .s-hero--noel .btn.btn--light { background: #fff; color: var(--noel); border-color: #fff; }
+.noel-home__main--pic { display: block; overflow: hidden; background: #ededed; }
+.noel-home__main--pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 800px) {
+  .s-hero--noel { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .s-hero--noel__txt { padding: 28px 20px 34px; gap: 14px; }
+  .s-hero--noel__t { font-size: 44px; }
+}

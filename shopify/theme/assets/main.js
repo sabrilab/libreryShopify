@@ -622,6 +622,8 @@
   /* ================================================================== */
   /* Noël : classe « noel » (flocons sur les boutons, accents rouges) et neige légère sur toutes les pages */
   function initNoel() {
+    // l'en-tête se cale sur l'ouverture de Noël (accueil), désormais visible
+    if (noel && $('.s-hero--noel')) setTimeout(() => dispatchEvent(new Event('scroll')), 0);
     $$('[data-noel]').forEach(el => { if (!noel) el.remove(); else el.hidden = false; });
     if (!noel) return;
     body.classList.add('noel');
