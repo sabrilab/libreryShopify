@@ -1280,3 +1280,20 @@ body .s-hero--noel .btn.btn--light, body.noel .s-hero--noel .btn.btn--light { ba
   .s-hero--noel__txt { gap: 14px; padding-bottom: 44px; }
   .s-hero--noel__t { font-size: 52px; }
 }
+
+/* essais de header de Noël (?header=…) : version claire (neige, lumière) à l'encre, texte à droite pour le taxi */
+.s-hero--noel.is-clair .s-hero--noel__scrim { background: linear-gradient(to top, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 45%); }
+.s-hero--noel.is-clair .scrim-t { background: linear-gradient(to bottom, rgba(255,255,255,.35), rgba(255,255,255,0)); }
+.s-hero--noel.is-clair .s-hero--noel__txt { color: #1b0d0c; }
+body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .btn.btn--light { background: #1b0d0c; color: #fff; border-color: #1b0d0c; }
+.page-home.hero-clair .header.is-top { color: #1b0d0c; }
+.s-hero--noel.is-droite .s-hero--noel__txt { align-items: flex-end; text-align: right; }
+.s-hero--noel.is-droite .s-hero--noel__scrim { background: linear-gradient(to top, rgba(20,6,5,.7) 0, rgba(20,6,5,.2) 40%, rgba(20,6,5,0) 62%), linear-gradient(to left, rgba(20,6,5,.45), rgba(20,6,5,0) 55%); }
+.noel-essais { position: absolute; top: 96px; right: 16px; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: min(92vw, 760px); font: 500 12px/1 var(--sans, sans-serif); }
+.noel-essais span { align-self: center; color: #fff; opacity: .8; margin-right: 4px; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.noel-essais button { background: rgba(255,255,255,.82); color: #1b0d0c; border: 0; border-radius: 99px; padding: 8px 12px; cursor: pointer; }
+.noel-essais button[aria-pressed="true"] { background: #1b0d0c; color: #fff; }
+.is-clair .noel-essais span { color: #1b0d0c; text-shadow: none; }
+@media (max-width: 800px) { .noel-essais { top: 76px; left: 12px; right: 12px; justify-content: flex-start; } }
+.s-hero--noel.is-clair .s-hero--noel__txt p { color: rgba(27,13,12,.82); }
+.s-hero--noel.is-clair .s-hero--noel__txt .noel-home__kick { color: var(--noel); }

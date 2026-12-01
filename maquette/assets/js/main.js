@@ -625,6 +625,7 @@
     $$('[data-noel]').forEach(el => { if (!noel) el.remove(); else el.hidden = false; });
     if (!noel) return;
     body.classList.add('noel');
+    noelHeaders();
     $$('[data-noel-seuil]').forEach(el => { el.textContent = eur(NOEL.seuil); });
     $$('[data-noel-bougie]').forEach(el => { el.textContent = eur(NOEL.bougie.price); });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -636,6 +637,39 @@
       neige.appendChild(f);
     }
     body.appendChild(neige);
+  }
+
+  // essais de header pour l'ouverture de Noël (Bola, 1/12) : ?header=neige|page|ruban|toits|taxi|cour,
+  // avec un petit sélecteur sur l'image pour comparer. Sans paramètre : la bibliothèque, comme avant.
+  const NOEL_HEADERS = [
+    { id: 'bibliotheque', nom: 'Bibliothèque (actuelle)', pos: '62% 50%', alt: 'Le coffret de Noël LIBRERY et deux extraits 30 ml sur un livre ouvert, la neige tombe dans la bibliothèque' },
+    { id: 'neige', nom: 'Neige infinie', pos: '58% 60%', clair: true, alt: 'Le coffret rouge LIBRERY seul dans une plaine de neige, des pas qui y mènent' },
+    { id: 'page', nom: 'Page blanche', pos: '64% 50%', clair: true, alt: 'Un extrait 30 ml Vanilla Plum posé dans la neige, son ombre longue' },
+    { id: 'ruban', nom: 'Ruban infini', pos: '62% 55%', clair: true, alt: 'Trois extraits 30 ml et le coffret de Noël dans la lumière d’une fenêtre, le ruban noir en huit' },
+    { id: 'toits', nom: 'Toits de Paris', pos: '68% 55%', alt: 'Le coffret de Noël sur un parapet enneigé, les toits de Paris à la tombée de la nuit' },
+    { id: 'taxi', nom: 'Taxi', pos: '50% 55%', droite: true, alt: 'Le coffret de Noël et deux extraits 30 ml sur la banquette d’une voiture, la neige sur Paris derrière la vitre' },
+    { id: 'cour', nom: 'Cour d’hôtel', pos: '60% 60%', alt: 'Le coffret de Noël et trois extraits 30 ml dans la neige d’une cour parisienne illuminée' },
+  ];
+  function noelHeaders() {
+    const sec = $('.s-hero--noel'); if (!sec) return;
+    const q = new URLSearchParams(location.search).get('header');
+    if (q === null) return;
+    const img = $('img', sec), src = $('source', sec);
+    const appl = h => {
+      const b = `/assets/img/v2/noel-${h.id === 'bibliotheque' ? 'bibliotheque' : 'h-' + h.id}`;
+      src.srcset = b + '-portrait.webp';
+      img.srcset = `${b}-m.webp 1200w, ${b}.webp 1920w`; img.src = b + '.webp';
+      img.alt = h.alt; img.style.objectPosition = h.pos;
+      sec.classList.toggle('is-clair', !!h.clair); sec.classList.toggle('is-droite', !!h.droite);
+      body.classList.toggle('hero-clair', !!h.clair);
+      $$('.noel-essais button', sec).forEach(x => x.setAttribute('aria-pressed', x.dataset.h === h.id));
+      history.replaceState(null, '', '?header=' + h.id);
+    };
+    const bar = document.createElement('div'); bar.className = 'noel-essais';
+    bar.innerHTML = '<span>Header</span>' + NOEL_HEADERS.map((h, i) => `<button type="button" data-h="${h.id}">${i}. ${h.nom}</button>`).join('');
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) appl(NOEL_HEADERS.find(h => h.id === b.dataset.h)); });
+    sec.appendChild(bar);
+    appl(NOEL_HEADERS.find(h => h.id === q) || NOEL_HEADERS[1]);
   }
 
   function initHome() {
