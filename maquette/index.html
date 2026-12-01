@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=3f0b0767">
+<link rel="stylesheet" href="/assets/css/style.css?v=dd67412f">
 <!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -26,10 +26,11 @@
 <div id="site-header"></div>
 <main>
 
-<!-- SECTION : hero-noel — la campagne de Noël en ouverture de l'accueil (Bola, 1/12) : la scène des coffrets rouges,
-     et le film Skin Obsession juste dessous. Visible quand NOEL.on (data.js), retirée sinon : le film redevient l'ouverture. -->
+<!-- SECTION : hero-noel — la campagne de Noël en ouverture de l'accueil, en plein écran (Bola, 1/12) : la scène des coffrets rouges.
+     Le film Skin Obsession est masqué pour l'instant (Bola, 1/12) : il est gardé dans le <template> ci-dessous. Visible quand NOEL.on (data.js), retirée sinon : le film redevient l'ouverture. -->
 <section class="s-hero s-hero--noel" data-noel hidden aria-labelledby="noel-hero-t">
-  <a class="s-hero--noel__pic" href="/produit?p=coffret-noel" tabindex="-1"><img src="/assets/img/v2/noel-coffrets-scene-m.webp?v=54a052c2" srcset="/assets/img/v2/noel-coffrets-scene-m.webp?v=54a052c2 720w, /assets/img/v2/noel-coffrets-scene.webp?v=54a052c2 1200w" sizes="(max-width: 800px) 100vw, 50vw" alt="Les coffrets de Noël LIBRERY, rouges au ruban noir" fetchpriority="high" decoding="async"></a>
+  <a class="s-hero--noel__pic" href="/produit?p=coffret-noel" tabindex="-1"><img src="/assets/img/v2/noel-coffrets-scene-m.webp?v=54a052c2" srcset="/assets/img/v2/noel-coffrets-scene-m.webp?v=54a052c2 720w, /assets/img/v2/noel-coffrets-scene.webp?v=54a052c2 1200w" sizes="100vw" alt="Les coffrets de Noël LIBRERY, rouges au ruban noir" fetchpriority="high" decoding="async"></a>
+  <div class="scrim-t"></div><div class="s-hero--noel__scrim"></div>
   <div class="s-hero--noel__txt">
     <span class="noel-home__kick">Noël chez LIBRERY</span>
     <h2 class="s-hero--noel__t" id="noel-hero-t">Un chapitre<br>à <em>offrir</em></h2>
@@ -40,6 +41,7 @@
 
 <!-- SECTION : hero-video — le film Skin Obsession en boucle, seul, sans image (retour du 12/10)
      (Shopify : section « video hero », fichier vidéo + version mobile) -->
+<template data-film-masque>
 <section class="s-hero" aria-label="LIBRERY">
   <video class="s-hero__film" src="/assets/video/skin-obsession-2.mp4#t=0.001" data-mobile="/assets/video/skin-obsession-2-m.mp4#t=0.001" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Le film Skin Obsession"></video>
   <div class="scrim-t"></div><div class="scrim-b"></div>
@@ -51,6 +53,7 @@
     </div>
   </div></div>
 </section>
+</template>
 
 <!-- SECTION : noel — accueil de Noël 2026 (Rafiq, 28/11). Visible quand NOEL.on (data.js), retiré sinon.
      Les cadres « slot » attendent les photos de la campagne de Noël de Rafiq et Nolwenn. -->
