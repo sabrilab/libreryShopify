@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=dd67412f">
+<link rel="stylesheet" href="/assets/css/style.css?v=0202551c">
 <!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -29,12 +29,12 @@
 <!-- SECTION : hero-noel — la campagne de Noël en ouverture de l'accueil, en plein écran (Bola, 1/12) : la scène des coffrets rouges.
      Le film Skin Obsession est masqué pour l'instant (Bola, 1/12) : il est gardé dans le <template> ci-dessous. Visible quand NOEL.on (data.js), retirée sinon : le film redevient l'ouverture. -->
 <section class="s-hero s-hero--noel" data-noel hidden aria-labelledby="noel-hero-t">
-  <a class="s-hero--noel__pic" href="/produit?p=coffret-noel" tabindex="-1"><img src="/assets/img/v2/noel-coffrets-scene-m.webp?v=54a052c2" srcset="/assets/img/v2/noel-coffrets-scene-m.webp?v=54a052c2 720w, /assets/img/v2/noel-coffrets-scene.webp?v=54a052c2 1200w" sizes="100vw" alt="Les coffrets de Noël LIBRERY, rouges au ruban noir" fetchpriority="high" decoding="async"></a>
+  <a class="s-hero--noel__pic" href="/produit?p=coffret-noel" tabindex="-1"><picture><source media="(max-width: 800px)" srcset="/assets/img/v2/noel-bibliotheque-portrait.webp?v="><img src="/assets/img/v2/noel-bibliotheque.webp?v=fc4f8a56" srcset="/assets/img/v2/noel-bibliotheque-m.webp 1200w, /assets/img/v2/noel-bibliotheque.webp 1920w" sizes="100vw" alt="Le coffret de Noël LIBRERY et deux extraits 30 ml sur un livre ouvert, la neige tombe dans la bibliothèque" fetchpriority="high" decoding="async"></picture></a>
   <div class="scrim-t"></div><div class="s-hero--noel__scrim"></div>
   <div class="s-hero--noel__txt">
     <span class="noel-home__kick">Noël chez LIBRERY</span>
     <h2 class="s-hero--noel__t" id="noel-hero-t">Un chapitre<br>à <em>offrir</em></h2>
-    <p>Le coffret rouge de la maison, noué de son ruban noir : vos trois extraits 30&nbsp;ml, choisis par vous.</p>
+    <p>Le coffret rouge de la maison, noué de son ruban noir : trois ou cinq extraits 30&nbsp;ml, choisis par vous.</p>
     <a class="btn btn--light" href="/produit?p=coffret-noel">Composer mon coffret</a>
   </div>
 </section>
@@ -160,8 +160,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="/assets/js/logo.js?v=5a17e5f9"></script>
-<script src="/assets/js/imgw.js?v=ff7aa272"></script>
-<script src="/assets/js/data.js?v=2193eeb1"></script>
+<script src="/assets/js/imgw.js?v=90588af6"></script>
+<script src="/assets/js/data.js?v=f49a0e95"></script>
 <script src="/assets/js/paiement.js?v=7ab22a53"></script>
 <script src="/assets/js/main.js?v=e65a9715"></script>
 </body>

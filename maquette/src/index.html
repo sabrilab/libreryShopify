@@ -3,12 +3,12 @@
 <!-- SECTION : hero-noel — la campagne de Noël en ouverture de l'accueil, en plein écran (Bola, 1/12) : la scène des coffrets rouges.
      Le film Skin Obsession est masqué pour l'instant (Bola, 1/12) : il est gardé dans le <template> ci-dessous. Visible quand NOEL.on (data.js), retirée sinon : le film redevient l'ouverture. -->
 <section class="s-hero s-hero--noel" data-noel hidden aria-labelledby="noel-hero-t">
-  <a class="s-hero--noel__pic" href="/produit?p=coffret-noel" tabindex="-1">{{pic noel-coffrets-scene|Les coffrets de Noël LIBRERY, rouges au ruban noir|100vw|eager}}</a>
+  <a class="s-hero--noel__pic" href="/produit?p=coffret-noel" tabindex="-1"><picture><source media="(max-width: 800px)" srcset="/assets/img/v2/noel-bibliotheque-portrait.webp"><img src="/assets/img/v2/noel-bibliotheque.webp" srcset="/assets/img/v2/noel-bibliotheque-m.webp 1200w, /assets/img/v2/noel-bibliotheque.webp 1920w" sizes="100vw" alt="Le coffret de Noël LIBRERY et deux extraits 30 ml sur un livre ouvert, la neige tombe dans la bibliothèque" fetchpriority="high" decoding="async"></picture></a>
   <div class="scrim-t"></div><div class="s-hero--noel__scrim"></div>
   <div class="s-hero--noel__txt">
     <span class="noel-home__kick">Noël chez LIBRERY</span>
     <h2 class="s-hero--noel__t" id="noel-hero-t">Un chapitre<br>à <em>offrir</em></h2>
-    <p>Le coffret rouge de la maison, noué de son ruban noir : vos trois extraits 30&nbsp;ml, choisis par vous.</p>
+    <p>Le coffret rouge de la maison, noué de son ruban noir : trois ou cinq extraits 30&nbsp;ml, choisis par vous.</p>
     <a class="btn btn--light" href="/produit?p=coffret-noel">Composer mon coffret</a>
   </div>
 </section>

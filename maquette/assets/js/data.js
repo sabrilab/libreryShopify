@@ -294,20 +294,20 @@ const PRODUCTS = [
   },
   {
     // Coffret de Noël à composer (Rafiq, 28/11) : sleeve rouge, carte « Merry Christmas » ; le client choisit ses 30 ml
-    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml : en attente de fabrication.
+    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml disponible aussi (Bola, 1/12) : au clic sur le format, la galerie montre le coffret allongé.
     // PRIX À CONFIRMER avec Rafiq (provisoire : ceux des coffrets 30 ml actuels).
     handle: 'coffret-noel', name: 'Coffret de Noël', subtitle: 'Vos extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, pick30: true,
     // photos : les vrais coffrets rouges de Noël (photos de Bola du 1/12, reprises en packshot studio comme les autres coffrets) :
     // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
     // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
     card: 'discovery-noel-3x30', scene: 'noel-coffrets-scene', ecrin: true, photoFirst: true,
-    gallery: ['discovery-noel-3x30', 'noel-coffrets-scene', 'discovery-noel-5x30'],
+    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-coffrets-scene'],
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
-    soon: ['5x30'],
+    fmtImages: { '3x30': ['discovery-noel-3x30'], '5x30': ['discovery-noel-5x30'] },
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
     tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
     description: [
-      "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois parfums aujourd’hui, cinq très bientôt.",
+      "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois ou cinq parfums, selon le coffret.",
       "Chaque coffret est accompagné de sa carte « Merry Christmas », prêt à être glissé sous le sapin."
     ]
   },
