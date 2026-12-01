@@ -1297,3 +1297,7 @@ body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .b
 @media (max-width: 800px) { .noel-essais { top: 76px; left: 12px; right: 12px; justify-content: flex-start; } }
 .s-hero--noel.is-clair .s-hero--noel__txt p { color: rgba(27,13,12,.82); }
 .s-hero--noel.is-clair .s-hero--noel__txt .noel-home__kick { color: var(--noel); }
+
+/* catalogue : photo Seedream d'une pile de catalogues détourée (Bola, 1/12), posée sur le fond sans cadre */
+.book__cover--pile img { aspect-ratio: auto; object-fit: contain; box-shadow: none; filter: drop-shadow(0 30px 28px rgba(58,42,30,.22)) drop-shadow(0 4px 6px rgba(58,42,30,.12)); transform: scale(1.12); transform-origin: 50% 60%; }
+.book__cover--pile::before { display: none; }
