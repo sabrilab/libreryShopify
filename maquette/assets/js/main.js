@@ -1929,13 +1929,13 @@
     root.innerHTML = `
       <section class="pdp">
         <div class="pdp__media">
-          <div class="pdp__gallery" id="gallery">${dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.ecrin && hasB && !p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
+          <div class="pdp__gallery" id="gallery">${dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.ecrin && hasB && !p.sansApercu && !p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
             // ordinateur : une image par ligne, pleine colonne ; mobile : galerie à glisser
             // un seul packshot à la fois : celui du format choisi (le 30 ml n'apparaît qu'au clic sur « 30 ml »)
             const fmt = g === p.pack ? '100' : g === p.pack30 ? '30' : (p.fmtImages && (ks => ks.length === 1 ? ks[0] : '')(Object.keys(p.fmtImages).filter(k => p.fmtImages[k].includes(g)))) || '';
             // tout packshot (flacon, coffret) est cadré au nombre d'or : frameGold
             return `<figure class="${g === p.pack || g === p.pack30 ? 'is-pack ' : ''}${gold(g) ? `is-gold" data-gold="${g}` : ''}"${fmt ? ` data-fmt="${fmt}"` : ''}${fmt && fmt !== defFmt ? ' hidden' : ''}>${pic(g, p.name, '(max-width: 900px) 100vw, 58vw', '', i === 0)}</figure>`;
-          }).join('')}${p.ecrin && hasB && p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}</div>
+          }).join('')}${p.ecrin && hasB && !p.sansApercu && p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}</div>
           <span class="pdp__count" id="gcount"></span>
         </div>
         <div class="pdp__info"><div class="pdp__box">

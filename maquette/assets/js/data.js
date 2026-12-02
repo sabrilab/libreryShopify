@@ -300,7 +300,7 @@ const PRODUCTS = [
     // photos : les vrais coffrets rouges de Noël (photos de Bola du 1/12, reprises en packshot studio comme les autres coffrets) :
     // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
     // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
-    card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true,
+    card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true, sansApercu: true, // aperçu 3D du coffret retiré de la galerie (Bola, 2/12)
     gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige'], // 5 × 30 : mêmes images secondaires que le 3 × 30 (Bola, 2/12) // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
     fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'] },
