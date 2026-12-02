@@ -1371,3 +1371,16 @@ body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .b
   .offres-hero__scrim { display: none; }
   .offres-hero__txt { position: static; padding-top: 40px; padding-bottom: 28px; }
 }
+
+/* 2/12 : « 10 ml offert » en photo (plusieurs 10 ml sur velours) au lieu de l'encadré rouge uni */
+.noel-home__tile--pic { overflow: hidden; background: #4a0d14; }
+.noel-home__tile--pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; }
+.noel-home__tile--offre.noel-home__tile--pic .noel-home__cap { background: linear-gradient(transparent, rgba(40,6,10,.55) 35%, rgba(40,6,10,.82)); padding-top: 64px; }
+@media (max-width: 800px) { .noel-home__tile--pic { aspect-ratio: 4 / 3; } }
+
+/* 2/12 (Bola) : plus de fondu au blanc sur les cartes image ; photo intacte, texte blanc sur un léger voile sombre */
+.noel-home__cap { background: none; }
+.noel-home__main--pic .noel-home__cap, .noel-home__tile--pic .noel-home__cap,
+.noel-home__tile--offre.noel-home__tile--pic .noel-home__cap { background: linear-gradient(transparent, rgba(20,12,10,.42) 45%, rgba(20,12,10,.62)); padding-top: 72px; color: #fff; }
+.noel-home__main--pic .noel-home__cap .ui, .noel-home__main--pic .noel-home__cap .tlink { color: #fff; }
+.noel-home__main--pic .noel-home__cap b, .noel-home__tile--pic .noel-home__cap b { text-shadow: 0 1px 12px rgba(0,0,0,.25); }
