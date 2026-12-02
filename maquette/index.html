@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=17ce2479">
+<link rel="stylesheet" href="/assets/css/style.css?v=a8cb7efe">
 <!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -88,24 +88,45 @@
   </div></div>
 </section>
 
-<!-- SECTION : book — le catalogue, présenté comme un livre ouvert (index + couverture) -->
-<section class="book" id="catalogue" aria-label="Le catalogue">
-  <div class="wrap book__in">
-    <a class="book__cover book__cover--pile" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener" aria-label="Feuilleter le catalogue">
-      <img src="/assets/img/v2/catalogue-pile.webp?v=" alt="Une pile de catalogues LIBRERY" loading="lazy" width="1200" height="1042">
-    </a>
-    <div class="book__page">
-      <p class="book__kicker">Le catalogue · 56 pages</p>
-      <h2 class="h2">Sommaire</h2>
-      <ol class="book__toc">
-        <li><a href="/preface"><span class="book__t">La maison<small>Préface, manifeste, fondateur</small></span><span class="book__th"><img src="/assets/img/v2/ecrin-ouvert-m.webp?v=90d243de" srcset="/assets/img/v2/ecrin-ouvert-m.webp?v=90d243de 725w, /assets/img/v2/ecrin-ouvert.webp?v=90d243de 1933w" sizes="96px" alt="L’écrin LIBRERY ouvert" loading="lazy" decoding="async"></span></a></li>
-        <li><a href="/collection?c=summer-vibes"><span class="book__t">Summer <em>Vibes</em><small>Collection I, cinq parfums</small></span><span class="book__th"><img src="/assets/img/v2/camp-blanche-m.webp?v=16183127" srcset="/assets/img/v2/camp-blanche-m.webp?v=16183127 600w, /assets/img/v2/camp-blanche.webp?v=16183127 1066w" sizes="96px" alt="Summer Vibes" loading="lazy" decoding="async"></span></a></li>
-        <li><a href="/collection?c=skin-obsession"><span class="book__t">Skin <em>Obsession</em><small>Collection II, trois extraits</small></span><span class="book__th"><img src="/assets/img/v2/hero-skin-m.webp?v=ead0b7fe" srcset="/assets/img/v2/hero-skin-m.webp?v=ead0b7fe 1100w, /assets/img/v2/hero-skin.webp?v=ead0b7fe 2400w" sizes="96px" alt="Skin Obsession" loading="lazy" decoding="async"></span></a></li>
-        <li><a href="/preface#parfumeurs"><span class="book__t">Les parfumeurs<small>Chris Maurice, Nathalie Feisthauer, Coralie Spicher</small></span><span class="book__th"><img src="/assets/img/v2/coralie-spicher-m.webp?v=ad40e008" srcset="/assets/img/v2/coralie-spicher-m.webp?v=ad40e008 633w, /assets/img/v2/coralie-spicher.webp?v=ad40e008 1125w" sizes="96px" alt="Coralie Spicher" loading="lazy" decoding="async"></span></a></li>
-      </ol>
-      <div class="book__cta"><a class="btn" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener">Feuilleter le catalogue</a><a class="tlink" href="https://librery-catalogue-3d.vercel.app/telechargements/LIBRERY-catalogue-doubles-pages.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div>
-    </div>
+<!-- SECTION : cata — le catalogue, en trois variantes compactes (Bola, 2/12 : l'ancienne section « pile + sommaire » était trop grande).
+     Variante choisie par ?catalogue=a|b|c (sélecteur visible seulement avec ce paramètre) ; a par défaut. -->
+<section class="cata" id="catalogue" aria-label="Le catalogue">
+  <!-- A · Bandeau : couverture à plat, une ligne de texte, deux liens -->
+  <div class="wrap cata__v cata--a" data-cata="a">
+    <a class="cata__cov" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener" aria-label="Feuilleter le catalogue"><img src="/assets/img/v2/catalogue-couverture-m.webp?v=1329e851" alt="Couverture du catalogue LIBRERY" loading="lazy" width="724" height="1024"></a>
+    <div class="cata__txt"><p class="cata__k">Le catalogue · 56 pages</p>
+      <h2 class="cata__t">Toute la bibliothèque, <em>à feuilleter</em></h2>
+      <p class="cata__p">La maison, Summer Vibes, Skin Obsession et nos parfumeurs.</p></div>
+    <div class="cata__cta"><a class="btn" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener">Feuilleter</a><a class="tlink" href="https://librery-catalogue-3d.vercel.app/telechargements/LIBRERY-catalogue-doubles-pages.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div>
   </div>
+  <!-- B · Sommaire typographique : sans image, les quatre chapitres en une ligne -->
+  <div class="wrap cata__v cata--b" data-cata="b" hidden>
+    <p class="cata__k">Le catalogue · 56 pages</p>
+    <ol class="cata__toc">
+      <li><a href="/preface"><i>I</i>La maison</a></li>
+      <li><a href="/collection?c=summer-vibes"><i>II</i>Summer <em>Vibes</em></a></li>
+      <li><a href="/collection?c=skin-obsession"><i>III</i>Skin <em>Obsession</em></a></li>
+      <li><a href="/preface#parfumeurs"><i>IV</i>Les parfumeurs</a></li>
+    </ol>
+    <div class="cata__cta"><a class="tlink" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener">Feuilleter le catalogue</a><span aria-hidden="true">·</span><a class="tlink" href="https://librery-catalogue-3d.vercel.app/telechargements/LIBRERY-catalogue-doubles-pages.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div>
+  </div>
+  <!-- C · Couverture et sommaire : la vraie couverture à taille modeste, un sommaire sans vignettes -->
+  <div class="wrap cata__v cata--c" data-cata="c" hidden>
+    <a class="cata__cov" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener" aria-label="Feuilleter le catalogue"><img src="/assets/img/v2/catalogue-couverture-m.webp?v=1329e851" alt="Couverture du catalogue LIBRERY" loading="lazy" width="724" height="1024"></a>
+    <div class="cata__txt"><p class="cata__k">Le catalogue · 56 pages</p>
+      <h2 class="cata__t">Sommaire</h2>
+      <ol class="cata__list">
+        <li><a href="/preface"><span>La maison</span><small>Préface, manifeste, fondateur</small></a></li>
+        <li><a href="/collection?c=summer-vibes"><span>Summer <em>Vibes</em></span><small>Collection I, cinq parfums</small></a></li>
+        <li><a href="/collection?c=skin-obsession"><span>Skin <em>Obsession</em></span><small>Collection II, trois extraits</small></a></li>
+        <li><a href="/preface#parfumeurs"><span>Les parfumeurs</span><small>Chris Maurice, Nathalie Feisthauer, Coralie Spicher</small></a></li>
+      </ol>
+      <div class="cata__cta"><a class="btn" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener">Feuilleter le catalogue</a><a class="tlink" href="https://librery-catalogue-3d.vercel.app/telechargements/LIBRERY-catalogue-doubles-pages.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div></div>
+  </div>
+  <nav class="cata__pick" hidden aria-label="Variantes de la section catalogue"><span>Catalogue</span><a href="?catalogue=a#catalogue" data-v="a">A · Bandeau</a><a href="?catalogue=b#catalogue" data-v="b">B · Sommaire</a><a href="?catalogue=c#catalogue" data-v="c">C · Couverture</a></nav>
+  <script>(function(){var v=new URLSearchParams(location.search).get('catalogue'),s=document.currentScript.parentNode;if(!v)return;
+    s.querySelectorAll('[data-cata]').forEach(function(d){d.hidden=d.dataset.cata!==v});var n=s.querySelector('.cata__pick');n.hidden=false;
+    n.querySelectorAll('a').forEach(function(a){if(a.dataset.v===v)a.classList.add('is-on')});})();</script>
 </section>
 
 <!-- SECTION : shelf — l'étagère des matières (métaobjets « matiere ») -->
