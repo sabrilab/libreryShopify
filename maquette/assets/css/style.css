@@ -1301,3 +1301,73 @@ body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .b
 /* catalogue : photo Seedream d'une pile de catalogues détourée (Bola, 1/12), posée sur le fond sans cadre */
 .book__cover--pile img { aspect-ratio: auto; object-fit: contain; box-shadow: none; filter: drop-shadow(0 30px 28px rgba(58,42,30,.22)) drop-shadow(0 4px 6px rgba(58,42,30,.12)); transform: scale(1.12); transform-origin: 50% 60%; }
 .book__cover--pile::before { display: none; }
+
+/* Noël, retours de Rafik et Nolwenn (2/12) : le film reste en ouverture, juste après le coffret à composer en image double
+   (toits de Paris, clé dans la neige), qui mène à la page « Les offres de Noël ». */
+.noel-duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: min(92vh, 900px); min-height: 560px; overflow: hidden; background: #1b0d0c; }
+.noel-duo__pic, .noel-duo__pic picture, .noel-duo__pic img { display: block; width: 100%; height: 100%; }
+.noel-duo__pic img { object-fit: cover; }
+.noel-duo__scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(20,6,5,.72) 0, rgba(20,6,5,.25) 38%, rgba(20,6,5,0) 60%); }
+.noel-duo__txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px clamp(36px, 7vh, 72px); display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; }
+.noel-duo__txt .noel-home__kick { color: #fff; }
+.noel-duo__t { font-family: var(--serif-d); font-weight: 400; font-size: clamp(40px, 5.4vw, 78px); line-height: 1.02; }
+.noel-duo__txt p { max-width: 46ch; margin: 16px 0 24px; opacity: .92; }
+.noel-duo__fmt { display: flex; gap: 12px; margin-bottom: 22px; }
+.noel-duo__choix { display: grid; gap: 2px; min-width: 170px; padding: 12px 18px; border: 1px solid rgba(255,255,255,.55); background: rgba(20,6,5,.25); backdrop-filter: blur(6px); color: #fff; transition: background .15s, border-color .15s; }
+.noel-duo__choix:hover { background: rgba(255,255,255,.14); border-color: #fff; }
+.noel-duo__choix b { font-family: var(--serif-d); font-weight: 400; font-size: 21px; }
+.noel-duo__choix span { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+@media (max-width: 800px) {
+  .noel-duo { height: 86svh; min-height: 520px; }
+  .noel-duo__fmt { gap: 8px; } .noel-duo__choix { min-width: 0; padding: 10px 12px; }
+}
+
+.offres-hero { position: relative; height: min(84vh, 820px); min-height: 480px; overflow: hidden; background: #2a0b0d; }
+.offres-hero picture, .offres-hero img { display: block; width: 100%; height: 100%; }
+.offres-hero img { object-fit: cover; object-position: 50% 60%; }
+.offres-hero__scrim { position: absolute; inset: 0; background: linear-gradient(to right, rgba(28,6,8,.62), rgba(28,6,8,0) 55%), linear-gradient(to top, rgba(28,6,8,.45), rgba(28,6,8,0) 40%); }
+.offres-hero__txt { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); color: #fff; }
+.offres-hero__txt .noel-home__kick { color: #f0dcae; }
+.offres-hero__t { font-family: var(--serif-d); font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1; }
+.offres-hero__txt p { max-width: 36ch; margin-top: 18px; opacity: .92; }
+@media (max-width: 800px) {
+  .offres-hero { height: 88svh; }
+  .offres-hero__scrim { background: linear-gradient(to bottom, rgba(28,6,8,.7), rgba(28,6,8,0) 45%); }
+  .offres-hero__txt { top: 96px; transform: none; }
+}
+.offres-coffret__head { max-width: 620px; margin: 0 auto 40px; text-align: center; }
+.offres-coffret__head p { color: var(--grey); margin-top: 12px; }
+.offres-coffret__choix { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.offres-fmt { display: grid; color: var(--ink); background: var(--studio, #f3f1ee); }
+.offres-fmt__img img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; transition: transform .6s; }
+.offres-fmt { overflow: hidden; }
+.offres-fmt:hover .offres-fmt__img img { transform: scale(1.03); }
+.offres-fmt__txt { display: grid; gap: 6px; padding: 22px 24px 26px; background: var(--paper); }
+.offres-fmt__txt b { font-family: var(--serif-d); font-weight: 400; font-size: clamp(22px, 2vw, 28px); }
+.offres-fmt__px { color: var(--grey); }
+.offres-mosaic .wrap { display: grid; grid-template-columns: 1fr 1.618fr; grid-template-rows: auto auto; gap: 20px; }
+.offres-mosaic figure { margin: 0; overflow: hidden; }
+.offres-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.offres-mosaic__a { grid-row: span 2; }
+@media (max-width: 800px) {
+  .offres-coffret__choix, .offres-mosaic .wrap { grid-template-columns: 1fr; }
+  .offres-mosaic__a { grid-row: auto; }
+}
+
+/* La Bibliothèque : l'offre de Noël en tête (Rafik et Nolwenn, 2/12) */
+.lib-noel { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; margin: 0 0 56px; background: var(--noel); color: #fff; overflow: hidden; }
+.lib-noel__img img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.lib-noel__txt { display: grid; align-content: center; gap: 12px; padding: clamp(28px, 4vw, 56px); }
+.lib-noel__txt .noel-home__kick { color: #f0dcae; margin: 0; }
+.lib-noel__txt b { font-family: var(--serif-d); font-weight: 400; font-size: clamp(28px, 3vw, 42px); line-height: 1.08; }
+.lib-noel__txt p { opacity: .88; max-width: 40ch; }
+.lib-noel__txt .tlink { color: #fff; }
+@media (max-width: 800px) { .lib-noel { grid-template-columns: 1fr; } }
+.noel-home__main--pic img[src*="noel-bibliotheque-main"] { object-position: 50% 22%; }
+@media (max-width: 800px) {
+  .offres-hero { height: auto; min-height: 0; display: flex; flex-direction: column-reverse; }
+  .offres-hero picture { height: 62svh; }
+  .offres-hero img { object-position: 50% 85%; }
+  .offres-hero__scrim { display: none; }
+  .offres-hero__txt { position: static; padding-top: 40px; padding-bottom: 28px; }
+}

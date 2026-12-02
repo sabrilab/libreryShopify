@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les offres de Noël — LIBRERY</title>
+<meta name="description" content="LIBRERY — la bibliothèque olfactive, où chaque fragrance se fait récit et chaque note, un souvenir. Extraits de parfum, Paris.">
+<link rel="icon" type="image/png" href="/assets/img/v2/emblem-brun.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=504ac3a3">
+<!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "chevet3d": "/assets/js/chevet3d.js?v=38f72934",
+  "chevet-photo": "/assets/js/chevet-photo.js?v=5bdd93ef",
+  "sillage3d": "/assets/js/sillage3d.js?v=3e588f76",
+  "coffret3d": "/assets/js/coffret3d.js?v=ebc215ed"
+} }</script>
+<script>try{if(sessionStorage.getItem("librery-vu"))document.documentElement.classList.add("is-seen")}catch(e){}</script>
+</head>
+<body data-page="offres-noel" class="" data-run="Les offres de Noël">
+<div id="site-header"></div>
+<main>
+<!-- PAGE : les offres de Noël (Rafik et Nolwenn, 2/12) : le coffret à composer d'abord, puis les cadeaux de la maison et la campagne.
+     On y arrive depuis l'accueil (juste après le film) et depuis la Bibliothèque. (Shopify : page « offres-noel », sections ci-dessous) -->
+
+<!-- SECTION : image-banner — la scène velours, les deux coffrets et quatre extraits Summer Vibes -->
+<section class="offres-hero" aria-labelledby="offres-t">
+  <picture><source media="(max-width: 800px)" srcset="/assets/img/v2/noel-velours-summer-v.webp?v=a5e26446"><img src="/assets/img/v2/noel-velours-summer-m.webp?v=08092397" srcset="/assets/img/v2/noel-velours-summer-m.webp 1200w, /assets/img/v2/noel-velours-summer.webp 1920w" sizes="100vw" alt="Le grand et le petit coffret de Noël noués de leur ruban noir sur du velours bordeaux, quatre extraits 30 ml Summer Vibes à côté, un peu de neige" fetchpriority="high" decoding="async"></picture>
+  <div class="offres-hero__scrim"></div>
+  <div class="offres-hero__txt wrap">
+    <span class="noel-home__kick">Noël chez LIBRERY</span>
+    <h1 class="offres-hero__t" id="offres-t">Les offres<br>de <em>Noël</em></h1>
+    <p>Un coffret rouge à composer, une bougie sous le sapin, et un 10&nbsp;ml offert par la maison.</p>
+  </div>
+</section>
+
+<!-- SECTION : coffret-builder — le coffret à composer, 3 ou 5 extraits 30 ml -->
+<section class="block offres-coffret" id="coffret"><div class="wrap">
+  <div class="offres-coffret__head">
+    <h2 class="h2">Le coffret <em>à composer</em></h2>
+    <p>Choisissez vos extraits 30&nbsp;ml parmi toute la bibliothèque. Le coffret est noué de son ruban noir, avec sa carte de Noël.</p>
+  </div>
+  <div class="offres-coffret__choix">
+    <a class="offres-fmt" href="/produit?p=coffret-noel&amp;format=3x30">
+      <span class="offres-fmt__img"><img src="/assets/img/v2/discovery-noel-3x30-m.webp?v=3019863d" srcset="/assets/img/v2/discovery-noel-3x30-m.webp?v=3019863d 720w, /assets/img/v2/discovery-noel-3x30.webp?v=3019863d 1200w" sizes="(max-width: 800px) 100vw, 40vw" alt="Le coffret de Noël compact, pour trois extraits 30 ml" loading="lazy" decoding="async"></span>
+      <span class="offres-fmt__txt"><span class="ui">Le coffret compact</span><b>3 extraits 30&nbsp;ml</b><span class="offres-fmt__px" data-prix="coffret-noel:3x30"></span><span class="tlink">Composer</span></span></a>
+    <a class="offres-fmt" href="/produit?p=coffret-noel&amp;format=5x30">
+      <span class="offres-fmt__img"><img src="/assets/img/v2/discovery-noel-5x30-m.webp?v=4cdbe1b3" srcset="/assets/img/v2/discovery-noel-5x30-m.webp?v=4cdbe1b3 720w, /assets/img/v2/discovery-noel-5x30.webp?v=4cdbe1b3 1200w" sizes="(max-width: 800px) 100vw, 40vw" alt="Le grand coffret de Noël, pour cinq extraits 30 ml" loading="lazy" decoding="async"></span>
+      <span class="offres-fmt__txt"><span class="ui">Le grand coffret</span><b>5 extraits 30&nbsp;ml</b><span class="offres-fmt__px" data-prix="coffret-noel:5x30"></span><span class="tlink">Composer</span></span></a>
+  </div>
+</div></section>
+
+<!-- SECTION : noel-gifts — les cadeaux de la maison (bougie, 10 ml offert) -->
+<section class="noel-home"><div class="wrap">
+  <div class="noel-home__head">
+    <h2 class="h1">Les cadeaux de <em>la maison</em></h2>
+    <p>Glissez une bougie sous le sapin : dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml.</p>
+  </div>
+  <div class="noel-home__grid">
+    <a class="noel-home__main noel-home__main--pic" href="/produit?p=coffret-noel"><img src="/assets/img/v2/noel-bibliotheque-main-m.webp?v=72673b0b" srcset="/assets/img/v2/noel-bibliotheque-main-m.webp?v=72673b0b 600w, /assets/img/v2/noel-bibliotheque-main.webp?v=72673b0b 1200w" sizes="(max-width: 800px) 100vw, 60vw" alt="Une main glisse le coffret de Noël sur une étagère de vieux livres, deux extraits 30 ml en dessous" loading="lazy" decoding="async">
+      <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Un chapitre à glisser dans la bibliothèque</b><span class="tlink">Composer mon coffret</span></span></a>
+    <a class="noel-home__tile slot" href="/collection?c=coffrets"><span class="slot__note">Photo de la bougie Milky, à venir</span>
+      <span class="noel-home__cap"><span class="ui">La bougie Milky</span><b><span data-noel-bougie>40&nbsp;€</span></b></span></a>
+    <a class="noel-home__tile noel-home__tile--offre" href="/bibliotheque"><span class="noel-home__flocon" aria-hidden="true"></span>
+      <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
+  </div>
+</div></section>
+
+<!-- SECTION : image-mosaic — la campagne de Noël -->
+<section class="block offres-mosaic" aria-label="La campagne de Noël"><div class="wrap">
+  <figure class="offres-mosaic__a"><img src="/assets/img/v2/noel-sac-m.webp?v=65c6ab69" srcset="/assets/img/v2/noel-sac-m.webp?v=65c6ab69 600w, /assets/img/v2/noel-sac.webp?v=65c6ab69 1200w" sizes="(max-width: 800px) 100vw, 38vw" alt="Une femme en manteau noir dans une rue enneigée de Paris, le sac LIBRERY à la main" loading="lazy" decoding="async"></figure>
+  <figure class="offres-mosaic__b"><img src="/assets/img/v2/noel-velours-hot-sand-m.webp?v=99d62d44" srcset="/assets/img/v2/noel-velours-hot-sand-m.webp?v=99d62d44 1200w, /assets/img/v2/noel-velours-hot-sand.webp?v=99d62d44 1920w" sizes="(max-width: 800px) 100vw, 60vw" alt="Le coffret de Noël et un extrait Hot Sand sur du velours bordeaux" loading="lazy" decoding="async"></figure>
+  <figure class="offres-mosaic__c"><img src="/assets/img/v2/noel-h-neige-m.webp?v=5e0393de" srcset="/assets/img/v2/noel-h-neige-m.webp?v=5e0393de 1200w, /assets/img/v2/noel-h-neige.webp?v=5e0393de 1920w" sizes="(max-width: 800px) 100vw, 60vw" alt="Le coffret rouge seul dans une plaine de neige, des pas qui y mènent" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section class="block block--tight"><div class="wrap letter">
+  <div><h2 class="h2">Vous hésitez ?</h2><p>Quatre questions sur la personne à qui vous l’offrez.</p></div>
+  <div><a class="btn" href="/portrait-olfactif">Portrait olfactif</a></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/logo.js?v=5a17e5f9"></script>
+<script src="/assets/js/imgw.js?v=dd402383"></script>
+<script src="/assets/js/data.js?v=6b0ef8d2"></script>
+<script src="/assets/js/paiement.js?v=7ab22a53"></script>
+<script src="/assets/js/main.js?v=9f510bfc"></script>
+</body>
+</html>

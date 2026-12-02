@@ -300,10 +300,10 @@ const PRODUCTS = [
     // photos : les vrais coffrets rouges de Noël (photos de Bola du 1/12, reprises en packshot studio comme les autres coffrets) :
     // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
     // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
-    card: 'discovery-noel-3x30', scene: 'noel-velours-deux-coffrets', ecrin: true, photoFirst: true,
-    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-deux-coffrets', 'noel-3x30-neige', 'noel-5x30-travertin'], // scènes Seedream 5.5 uniquement, plus d'image GPT (Bola, 1/12)
+    card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true,
+    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-5x30-travertin'], // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
-    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-3x30-neige', 'noel-velours-deux-coffrets'], '5x30': ['discovery-noel-5x30', 'noel-5x30-travertin', 'noel-velours-deux-coffrets'] },
+    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-velours-summer-v', 'noel-5x30-travertin'] },
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
     tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
     description: [

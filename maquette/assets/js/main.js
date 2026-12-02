@@ -131,6 +131,7 @@
                     ${Object.keys(FAMILIES).map(f => `<a href="/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join('')}</div>
                 </div>
               </div>
+              ${noel ? `<a href="/offres-noel" class="nav__noel" ${cur('offres-noel')}>Noël</a>` : ''}
               <a href="/preface" ${cur('preface')}>Préface</a>
               <a href="/lexique" ${cur('lexique')}>Lexique</a>
               <a href="/points-de-vente" ${cur('carte')}>Carte <span class="nav__aside">(nos points de vente)</span></a>
@@ -155,6 +156,7 @@
             <a href="/bibliotheque#familles">Par famille olfactive</a>
             <a href="/portrait-olfactif">Portrait olfactif</a>
           </div>
+          ${noel ? '<a href="/offres-noel">Les offres de Noël</a>' : ''}
           <a href="/preface">Préface</a>
           <a href="/lexique">Lexique</a>
           <a href="/points-de-vente">Carte <span class="nav__aside">(nos points de vente)</span></a>
@@ -628,6 +630,7 @@
     noelHeaders();
     $$('[data-noel-seuil]').forEach(el => { el.textContent = eur(NOEL.seuil); });
     $$('[data-noel-bougie]').forEach(el => { el.textContent = eur(NOEL.bougie.price); });
+    $$('[data-prix]').forEach(el => { const [h, f] = el.dataset.prix.split(':'), x = byHandle(h), fm = x && formatsOf(x).find(y => y.id === f); if (fm) el.textContent = eur(fm.price); });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const neige = document.createElement('div'); neige.className = 'neige'; neige.setAttribute('aria-hidden', 'true');
     const n = innerWidth < 800 ? 14 : 26;
@@ -1879,8 +1882,9 @@
     if (askedP && askedP !== p.handle && PAUSED_PRODUCTS.some(x => x.handle === askedP)) { const u = new URL(location.href); u.searchParams.set('p', p.handle); history.replaceState(null, '', u); }
     const col = COLLECTIONS[p.collection];
     const perf = p.perfumer && PERFUMERS[p.perfumer];
-    const fmts = formatsOf(p); let current = fmts[0];
-    const defFmt = p.fmtImages ? fmts[0].id : '100';   // packshot montré au chargement
+    const fmts = formatsOf(p), askedF = new URLSearchParams(location.search).get('format');
+    let current = fmts.find(f => f.id === askedF) || fmts[0];   // ?format=5x30 : la page s'ouvre sur ce format (accueil, offres de Noël)
+    const defFmt = p.fmtImages ? current.id : '100';   // packshot montré au chargement
     const isPerfume = !p.type; let picks = [];
     // coffret à composer : nombre de parfums du format choisi (Coffret de Noël : 3 ou 5) ; pick30 = parmi les 30 ml en stock
     const nB = () => current.builder || p.builder || 0, hasB = !!(p.builder || fmts.some(f => f.builder));
@@ -1942,7 +1946,7 @@
           ${p.families && isPerfume ? `<p class="pdp__fams">Famille ${p.families.map(f => `<a href="/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join(' · ')}</p>` : ''}
           <p class="pdp__desc">${p.tagline}</p>
           ${p.ecrin && fmts.length > 1 ? '<p class="builder__step">1. Votre coffret</p>' : ''}
-          ${fmts.length > 1 ? `<div class="sizes" id="sizes">${fmts.map((f, i) => `<button type="button" data-f="${f.id}" class="${i ? '' : 'is-active'}">${f.label}<small>${isSoon(p, f) ? soonTxt(f).short : eur(f.price)}</small></button>`).join('')}</div>` : ''}
+          ${fmts.length > 1 ? `<div class="sizes" id="sizes">${fmts.map((f, i) => `<button type="button" data-f="${f.id}" class="${f === current ? 'is-active' : ''}">${f.label}<small>${isSoon(p, f) ? soonTxt(f).short : eur(f.price)}</small></button>`).join('')}</div>` : ''}
           ${hasB ? `<div class="builder"><div class="builder__head"><span>${p.ecrin ? '2. ' : ''}Vos parfums${pickF ? ` en ${pickF} ml` : ''}</span><b id="b-count">0 / ${nB()}</b></div>
             ${p.ecrin ? `<div class="trio" id="trio">${trioHTML()}</div>
             <div class="builder__acts"><button type="button" class="tlink" id="b-hasard">Laissez la maison choisir</button><button type="button" class="tlink" id="b-vider">Tout retirer</button></div>
