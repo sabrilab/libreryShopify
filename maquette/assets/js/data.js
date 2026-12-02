@@ -301,14 +301,28 @@ const PRODUCTS = [
     // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
     // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
     card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true,
-    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-5x30-travertin'], // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
+    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige'], // 5 × 30 : mêmes images secondaires que le 3 × 30 (Bola, 2/12) // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
-    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-velours-summer-v', 'noel-5x30-travertin'] },
+    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'] },
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
     tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
     description: [
       "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois ou cinq parfums, selon le coffret.",
       "Chaque coffret est accompagné de sa carte « Merry Christmas », prêt à être glissé sous le sapin."
+    ]
+  },
+  {
+    // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la série « velours rouge » (Seedream 5.5 depuis les vraies photos), choisie par Bola le 2/12.
+    // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
+    card: 'milky-studio', scene: 'milky-velours-ruban', photoFirst: true,
+    gallery: ['milky-studio', 'milky-velours-ruban', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-velours-flamme', 'milky-salon'],
+    formats: [{ id: 'bougie', label: 'Bougie', price: 40 }],
+    keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
+    tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
+    description: [
+      "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
+      "Allumée, elle prolonge le soir comme une page qu’on ne referme pas. Fermée, elle se pose sur une étagère comme un objet de bibliothèque."
     ]
   },
   {
