@@ -312,11 +312,11 @@ const PRODUCTS = [
     ]
   },
   {
-    // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la série « velours rouge » (Seedream 5.5 depuis les vraies photos), choisie par Bola le 2/12.
+    // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
     // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
     handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
-    card: 'milky-studio', scene: 'milky-velours-ruban', photoFirst: true,
-    gallery: ['milky-studio', 'milky-velours-ruban', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-velours-flamme', 'milky-salon'],
+    card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
+    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
     formats: [{ id: 'bougie', label: 'Bougie', price: 40 }],
     keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
