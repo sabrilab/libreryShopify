@@ -53,7 +53,7 @@ const SOON_SHORT = 'Le 30 octobre';   // sous « 100 ml », dans le sélecteur d
 const SOON_NOTE = 'Le 100 ml sort le 30 octobre et les précommandes ouvrent très bientôt. En attendant, le 30 ml et l’échantillon 2 ml sont disponibles.';
 // Libellés « bientôt » propres à un format (sinon ceux du 100 ml ci-dessus)
 const SOON_FMT = {
-  '10': { label: 'Disponible en janvier', short: 'En janvier', note: 'Le 10 ml de ce parfum arrive en janvier. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles dès maintenant.' }
+  '10': { label: 'Rupture de stock', short: 'Rupture', note: 'Le 10 ml de ce parfum est en rupture de stock pour le moment. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles.' }   // Nolwenn, 3/12 : « rupture en attendant »
 };
 
 /* ---------- Noël 2026 (appel de Rafiq, 28/11) ----------
@@ -62,7 +62,8 @@ const SOON_FMT = {
    (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
    Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
 const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
-  coffret: 'coffret-noel', bougie: { name: 'La bougie LIBRERY', price: 40 } };
+  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300 },
+  code: 'CHRISTMAS10', remise: 10 };   // offres de Noël (Bola et Nolwenn, 3/12) : −10 % avec le code, 10 ml offert dès `seuil`, bougie offerte dès `bougie.seuil` dans la limite des stocks
 // Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
 // Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
@@ -317,7 +318,7 @@ const PRODUCTS = [
     handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
     gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
-    formats: [{ id: 'bougie', label: 'Bougie', price: 40 }],
+    formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
     keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
     description: [
@@ -399,6 +400,15 @@ const COLLECTIONS = {
     intro: ["Nos coffrets ouvrent les premières pages de chaque collection. La valeur du Coffret Découverte 2 ml vous est recréditée sur l’achat d’un parfum 100 ml, pendant 30 jours (code non cumulable)."],
     chapters: []
   },
+  /* Travel Size (Nolwenn, 3/12) : les 30 ml et les 10 ml sur une même page, depuis le menu Bibliothèque.
+     Shopify : collection « travel-size » (variantes 30 ml et 10 ml), gabarit à deux grilles */
+  'travel-size': {
+    title: 'Travel Size', number: '—', chapter: 'Les formats voyage', kicker: '30 ml · 10 ml', travel: true,
+    hero: 'camp-trente',
+    epigraph: 'Toute la bibliothèque, au format du voyage.',
+    intro: ["Chaque parfum LIBRERY existe en 30 ml, et désormais en 10 ml : de quoi glisser son extrait dans un sac, une poche de manteau ou une valise, et le garder près de soi toute la journée."],
+    chapters: []
+  },
   'bougies': {
     title: 'Bougies', number: '—', chapter: 'Chapitre à venir', kicker: 'Bientôt',
     hero: 'hero-collection', soon: true, hidden: true, // en pause en attendant les photos (12/10) ; Shopify : collection dépubliée + redirection d'URL
@@ -448,6 +458,8 @@ const STORES = [
 
 /* Noël : le 10 ml « bientôt » sur les parfums hors DIX_ML_DISPO */
 for (const p of PRODUCTS) if (!p.type && !p.formats && !DIX_ML_DISPO.includes(p.handle)) p.soon = (p.soon || []).concat('10');
+/* 10 ml : flacon et son étui (10ml-nouvelles, 3/12) ; Shopify : image de la variante 10 ml */
+for (const p of PRODUCTS) if (!p.type && !p.formats) p.pack10 = p.handle + '-pack10';
 if (typeof SOON_FMT !== 'undefined') SOON_FMT['5x30'] = { label: 'Disponible très bientôt', short: 'Bientôt', note: 'Le coffret de cinq 30 ml arrive très bientôt. Le coffret de trois est disponible dès maintenant.' };
 
 /* Produits en pause : retirés des listes, réactivés en supprimant leur `paused: true`. */

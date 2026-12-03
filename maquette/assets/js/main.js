@@ -106,8 +106,9 @@
     const cur = k => (k === page ? 'aria-current="page"' : '');
     host.outerHTML = `
       <div class="announce" id="announce">
-        <span class="is-on">Un échantillon 2 ml offert avec chaque flacon</span>
-        <span>Livraison offerte dès 100 €</span>
+        ${noel ? `<span class="is-on">Noël : −${NOEL.remise} % avec le code ${NOEL.code}</span>
+        <span>Un 10 ml offert dès ${NOEL.seuil} € d’achat · la bougie Milky dès ${NOEL.bougie.seuil} €</span>` : `<span class="is-on">Un échantillon 2 ml offert avec chaque flacon</span>
+        <span>Livraison offerte dès 100 €</span>`}
       </div>
       <header class="header" id="header">
         <div class="header__in">
@@ -120,6 +121,7 @@
                     <a href="/collection?c=skin-obsession">Skin <em>Obsession</em><small>nouveau</small></a>
                     <a href="/collection?c=summer-vibes">Summer <em>Vibes</em></a>
                     <a href="/collection?c=coffrets">Coffrets</a>
+                    <a href="/collection?c=travel-size">Travel Size<small>30 ml · 10 ml</small></a>
                     ${COLLECTIONS.bougies && !COLLECTIONS.bougies.hidden ? '<a href="/collection?c=bougies">Bougies<small>bientôt</small></a>' : ''}
                     <a href="/bibliotheque">Tous les parfums</a></div>
                   <div class="mega__col"><span class="ui">Choisir</span>
@@ -153,6 +155,7 @@
             <a href="/collection?c=skin-obsession">Skin <em>Obsession</em></a>
             <a href="/collection?c=summer-vibes">Summer <em>Vibes</em></a>
             <a href="/collection?c=coffrets">Coffrets</a>
+            <a href="/collection?c=travel-size">Travel Size</a>
             <a href="/bibliotheque#familles">Par famille olfactive</a>
             <a href="/portrait-olfactif">Portrait olfactif</a>
           </div>
@@ -221,6 +224,7 @@
             <li><a href="/collection?c=skin-obsession">Skin Obsession</a></li>
             <li><a href="/collection?c=summer-vibes">Summer Vibes</a></li>
             <li><a href="/collection?c=coffrets">Coffrets</a></li>
+            <li><a href="/collection?c=travel-size">Travel Size</a></li>
             <li><a href="/bibliotheque#familles">Par famille</a></li></ul></div>
           <div><h4>La maison</h4><ul>
             <li><a href="/preface">La Préface</a></li>
@@ -309,7 +313,7 @@
     const perfumes = PRODUCTS.filter(p => !p.type);
     const opt = v => perfumes.map(p => `<option value="${p.handle}" ${v === p.handle ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
     // vignette 72 × 90 au nombre d'or : le packshot du format choisi (30 ml, version du coffret)
-    const thumb = (p, f) => packPic((f === '30' || f === '10') && p.pack30 ? p.pack30 : (p.fmtImages && p.fmtImages[f] || [])[0] || p.pack || p.card, '', '72px', '', true);
+    const thumb = (p, f) => packPic(f === '10' && p.pack10 ? p.pack10 : (f === '30' || f === '10') && p.pack30 ? p.pack30 : (p.fmtImages && p.fmtImages[f] || [])[0] || p.pack || p.card, '', '72px', '', true);
 
     $('#cart-items').innerHTML = items.length ? items.map(i => `
       <div class="line">
@@ -332,6 +336,8 @@
         ${noel && dixOk.length ? (dixLeft ? `<p class="cart__noel">Plus que ${eur(dixLeft)} pour recevoir un 10&nbsp;ml offert, le cadeau de Noël de la maison.</p>` : `
         <div class="cart__opt cart__opt--noel"><span class="ui">Votre 10 ml offert pour Noël</span>
           <div class="cart__selects"><select data-dix aria-label="10 ml offert">${dixOk.map(p => `<option value="${p.handle}" ${extras.dix === p.handle ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div></div>`) : ''}
+        ${noel ? (total >= NOEL.bougie.seuil ? `<p class="cart__noel"><b>Votre bougie Milky est offerte</b>, dans la limite des stocks disponibles.</p>` : total >= NOEL.seuil ? `<p class="cart__noel">Plus que ${eur(NOEL.bougie.seuil - total)} pour recevoir la bougie Milky offerte (dans la limite des stocks disponibles).</p>` : '') : ''}
+        ${noel ? `<p class="cart__noel">−${NOEL.remise} % sur votre commande avec le code <b>${NOEL.code}</b>, à saisir au paiement.</p>` : ''}
       </div>`
       : `<div class="cart__empty"><p>Votre panier est vide.</p><a class="btn btn--line" href="/bibliotheque">Voir les parfums</a>
           <p class="pdp__small" style="margin-top:24px">Vous hésitez ? <a class="tlink" href="/portrait-olfactif">Portrait olfactif</a></p></div>`;
@@ -370,7 +376,7 @@
       ? `<span class="card__fmts"><span>${f[0].label} — ${isSoon(p, f[0]) ? soonTxt(f[0]).label.toLowerCase() : eur(f[0].price)}</span>${f30 && p.pack30 ? `<span class="card__f30" data-f30>${f30.label} — ${eur(f30.price)}</span>` : ''}</span>`
       : `<span class="card__meta">${esc(p.subtitle || p.type)} — ${formatsOf(p).length > 1 ? 'dès ' : ''}${eur(minPrice(p))}</span>`;
     return `
-      <a class="card" href="/produit?p=${p.handle}">
+      <a class="card" href="/produit?p=${p.handle}${p.fmtLink ? `&amp;format=${p.fmtLink}` : ''}">
         <div class="card__media">
           <div class="card__track">
             <div class="card__slide">${packPic(p.pack || p.card, p.name, S_CARD)}${p.pack30 ? packPic(p.pack30, '', S_CARD, 'card__30') : ''}</div>
@@ -630,6 +636,9 @@
     noelHeaders();
     $$('[data-noel-seuil]').forEach(el => { el.textContent = eur(NOEL.seuil); });
     $$('[data-noel-bougie]').forEach(el => { el.textContent = eur(NOEL.bougie.price); });
+    $$('[data-noel-bougie-seuil]').forEach(el => { el.textContent = eur(NOEL.bougie.seuil); });
+    $$('[data-noel-code]').forEach(el => { el.textContent = NOEL.code; });
+    $$('[data-noel-remise]').forEach(el => { el.textContent = NOEL.remise; });
     $$('[data-prix]').forEach(el => { const [h, f] = el.dataset.prix.split(':'), x = byHandle(h), fm = x && formatsOf(x).find(y => y.id === f); if (fm) el.textContent = eur(fm.price); });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const neige = document.createElement('div'); neige.className = 'neige'; neige.setAttribute('aria-hidden', 'true');
@@ -1033,7 +1042,15 @@
     const key = Object.prototype.hasOwnProperty.call(COLLECTIONS, asked) && !COLLECTIONS[asked].hidden ? asked : 'summer-vibes';
     const col = COLLECTIONS[key];
     if (asked !== null && asked !== key) { const u = new URL(location.href); u.searchParams.set('c', key); history.replaceState(null, '', u); }
-    const items = PRODUCTS.filter(p => p.collection === key);
+    const items = col.travel ? [] : PRODUCTS.filter(p => p.collection === key);
+    const fmtCard = (p, id) => { const f = formatsOf(p).find(x => x.id === id), img = id === '30' ? p.pack30 : p.pack10;
+      return f && img ? card(Object.assign({}, p, { formats: [f], pack: img, pack30: null, fmtLink: id })) : ''; };
+    const perfumes = PRODUCTS.filter(p => !p.type && !p.paused);
+    const dix = perfumes.slice().sort((a, b) => isSoon(a, { id: '10' }) - isSoon(b, { id: '10' }));
+    const travelHTML = !col.travel ? '' : [['30', '30 ml', 'Le format voyage, en vaporisateur.', perfumes], ['10', '10 ml', 'Le format de poche, avec son étui.', dix]].map(([id, t, s, ps]) => `
+      <section class="block" id="f${id}"><div class="wrap">
+        <div class="row-head"><div><h2 class="h2">Les ${t}</h2><p class="muted">${s}</p></div><span class="ui muted">${eur(FORMATS.find(f => f.id === id).price)}</span></div>
+        <div class="grid">${ps.map(p => fmtCard(p, id)).join('')}</div></div></section>`).join('');
     // tuiles « Coffret · Portrait olfactif · Nos adresses » : en fin de page sur Skin Obsession (retour de Nolwenn, 12/10),
     // une seule tuile dans la grille des parfums sur Summer Vibes (validée telle quelle) ; aucune sur les coffrets
     const tilesRow = col.tiles === 'end', tileInGrid = col.tiles === 'grid';
@@ -1055,6 +1072,7 @@
       ${items.length ? `<section class="block"><div class="wrap">
           <div class="row-head"><div><h2 class="h2">Les parfums</h2></div><span class="ui muted">${items.length} ${items.length > 1 ? 'créations' : 'création'}</span></div>
           <div class="grid">${items.map(card).join('')}${tileInGrid ? trialTile() : ''}</div></div></section>` : ''}
+      ${travelHTML}
       ${col.mosaic ? `<section class="${ANIMATIONS ? 'ed-sec' : 'block block--tight'}"><div class="wrap">${mosaic(key)}</div></section>` : ''}
       ${col.chapters.length ? `<section class="block"><div class="wrap chapters">
           ${col.chapters.map(ch => `<article class="split"><h2 class="h2">${ch.h}</h2><div class="prose">${ch.p.map(t => `<p>${t}</p>`).join('')}</div></article>`).join('')}
@@ -1884,7 +1902,7 @@
     const perf = p.perfumer && PERFUMERS[p.perfumer];
     const fmts = formatsOf(p), askedF = new URLSearchParams(location.search).get('format');
     let current = fmts.find(f => f.id === askedF) || fmts[0];   // ?format=5x30 : la page s'ouvre sur ce format (accueil, offres de Noël)
-    const defFmt = p.fmtImages ? current.id : '100';   // packshot montré au chargement
+    const defFmt = p.fmtImages ? current.id : ['30', '10'].includes(current.id) ? current.id : '100';   // packshot montré au chargement
     const isPerfume = !p.type; let picks = [];
     // coffret à composer : nombre de parfums du format choisi (Coffret de Noël : 3 ou 5) ; pick30 = parmi les 30 ml en stock
     const nB = () => current.builder || p.builder || 0, hasB = !!(p.builder || fmts.some(f => f.builder));
@@ -1929,7 +1947,7 @@
     root.innerHTML = `
       <section class="pdp">
         <div class="pdp__media">
-          <div class="pdp__gallery" id="gallery">${dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.ecrin && hasB && !p.sansApercu && !p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
+          <div class="pdp__gallery" id="gallery">${dix && p.pack10 ? `<figure class="is-pack is-gold" data-gold="${p.pack10}" data-fmt="10"${defFmt !== '10' ? ' hidden' : ''}>${pic(p.pack10, p.name + ', 10 ml et son étui', '(max-width: 900px) 100vw, 58vw')}</figure>` : dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.ecrin && hasB && !p.sansApercu && !p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
             // ordinateur : une image par ligne, pleine colonne ; mobile : galerie à glisser
             // un seul packshot à la fois : celui du format choisi (le 30 ml n'apparaît qu'au clic sur « 30 ml »)
             const fmt = g === p.pack ? '100' : g === p.pack30 ? '30' : (p.fmtImages && (ks => ks.length === 1 ? ks[0] : '')(Object.keys(p.fmtImages).filter(k => p.fmtImages[k].includes(g)))) || '';

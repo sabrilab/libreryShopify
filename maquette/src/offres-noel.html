@@ -9,9 +9,16 @@
   <div class="offres-hero__txt wrap">
     <span class="noel-home__kick">Noël chez LIBRERY</span>
     <h1 class="offres-hero__t" id="offres-t">Les offres<br>de <em>Noël</em></h1>
-    <p>Un coffret rouge à composer, une bougie sous le sapin, et un 10&nbsp;ml offert par la maison.</p>
+    <p>Un coffret rouge à composer, une bougie sous le sapin, et les cadeaux de la maison.</p>
   </div>
 </section>
+
+<!-- SECTION : noel-offres — les trois offres de Noël (Bola et Nolwenn, 3/12) ; chiffres repris de NOEL (data.js) -->
+<section class="noel-offres" aria-label="Les offres de Noël"><div class="wrap noel-offres__in">
+  <div class="noel-offres__o"><b>−<span data-noel-remise>10</span>&nbsp;%</b><span>sur votre commande avec le code <strong data-noel-code>CHRISTMAS10</strong></span></div>
+  <div class="noel-offres__o"><b>Un 10&nbsp;ml offert</b><span>dès <span data-noel-seuil>150&nbsp;€</span> d’achat, au choix parmi les parfums en stock</span></div>
+  <div class="noel-offres__o"><b>La bougie Milky offerte</b><span>dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat, dans la limite des stocks disponibles</span></div>
+</div></section>
 
 <!-- SECTION : coffret-builder — le coffret à composer, 3 ou 5 extraits 30 ml -->
 <section class="block offres-coffret" id="coffret"><div class="wrap">
@@ -33,13 +40,13 @@
 <section class="noel-home"><div class="wrap">
   <div class="noel-home__head">
     <h2 class="h1">Les cadeaux de <em>la maison</em></h2>
-    <p>Glissez une bougie sous le sapin : dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml.</p>
+    <p>Dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml ; dès <b data-noel-bougie-seuil>300&nbsp;€</b>, la bougie Milky, dans la limite des stocks disponibles.</p>
   </div>
   <div class="noel-home__grid">
     <a class="noel-home__main noel-home__main--pic" href="/produit?p=coffret-noel">{{pic noel-bibliotheque-main|Une main glisse le coffret de Noël sur une étagère de vieux livres, deux extraits 30 ml en dessous|(max-width: 800px) 100vw, 60vw}}
       <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Un chapitre à glisser dans la bibliothèque</b><span class="tlink">Composer mon coffret</span></span></a>
     <a class="noel-home__tile noel-home__tile--pic" href="/produit?p=bougie-milky">{{pic milky-velours-allumee|La bougie Milky allumée sur du velours bordeaux, son couvercle doré posé à côté|(max-width: 800px) 100vw, 38vw}}
-      <span class="noel-home__cap"><span class="ui">La bougie Milky</span><b><span data-noel-bougie>40&nbsp;€</span></b></span></a>
+      <span class="noel-home__cap"><span class="ui">La bougie Milky</span><b><span data-noel-bougie>45&nbsp;€</span></b><span class="tlink">Offerte dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat</span></span></a>
     <a class="noel-home__tile noel-home__tile--offre noel-home__tile--pic" href="/bibliotheque">{{pic noel-dix-velours|Des extraits 10 ml LIBRERY et leurs étuis sur du velours bordeaux, quelques flocons de neige|(max-width: 800px) 100vw, 38vw}}
       <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
   </div>
