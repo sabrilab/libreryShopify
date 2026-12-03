@@ -1416,3 +1416,16 @@ body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .b
 .nav__new { font-family: var(--sans); font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--grey); margin-left: 6px; }
 .nav__new { color: inherit; opacity: .7; }
 .drawer .nav__new { margin-left: 10px; margin-right: auto; align-self: center; }
+
+/* 3/12 : en-tête des offres de Noël sur la neige (la clé) : texte bordeaux sur le blanc, sans voile sombre */
+.offres-hero--neige { background: #eef0f3; }
+.offres-hero--neige .offres-hero__scrim { background: linear-gradient(to right, rgba(255,255,255,.55), rgba(255,255,255,0) 45%); }
+.offres-hero--neige .offres-hero__txt { color: var(--noel); }
+.offres-hero--neige .offres-hero__txt .noel-home__kick { color: var(--noel); opacity: .8; }
+.offres-hero--neige .offres-hero__txt p { color: #3a2320; }
+.offres-hero--neige img { object-position: 60% 50%; }
+@media (max-width: 800px) {
+  .offres-hero--neige .offres-hero__scrim { background: linear-gradient(to top, rgba(255,255,255,.75), rgba(255,255,255,0) 42%); }
+  .offres-hero--neige .offres-hero__txt { top: auto; bottom: 28px; transform: none; }
+  .offres-hero--neige img { object-position: 30% 50%; }
+}
