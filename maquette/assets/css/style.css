@@ -1411,3 +1411,8 @@ body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .b
 .noel-offres__o strong { letter-spacing: .08em; font-weight: 600; }
 @media (max-width: 800px) { .noel-offres__in { grid-template-columns: 1fr; } .noel-offres__o + .noel-offres__o { border-left: 0; border-top: 1px solid rgba(255,255,255,.25); } .noel-offres__o { padding: 20px 8px; } }
 .noel-offres__o b span { font: inherit; opacity: 1; }
+
+/* 3/12 (Nolwenn) : « nouveau » à côté de Noël dans le menu, comme Skin Obsession */
+.nav__new { font-family: var(--sans); font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--grey); margin-left: 6px; }
+.nav__new { color: inherit; opacity: .7; }
+.drawer .nav__new { margin-left: 10px; margin-right: auto; align-self: center; }

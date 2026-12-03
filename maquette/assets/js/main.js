@@ -133,7 +133,7 @@
                     ${Object.keys(FAMILIES).map(f => `<a href="/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join('')}</div>
                 </div>
               </div>
-              ${noel ? `<a href="/offres-noel" class="nav__noel" ${cur('offres-noel')}>Noël</a>` : ''}
+              ${noel ? `<a href="/offres-noel" class="nav__noel" ${cur('offres-noel')}>Noël<small class="nav__new">nouveau</small></a>` : ''}
               <a href="/preface" ${cur('preface')}>Préface</a>
               <a href="/lexique" ${cur('lexique')}>Lexique</a>
               <a href="/points-de-vente" ${cur('carte')}>Carte <span class="nav__aside">(nos points de vente)</span></a>
@@ -159,7 +159,7 @@
             <a href="/bibliotheque#familles">Par famille olfactive</a>
             <a href="/portrait-olfactif">Portrait olfactif</a>
           </div>
-          ${noel ? '<a href="/offres-noel">Les offres de Noël</a>' : ''}
+          ${noel ? '<a href="/offres-noel">Les offres de Noël<small class="nav__new">nouveau</small></a>' : ''}
           <a href="/preface">Préface</a>
           <a href="/lexique">Lexique</a>
           <a href="/points-de-vente">Carte <span class="nav__aside">(nos points de vente)</span></a>
