@@ -2174,7 +2174,7 @@
         if (t === 'quiz') return quizTile();
         const [h, f] = t.split('@'); const p = byHandle(h); if (!p) return '';
         const fmt = f && formatsOf(p).find(x => x.id === f);
-        return card(fmt ? Object.assign({}, p, { formats: [fmt] }, fmt.id === '30' && p.pack30 ? { pack: p.pack30, pack30: null } : {}) : p);
+        return card(fmt ? Object.assign({}, p, { formats: [fmt] }, fmt.id === '30' && p.pack30 ? { pack: p.pack30, pack30: null } : {}, fmt.id === '10' && p.pack10 ? { pack: p.pack10, pack30: null, fmtLink: '10' } : {}) : p);
       }).join('');
     });
   }
