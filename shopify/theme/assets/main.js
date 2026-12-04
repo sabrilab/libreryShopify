@@ -622,6 +622,8 @@
   /* ================================================================== */
   /* Noël : classe « noel » (flocons sur les boutons, accents rouges) et neige légère sur toutes les pages */
   function initNoel() {
+    // l'en-tête se cale sur l'ouverture de Noël (accueil), désormais visible
+    if (noel && $('.s-hero--noel')) setTimeout(() => dispatchEvent(new Event('scroll')), 0);
     $$('[data-noel]').forEach(el => { if (!noel) el.remove(); else el.hidden = false; });
     if (!noel) return;
     body.classList.add('noel');
@@ -1848,7 +1850,31 @@
     const isPerfume = !p.type; let picks = [];
     // coffret à composer : nombre de parfums du format choisi (Coffret de Noël : 3 ou 5) ; pick30 = parmi les 30 ml en stock
     const nB = () => current.builder || p.builder || 0, hasB = !!(p.builder || fmts.some(f => f.builder));
-    const pool = p.pick30 ? PRODUCTS.filter(x => !x.type && formatsOf(x).some(f => f.id === '30' && !isSoon(x, f) && f.available !== false && !f.absent)) : PRODUCTS.filter(x => !x.type);
+    // pickFmt : format des parfums du coffret ('30', ou '10' façon Carner) ; seuls ceux en stock dans ce format sont proposés
+    const pickF = p.pickFmt || (p.pick30 ? '30' : '');
+    const pool = pickF ? PRODUCTS.filter(x => !x.type && formatsOf(x).some(f => f.id === pickF && !isSoon(x, f) && f.available !== false && !f.absent)) : PRODUCTS.filter(x => !x.type);
+    const pickImg = x => pickF && x.pack30 ? x.pack30 : x.pack;
+    // écrin du coffret (Coffret de Noël, esprit Carner) : le coffret ouvert, sa cale à N alvéoles se remplit au fil du choix.
+    // Chaque alvéole montre le packshot studio du parfum (fond d'origine, jamais détouré), cadré sur le flacon.
+    const alveole = (x, i) => {
+      const b = x && (IMGW[pickImg(x)] || [])[3];
+      if (!x || !b) return `<span class="ecrin__alv is-empty"><span class="ecrin__win"><i>${i + 1}</i></span><b>À choisir</b></span>`;
+      const k = .8 / (b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+      return `<button type="button" class="ecrin__alv" data-rm="${x.handle}" title="Retirer ${esc(x.name)}" style="--k:${k.toFixed(3)};--ia:${b[4]};--cx:${cx.toFixed(3)};--cy:${cy.toFixed(3)};--bg:url('${src(pickImg(x), 1)}');--e:#${b[5].split(' ')[0]}"><span class="ecrin__win"></span><b>${esc(x.name)}</b></button>`;
+    };
+    // version à plat (sans WebGL 2) ; en volume, assets/js/coffret3d.js prend sa place (vrais flacons, vrai emblème)
+    const ecrinCSS = () => `<div class="ecrin__box"><div class="ecrin__lid"><span class="ecrin__mark" style="--emb:url(${LIBRERY_BASE}/parfum/emblem-gravure.png)"></span></div>
+        <div class="ecrin__base"><div class="ecrin__cale">${Array.from({ length: nB() }, (_, i) => alveole(byHandle(picks[i]), i)).join('')}</div></div>
+        <span class="ecrin__carte"><em>Merry Christmas</em><small>Maison LIBRERY · Paris</small></span></div>`;
+    const ecrinCap = () => picks.length < nB()
+      ? `<b>Votre coffret</b> · ${picks.length ? picks.map(h => esc(byHandle(h).name)).join(', ') + ' · ' : ''}encore ${nB() - picks.length} à choisir`
+      : `<b>Votre coffret est prêt</b> · ${picks.map(h => esc(byHandle(h).name)).join(', ')}`;
+    const ecrinHTML = () => `<div class="ecrin" id="ecrin-css" style="--n:${nB()}">${ecrinCSS()}</div><div class="ecrin3d" id="ecrin3d"></div>
+        <p class="ecrin__cap" id="ecrin-cap">${ecrinCap()}</p>
+        <span class="ecrin__aide">Faites-le pivoter · touchez un flacon pour le retirer</span>`;
+    const trioHTML = () => Array.from({ length: nB() }, (_, i) => { const x = byHandle(picks[i]);
+      return x ? `<button type="button" class="trio__s is-on" data-rm="${x.handle}" title="Retirer ${esc(x.name)}"><span class="trio__img">${packPic(pickImg(x), '', '80px', '', true)}</span><span>${esc(x.name)}</span><i aria-hidden="true">×</i></button>`
+        : `<span class="trio__s"><span class="trio__img"><em>${i + 1}</em></span><span>À choisir</span></span>`; }).join('');
     const dix = isPerfume && fmts.some(f => f.id === '10') && !(p.fmtImages && p.fmtImages['10']);
     document.title = `${p.name} — LIBRERY`;
     const sample = fmts.find(f => f.id === '2');
@@ -1865,13 +1891,13 @@
     root.innerHTML = `
       <section class="pdp">
         <div class="pdp__media">
-          <div class="pdp__gallery" id="gallery">${dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
+          <div class="pdp__gallery" id="gallery">${dix ? `<figure class="is-dix" data-fmt="10" hidden><div class="dix" style="--jus:${(typeof JUS !== 'undefined' && JUS[p.handle]) || '#e2d8c9'}"><span class="dix__fiole"><i></i></span><span class="dix__t">${esc(p.name)}<small>10 ml · Extrait de parfum</small></span><span class="slot__note">Photo du 10 ml à venir</span></div></figure>` : ''}${p.ecrin && hasB && !p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}${p.placeholder ? `<figure class="is-slot"><div class="slot slot--pdp"><span class="slot__note">${esc(p.placeholder)}</span></div></figure>` : ''}${p.gallery.map((g, i) => {
             // ordinateur : une image par ligne, pleine colonne ; mobile : galerie à glisser
             // un seul packshot à la fois : celui du format choisi (le 30 ml n'apparaît qu'au clic sur « 30 ml »)
             const fmt = g === p.pack ? '100' : g === p.pack30 ? '30' : (p.fmtImages && Object.keys(p.fmtImages).find(k => p.fmtImages[k].includes(g))) || '';
             // tout packshot (flacon, coffret) est cadré au nombre d'or : frameGold
             return `<figure class="${g === p.pack || g === p.pack30 ? 'is-pack ' : ''}${gold(g) ? `is-gold" data-gold="${g}` : ''}"${fmt ? ` data-fmt="${fmt}"` : ''}${fmt && fmt !== defFmt ? ' hidden' : ''}>${pic(g, p.name, '(max-width: 900px) 100vw, 58vw', '', i === 0)}</figure>`;
-          }).join('')}</div>
+          }).join('')}${p.ecrin && hasB && p.photoFirst ? `<figure class="is-ecrin" id="ecrin">${ecrinHTML()}</figure>` : ''}</div>
           <span class="pdp__count" id="gcount"></span>
         </div>
         <div class="pdp__info"><div class="pdp__box">
@@ -1881,16 +1907,20 @@
           ${p.keyNotes && isPerfume ? `<p class="pdp__notes-line">${esc(p.keyNotes.replace(/ · /g, ', '))}</p>` : ''}
           ${p.families && isPerfume ? `<p class="pdp__fams">Famille ${p.families.map(f => `<a href="/pages/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join(' · ')}</p>` : ''}
           <p class="pdp__desc">${p.tagline}</p>
+          ${p.ecrin && fmts.length > 1 ? '<p class="builder__step">1. Votre coffret</p>' : ''}
           ${fmts.length > 1 ? `<div class="sizes" id="sizes">${fmts.map((f, i) => `<button type="button" data-f="${f.id}" class="${i ? '' : 'is-active'}">${f.label}<small>${isSoon(p, f) ? soonTxt(f).short : eur(f.price)}</small></button>`).join('')}</div>` : ''}
-          ${hasB ? `<div class="builder"><div class="builder__head"><span>Vos parfums${p.pick30 ? ' en 30 ml' : ''}</span><b id="b-count">0 / ${nB()}</b></div>
-            <div class="builder__grid">${pool.map(x => `<button type="button" class="builder__item" data-h="${x.handle}"><span class="builder__thumb">${packPic(p.pick30 && x.pack30 ? x.pack30 : x.pack, '', '(max-width: 800px) 30vw, 9vw', '', true)}</span><span>${esc(x.name)}</span></button>`).join('')}</div></div>` : ''}
+          ${hasB ? `<div class="builder"><div class="builder__head"><span>${p.ecrin ? '2. ' : ''}Vos parfums${pickF ? ` en ${pickF} ml` : ''}</span><b id="b-count">0 / ${nB()}</b></div>
+            ${p.ecrin ? `<div class="trio" id="trio">${trioHTML()}</div>
+            <div class="builder__acts"><button type="button" class="tlink" id="b-hasard">Laissez la maison choisir</button><button type="button" class="tlink" id="b-vider">Tout retirer</button></div>
+            <p class="builder__hint">Touchez un parfum pour le glisser dans votre coffret, touchez-le à nouveau pour le retirer.</p>` : ''}
+            <div class="builder__grid">${pool.map(x => `<button type="button" class="builder__item" data-h="${x.handle}"><span class="builder__thumb">${packPic(pickImg(x), '', '(max-width: 800px) 30vw, 9vw', '', true)}</span><span>${esc(x.name)}${p.ecrin && x.families ? `<small>${esc(x.families[0])}</small>` : ''}</span><em class="builder__n"></em></button>`).join('')}</div></div>` : ''}
           ${isPerfume && !GIFT_WRAP.off && fmts.some(f => giftable(p, f.id)) ? `<label class="pdp__gift" id="gift"${giftable(p, current.id) ? '' : ' hidden'}>
             <input type="checkbox" id="gift-cb"><span class="pdp__gift-img"><img src="${GIFT_WRAP.image}" alt="" width="56" height="70" loading="lazy"></span>
             <span><b>Emballage cadeau, +${eur(GIFT_WRAP.price)}</b><small>Papier noir et or, ruban de satin LIBRERY, noué à la main à Paris.</small></span></label>` : ''}
           <button class="btn btn--block" id="add" ${hasB || isSoon(p, current) ? 'disabled' : ''}>${cta()}</button>
           ${p.soon ? `<p class="pdp__soon" id="soon"${isSoon(p, current) ? '' : ' hidden'}>${esc(soonTxt(current).note)}</p>` : ''}
           ${isPerfume && sample ? `<button type="button" class="tlink pdp__try" id="try">Essayer d’abord : échantillon 2 ml, ${eur(sample.price)}</button>` : ''}
-          <p class="pdp__small">${isPerfume ? `<b>Essayez-le avant de l’ouvrir.</b> Un 2 ml de ${esc(p.name)} accompagne chaque flacon ; s’il ne vous ressemble pas, renvoyez le flacon scellé, le retour est offert.` : p.setOf ? `<b>Une collection entière.</b> Chaque parfum de la collection en extrait 30 ml, réunis dans un même coffret.` : p.pick30 ? `<b>Composé par vous.</b> Choisissez vos extraits parmi les 30 ml disponibles ; le coffret rouge et sa carte « Merry Christmas » les accompagnent.` : `<b>Valeur recréditée.</b> Après votre commande, saisissez le code <b>COFFRET40</b> au paiement d’un flacon 100 ml : 40&nbsp;€ déduits, une fois, pendant 30 jours, non cumulable avec un autre code.`}</p>
+          <p class="pdp__small">${isPerfume ? `<b>Essayez-le avant de l’ouvrir.</b> Un 2 ml de ${esc(p.name)} accompagne chaque flacon ; s’il ne vous ressemble pas, renvoyez le flacon scellé, le retour est offert.` : p.setOf ? `<b>Une collection entière.</b> Chaque parfum de la collection en extrait 30 ml, réunis dans un même coffret.` : pickF ? `<b>Composé par vous.</b> Choisissez vos extraits parmi les ${pickF} ml disponibles ; le coffret rouge et sa carte « Merry Christmas » les accompagnent.` : `<b>Valeur recréditée.</b> Après votre commande, saisissez le code <b>COFFRET40</b> au paiement d’un flacon 100 ml : 40&nbsp;€ déduits, une fois, pendant 30 jours, non cumulable avec un autre code.`}</p>
           <p class="pdp__small">Expédié sous 24 h ouvrées depuis Paris, livré ${eta()}. Deux échantillons offerts avec chaque flacon.</p>
           ${perf ? `<p class="pdp__by">Composé par <a href="#parfumeur">${esc(perf.name)}</a></p>` : ''}
           <div class="accordion">
@@ -1972,9 +2002,30 @@
     $('#more-btn')?.addEventListener('click', e => { $('#more').hidden = false; e.target.remove(); });
 
     function syncPicks() {
-      $$('.builder__item').forEach(x => x.classList.toggle('is-on', picks.includes(x.dataset.h)));
+      $$('.builder__item').forEach(x => { const n = picks.indexOf(x.dataset.h); x.classList.toggle('is-on', n > -1); x.querySelector('.builder__n').textContent = n > -1 ? n + 1 : ''; });
       $('#b-count').textContent = `${picks.length} / ${nB()}`;
+      if ($('#trio')) $('#trio').innerHTML = trioHTML();
+      if ($('#ecrin-css')) { $('#ecrin-css').style.setProperty('--n', nB()); $('#ecrin-css').innerHTML = ecrinCSS(); $('#ecrin-cap').innerHTML = ecrinCap(); }
+      coffret3d?.set(picks, nB());
       $('#add').disabled = picks.length < nB() || isSoon(p, current); $('#add').textContent = cta();
+    }
+    // retirer un parfum depuis le coffret ou la rangée « Vos parfums »
+    const retirer = h => { picks = picks.filter(x => x !== h); syncPicks(); };
+    if (hasB) ['#trio', '#ecrin-css'].forEach(sel => $(sel)?.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) retirer(b.dataset.rm); }));
+    // « Laissez la maison choisir » : complète le coffret avec des parfums disponibles, pris au hasard
+    $('#b-hasard')?.addEventListener('click', () => {
+      const reste = pool.map(x => x.handle).filter(h => !picks.includes(h)).sort(() => Math.random() - .5);
+      picks = picks.concat(reste.slice(0, nB() - picks.length)); syncPicks();
+      if (innerWidth <= 800) $('#ecrin')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#b-vider')?.addEventListener('click', () => { picks = []; syncPicks(); });
+    // le coffret en volume (Three.js), si WebGL 2 ; sinon la version à plat reste
+    let coffret3d = null;
+    if (p.ecrin && hasB && $('#ecrin3d') && hasGL2()) {
+      import('coffret3d').then(m => {
+        coffret3d = m.mount($('#ecrin3d'), { n: nB(), picks, onRemove: retirer });
+        return coffret3d.ready.then(() => $('#ecrin').classList.add('is-3d'));
+      }).catch(() => { coffret3d?.dispose(); coffret3d = null; });
     }
     if (hasB) $$('.builder__item').forEach(b => b.addEventListener('click', () => {
       const h = b.dataset.h, i = picks.indexOf(h);
