@@ -62,7 +62,7 @@ const SOON_FMT = {
    (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
    Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
 const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
-  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300 },
+  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300, offerte: false },   // offerte: false = offre « bougie offerte » masquée partout (Nolwenn, 7/12 : pas encore en stock) ; remettre true pour la réafficher
   code: 'CHRISTMAS10', remise: 10 };   // offres de Noël (Bola et Nolwenn, 3/12) : −10 % avec le code, 10 ml offert dès `seuil`, bougie offerte dès `bougie.seuil` dans la limite des stocks
 // Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
@@ -306,10 +306,12 @@ const PRODUCTS = [
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
     fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'] },
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
-    tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
+    // textes de Nolwenn (7/12) : titre, sous-titre et description
+    storyTitle: 'Parce que chaque histoire mérite son propre écrin.',
+    tagline: 'Composez votre coffret en associant les extraits de parfum de votre choix.',
     description: [
-      "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois ou cinq parfums, selon le coffret.",
-      "Chaque coffret est accompagné de sa carte « Merry Christmas », prêt à être glissé sous le sapin."
+      "Chaque parfum raconte une histoire. À vous de choisir celles que vous souhaitez réunir. Composez votre propre bibliothèque olfactive en sélectionnant vos extraits de parfum 30 ml parmi l’ensemble de nos créations. Trois fragrances, trois univers, trois histoires à découvrir ou à offrir.",
+      "Présenté dans son écrin rouge, le coffret se pare d’un ruban noir et d’une carte de Noël, pour une attention aussi singulière que les parfums qu’il renferme."
     ]
   },
   {

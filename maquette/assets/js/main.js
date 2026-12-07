@@ -22,6 +22,7 @@
   const soonTxt = f => (typeof SOON_FMT !== 'undefined' && f && SOON_FMT[f.id]) || { label: SOON_LABEL, short: SOON_SHORT, note: SOON_NOTE };
   // Noël 2026 : flocons, accueil de Noël, 10 ml offert (data.js : NOEL) ; s'éteint seul après NOEL.fin
   const noel = typeof NOEL !== 'undefined' && NOEL.on && new Date() <= new Date(NOEL.fin + 'T23:59:59');
+  const bougieOn = noel && NOEL.bougie && NOEL.bougie.offerte !== false;   // offre « bougie offerte » (Nolwenn, 7/12 : en pause tant qu'elle n'est pas en stock)
   const dixDispo = () => (typeof DIX_ML_DISPO === 'undefined' ? [] : DIX_ML_DISPO).map(byHandle).filter(p => p && formatsOf(p).some(f => f.id === '10' && f.available !== false && !f.absent));
   const FREE_SHIPPING = 100;
   const body = document.body;
@@ -107,7 +108,7 @@
     host.outerHTML = `
       <div class="announce" id="announce">
         ${noel ? `<span class="is-on">Noël : −${NOEL.remise} % avec le code ${NOEL.code}</span>
-        <span>Un 10 ml offert dès ${NOEL.seuil} € d’achat · la bougie Milky dès ${NOEL.bougie.seuil} €</span>` : `<span class="is-on">Un échantillon 2 ml offert avec chaque flacon</span>
+        <span>Un 10 ml offert dès ${NOEL.seuil} € d’achat${bougieOn ? ` · la bougie Milky dès ${NOEL.bougie.seuil} €` : ''}</span>` : `<span class="is-on">Un échantillon 2 ml offert avec chaque flacon</span>
         <span>Livraison offerte dès 100 €</span>`}
       </div>
       <header class="header" id="header">
@@ -336,7 +337,7 @@
         ${noel && dixOk.length ? (dixLeft ? `<p class="cart__noel">Plus que ${eur(dixLeft)} pour recevoir un 10&nbsp;ml offert, le cadeau de Noël de la maison.</p>` : `
         <div class="cart__opt cart__opt--noel"><span class="ui">Votre 10 ml offert pour Noël</span>
           <div class="cart__selects"><select data-dix aria-label="10 ml offert">${dixOk.map(p => `<option value="${p.handle}" ${extras.dix === p.handle ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div></div>`) : ''}
-        ${noel ? (total >= NOEL.bougie.seuil ? `<p class="cart__noel"><b>Votre bougie Milky est offerte</b>, dans la limite des stocks disponibles.</p>` : total >= NOEL.seuil ? `<p class="cart__noel">Plus que ${eur(NOEL.bougie.seuil - total)} pour recevoir la bougie Milky offerte (dans la limite des stocks disponibles).</p>` : '') : ''}
+        ${bougieOn ? (total >= NOEL.bougie.seuil ? `<p class="cart__noel"><b>Votre bougie Milky est offerte</b>, dans la limite des stocks disponibles.</p>` : total >= NOEL.seuil ? `<p class="cart__noel">Plus que ${eur(NOEL.bougie.seuil - total)} pour recevoir la bougie Milky offerte (dans la limite des stocks disponibles).</p>` : '') : ''}
         ${noel ? `<p class="cart__noel">−${NOEL.remise} % sur votre commande avec le code <b>${NOEL.code}</b>, à saisir au paiement.</p>` : ''}
       </div>`
       : `<div class="cart__empty"><p>Votre panier est vide.</p><a class="btn btn--line" href="/bibliotheque">Voir les parfums</a>
@@ -637,6 +638,10 @@
     $$('[data-noel-seuil]').forEach(el => { el.textContent = eur(NOEL.seuil); });
     $$('[data-noel-bougie]').forEach(el => { el.textContent = eur(NOEL.bougie.price); });
     $$('[data-noel-bougie-seuil]').forEach(el => { el.textContent = eur(NOEL.bougie.seuil); });
+    // offre « bougie offerte » en pause (NOEL.bougie.offerte === false) : ses blocs sont retirés, leurs variantes sans bougie affichées
+    $$('[data-bougie-offre]').forEach(el => { if (!bougieOn) el.remove(); });
+    $$('[data-sans-bougie]').forEach(el => { if (bougieOn) el.remove(); else el.hidden = false; });
+    body.classList.toggle('sans-bougie', !bougieOn);
     $$('[data-noel-code]').forEach(el => { el.textContent = NOEL.code; });
     $$('[data-noel-remise]').forEach(el => { el.textContent = NOEL.remise; });
     $$('[data-prix]').forEach(el => { const [h, f] = el.dataset.prix.split(':'), x = byHandle(h), fm = x && formatsOf(x).find(y => y.id === f); if (fm) el.textContent = eur(fm.price); });
@@ -1990,7 +1995,7 @@
 
       <section class="block"><div class="wrap story">
         <div class="story__margin"></div>
-        <div class="prose">${story.map(t => `<p>${t}</p>`).join('')}
+        <div class="prose">${p.storyTitle ? `<h2 class="h2 story__t">${esc(p.storyTitle)}</h2>` : ''}${story.map(t => `<p>${t}</p>`).join('')}
           ${more.length ? `<div id="more" hidden>${more.map(t => `<p>${t}</p>`).join('')}${p.coda ? `<p>${p.coda.join(' ')}</p>` : ''}</div><button class="tlink more" id="more-btn">Lire la suite</button>` : ''}</div>
         ${p.notes && !p.materials ? `<dl class="story__notes"><div><dt>Tête</dt><dd>${p.notes.tete}</dd></div><div><dt>Cœur</dt><dd>${p.notes.coeur}</dd></div><div><dt>Fond</dt><dd>${p.notes.fond}</dd></div></dl>` : '<div></div>'}
       </div></section>

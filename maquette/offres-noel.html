@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=95630888">
+<link rel="stylesheet" href="/assets/css/style.css?v=55fb97d0">
 <!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
 <script type="importmap">{ "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -35,7 +35,8 @@
   <div class="offres-hero__txt wrap">
     <span class="noel-home__kick">Noël chez LIBRERY</span>
     <h1 class="offres-hero__t" id="offres-t">Les offres<br>de <em>Noël</em></h1>
-    <p>Un coffret rouge à composer, une bougie sous le sapin, et les cadeaux de la maison.</p>
+    <p data-bougie-offre>Un coffret rouge à composer, une bougie sous le sapin, et les cadeaux de la maison.</p>
+    <p data-sans-bougie hidden>Un coffret rouge à composer, et les cadeaux de la maison.</p>
   </div>
 </section>
 
@@ -43,14 +44,15 @@
 <section class="noel-offres" aria-label="Les offres de Noël"><div class="wrap noel-offres__in">
   <div class="noel-offres__o"><b>−<span data-noel-remise>10</span>&nbsp;%</b><span>sur votre commande avec le code <strong data-noel-code>CHRISTMAS10</strong></span></div>
   <div class="noel-offres__o"><b>Un 10&nbsp;ml offert</b><span>dès <span data-noel-seuil>150&nbsp;€</span> d’achat, au choix parmi les parfums en stock</span></div>
-  <div class="noel-offres__o"><b>La bougie Milky offerte</b><span>dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat, dans la limite des stocks disponibles</span></div>
+  <div class="noel-offres__o" data-bougie-offre><b>La bougie Milky offerte</b><span>dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat, dans la limite des stocks disponibles</span></div>
 </div></section>
 
 <!-- SECTION : coffret-builder — le coffret à composer, 3 ou 5 extraits 30 ml -->
 <section class="block offres-coffret" id="coffret"><div class="wrap">
   <div class="offres-coffret__head">
-    <h2 class="h2">Le coffret <em>à composer</em></h2>
-    <p>Choisissez vos extraits 30&nbsp;ml parmi toute la bibliothèque. Le coffret est noué de son ruban noir, avec sa carte de Noël.</p>
+    <!-- textes de Nolwenn (7/12) -->
+    <h2 class="h2">Parce que chaque histoire mérite <em>son propre écrin.</em></h2>
+    <p>Composez votre coffret en associant les extraits de parfum de votre choix.</p>
   </div>
   <div class="offres-coffret__choix">
     <a class="offres-fmt" href="/produit?p=coffret-noel&amp;format=3x30">
@@ -66,12 +68,13 @@
 <section class="noel-home"><div class="wrap">
   <div class="noel-home__head">
     <h2 class="h1">Les cadeaux de <em>la maison</em></h2>
-    <p>Dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml ; dès <b data-noel-bougie-seuil>300&nbsp;€</b>, la bougie Milky, dans la limite des stocks disponibles.</p>
+    <p data-bougie-offre>Dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml ; dès <b data-noel-bougie-seuil>300&nbsp;€</b>, la bougie Milky, dans la limite des stocks disponibles.</p>
+    <p data-sans-bougie hidden>Dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml, au choix parmi les parfums en stock.</p>
   </div>
   <div class="noel-home__grid">
     <a class="noel-home__main noel-home__main--pic" href="/produit?p=coffret-noel"><img src="/assets/img/v2/noel-bibliotheque-main-m.webp?v=3f0a9780" srcset="/assets/img/v2/noel-bibliotheque-main-m.webp?v=3f0a9780 600w, /assets/img/v2/noel-bibliotheque-main.webp?v=3f0a9780 1200w" sizes="(max-width: 800px) 100vw, 60vw" alt="Une main glisse le coffret de Noël sur une étagère de vieux livres, deux extraits 30 ml en dessous" loading="lazy" decoding="async">
       <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Un chapitre à glisser dans la bibliothèque</b><span class="tlink">Composer mon coffret</span></span></a>
-    <a class="noel-home__tile noel-home__tile--pic" href="/produit?p=bougie-milky"><img src="/assets/img/v2/milky-velours-allumee-m.webp?v=56d90bc6" srcset="/assets/img/v2/milky-velours-allumee-m.webp?v=56d90bc6 600w, /assets/img/v2/milky-velours-allumee.webp?v=56d90bc6 1200w" sizes="(max-width: 800px) 100vw, 38vw" alt="La bougie Milky allumée sur du velours bordeaux, son couvercle doré posé à côté" loading="lazy" decoding="async">
+    <a class="noel-home__tile noel-home__tile--pic" href="/produit?p=bougie-milky" data-bougie-offre><img src="/assets/img/v2/milky-velours-allumee-m.webp?v=56d90bc6" srcset="/assets/img/v2/milky-velours-allumee-m.webp?v=56d90bc6 600w, /assets/img/v2/milky-velours-allumee.webp?v=56d90bc6 1200w" sizes="(max-width: 800px) 100vw, 38vw" alt="La bougie Milky allumée sur du velours bordeaux, son couvercle doré posé à côté" loading="lazy" decoding="async">
       <span class="noel-home__cap"><span class="ui">La bougie Milky</span><b><span data-noel-bougie>45&nbsp;€</span></b><span class="tlink">Offerte dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat</span></span></a>
     <a class="noel-home__tile noel-home__tile--offre noel-home__tile--pic" href="/bibliotheque"><img src="/assets/img/v2/noel-dix-velours-m.webp?v=ad669010" srcset="/assets/img/v2/noel-dix-velours-m.webp?v=ad669010 1200w, /assets/img/v2/noel-dix-velours.webp?v=ad669010 1920w" sizes="(max-width: 800px) 100vw, 38vw" alt="Des extraits 10 ml LIBRERY et leurs étuis sur du velours bordeaux, quelques flocons de neige" loading="lazy" decoding="async">
       <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
@@ -93,8 +96,8 @@
 <div id="site-footer"></div>
 <script src="/assets/js/logo.js?v=5a17e5f9"></script>
 <script src="/assets/js/imgw.js?v=a04f5b90"></script>
-<script src="/assets/js/data.js?v=53bc6bf1"></script>
+<script src="/assets/js/data.js?v=fc9e3873"></script>
 <script src="/assets/js/paiement.js?v=7ab22a53"></script>
-<script src="/assets/js/main.js?v=35b5cec8"></script>
+<script src="/assets/js/main.js?v=e7aad69c"></script>
 </body>
 </html>
