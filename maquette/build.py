@@ -13,7 +13,7 @@ def ver(path):
 from PIL import Image
 
 # packshots (flacons, coffrets sur fond studio) : cadrés au nombre d'or partout (gold() dans main.js)
-PACKSHOT = re.compile(r'-pack(30)?$|^discovery-')
+PACKSHOT = re.compile(r'-pack(30|10)?$|^discovery-')
 def gold(f):
     """boîte du produit [x0, y0, x1, y1] (fractions de l'image), hauteur/largeur de l'image,
     couleurs des bords gauche puis droit (5 + 5, de haut en bas) pour prolonger le fond"""
@@ -74,7 +74,7 @@ for f in sorted((root / 'src').glob('[!_]*.html')):
            + '<div id="site-header"></div>\n<main>\n' + body.rstrip() + '\n</main>\n<div id="site-footer"></div>\n'
            + meta.get('scripts', '').replace('\\n', '\n')
            + js + '</body>\n</html>\n')
-    for m in ('chevet3d.js', 'chevet-photo.js'):      # modules du chevet (carte d'import), versionnés eux aussi
+    for m in ('chevet3d.js', 'chevet-photo.js', 'coffret3d.js'):      # modules du chevet (carte d'import), versionnés eux aussi
         out = out.replace('"/assets/js/%s"' % m, '"/assets/js/%s?v=%s"' % (m, ver('/assets/js/' + m)))
     (root / f.name).write_text(out, encoding='utf8')
     print('ok', f.name)

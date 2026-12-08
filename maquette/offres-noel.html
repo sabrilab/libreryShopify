@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les offres de Noël — LIBRERY</title>
+<meta name="description" content="LIBRERY — la bibliothèque olfactive, où chaque fragrance se fait récit et chaque note, un souvenir. Extraits de parfum, Paris.">
+<link rel="icon" type="image/png" href="/assets/img/v2/emblem-brun.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20ef0548">
+<!-- modules chargés à la demande (cadran solaire du sillage, chevet de l'accueil) : Three.js r170, comme la visionneuse /parfum -->
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "chevet3d": "/assets/js/chevet3d.js?v=38f72934",
+  "chevet-photo": "/assets/js/chevet-photo.js?v=5bdd93ef",
+  "sillage3d": "/assets/js/sillage3d.js?v=3e588f76",
+  "coffret3d": "/assets/js/coffret3d.js?v=ebc215ed"
+} }</script>
+<script>try{if(sessionStorage.getItem("librery-vu"))document.documentElement.classList.add("is-seen")}catch(e){}</script>
+</head>
+<body data-page="offres-noel" class="" data-run="Les offres de Noël">
+<div id="site-header"></div>
+<main>
+<!-- PAGE : les offres de Noël (Rafik et Nolwenn, 2/12) : le coffret à composer d'abord, puis les cadeaux de la maison et la campagne.
+     On y arrive depuis l'accueil (juste après le film) et depuis la Bibliothèque. (Shopify : page « offres-noel », sections ci-dessous) -->
+
+<!-- SECTION : image-banner — la clé dans la neige, le coffret de Noël (en une pièce, comme le vrai) ; Nolwenn, 3/12 : « celle-là en header » -->
+<section class="offres-hero offres-hero--neige" aria-labelledby="offres-t">
+  <picture><source media="(max-width: 800px)" srcset="/assets/img/v2/noel-h-cle-portrait.webp?v="><img src="/assets/img/v2/noel-h-cle-m.webp?v=b803c7a5" srcset="/assets/img/v2/noel-h-cle-m.webp 1200w, /assets/img/v2/noel-h-cle.webp 1920w" sizes="100vw" alt="Le coffret de Noël LIBRERY noué de son ruban noir et une clé ancienne posés dans la neige" fetchpriority="high" decoding="async"></picture>
+  <div class="offres-hero__scrim"></div>
+  <div class="offres-hero__txt wrap">
+    <span class="noel-home__kick">Noël chez LIBRERY</span>
+    <h1 class="offres-hero__t" id="offres-t">Les offres<br>de <em>Noël</em></h1>
+    <p data-bougie-offre>Un coffret rouge à composer, une bougie sous le sapin, et les cadeaux de la maison.</p>
+    <p data-sans-bougie hidden>Un coffret rouge à composer, et les cadeaux de la maison.</p>
+  </div>
+</section>
+
+<!-- SECTION : noel-offres — les trois offres de Noël (Bola et Nolwenn, 3/12) ; chiffres repris de NOEL (data.js) -->
+<section class="noel-offres" aria-label="Les offres de Noël"><div class="wrap noel-offres__in">
+  <div class="noel-offres__o"><b>−<span data-noel-remise>10</span>&nbsp;%</b><span>sur votre commande avec le code <strong data-noel-code>CHRISTMAS10</strong></span></div>
+  <div class="noel-offres__o"><b>Un 10&nbsp;ml offert</b><span>dès <span data-noel-seuil>150&nbsp;€</span> d’achat, au choix parmi les parfums en stock</span></div>
+  <div class="noel-offres__o" data-bougie-offre><b>La bougie Milky offerte</b><span>dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat, dans la limite des stocks disponibles</span></div>
+</div></section>
+
+<!-- SECTION : coffret-builder — le coffret à composer, 3 ou 5 extraits 30 ml -->
+<section class="block offres-coffret" id="coffret"><div class="wrap">
+  <div class="offres-coffret__head">
+    <!-- textes de Nolwenn (7/12) -->
+    <h2 class="h2">Parce que chaque histoire mérite <em>son propre écrin.</em></h2>
+    <p>Composez votre coffret en associant les extraits de parfum de votre choix.</p>
+  </div>
+  <div class="offres-coffret__choix">
+    <a class="offres-fmt" href="/produit?p=coffret-noel&amp;format=3x30">
+      <span class="offres-fmt__img"><img src="/assets/img/v2/discovery-noel-3x30-m.webp?v=efc7a060" srcset="/assets/img/v2/discovery-noel-3x30-m.webp?v=efc7a060 720w, /assets/img/v2/discovery-noel-3x30.webp?v=efc7a060 1200w" sizes="(max-width: 800px) 100vw, 40vw" alt="Le coffret de Noël compact, pour trois extraits 30 ml" loading="lazy" decoding="async"></span>
+      <span class="offres-fmt__txt"><span class="ui">Le coffret compact</span><b>3 extraits 30&nbsp;ml</b><span class="offres-fmt__px" data-prix="coffret-noel:3x30"></span><span class="tlink">Composer</span></span></a>
+    <a class="offres-fmt" href="/produit?p=coffret-noel&amp;format=5x30">
+      <span class="offres-fmt__img"><img src="/assets/img/v2/discovery-noel-5x30-m.webp?v=b216a1f8" srcset="/assets/img/v2/discovery-noel-5x30-m.webp?v=b216a1f8 720w, /assets/img/v2/discovery-noel-5x30.webp?v=b216a1f8 1200w" sizes="(max-width: 800px) 100vw, 40vw" alt="Le grand coffret de Noël, pour cinq extraits 30 ml" loading="lazy" decoding="async"></span>
+      <span class="offres-fmt__txt"><span class="ui">Le grand coffret</span><b>5 extraits 30&nbsp;ml</b><span class="offres-fmt__px" data-prix="coffret-noel:5x30"></span><span class="tlink">Composer</span></span></a>
+  </div>
+</div></section>
+
+<!-- SECTION : noel-gifts — les cadeaux de la maison (bougie, 10 ml offert) -->
+<section class="noel-home"><div class="wrap">
+  <div class="noel-home__head">
+    <h2 class="h1">Les cadeaux de <em>la maison</em></h2>
+    <p data-bougie-offre>Dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml ; dès <b data-noel-bougie-seuil>300&nbsp;€</b>, la bougie Milky, dans la limite des stocks disponibles.</p>
+    <p data-sans-bougie hidden>Dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml, au choix parmi les parfums en stock.</p>
+  </div>
+  <div class="noel-home__grid">
+    <a class="noel-home__main noel-home__main--pic" href="/produit?p=coffret-noel"><img src="/assets/img/v2/noel-bibliotheque-main-m.webp?v=3f0a9780" srcset="/assets/img/v2/noel-bibliotheque-main-m.webp?v=3f0a9780 600w, /assets/img/v2/noel-bibliotheque-main.webp?v=3f0a9780 1200w" sizes="(max-width: 800px) 100vw, 60vw" alt="Une main glisse le coffret de Noël sur une étagère de vieux livres, deux extraits 30 ml en dessous" loading="lazy" decoding="async">
+      <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Un chapitre à glisser dans la bibliothèque</b><span class="tlink">Composer mon coffret</span></span></a>
+    <a class="noel-home__tile noel-home__tile--pic" href="/produit?p=bougie-milky" data-bougie-offre><img src="/assets/img/v2/milky-velours-allumee-m.webp?v=56d90bc6" srcset="/assets/img/v2/milky-velours-allumee-m.webp?v=56d90bc6 600w, /assets/img/v2/milky-velours-allumee.webp?v=56d90bc6 1200w" sizes="(max-width: 800px) 100vw, 38vw" alt="La bougie Milky allumée sur du velours bordeaux, son couvercle doré posé à côté" loading="lazy" decoding="async">
+      <span class="noel-home__cap"><span class="ui">La bougie Milky</span><b><span data-noel-bougie>45&nbsp;€</span></b><span class="tlink">Offerte dès <span data-noel-bougie-seuil>300&nbsp;€</span> d’achat</span></span></a>
+    <a class="noel-home__tile noel-home__tile--offre noel-home__tile--pic" href="/bibliotheque"><img src="/assets/img/v2/noel-dix-velours-m.webp?v=ad669010" srcset="/assets/img/v2/noel-dix-velours-m.webp?v=ad669010 1200w, /assets/img/v2/noel-dix-velours.webp?v=ad669010 1920w" sizes="(max-width: 800px) 100vw, 38vw" alt="Des extraits 10 ml LIBRERY et leurs étuis sur du velours bordeaux, quelques flocons de neige" loading="lazy" decoding="async">
+      <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
+  </div>
+</div></section>
+
+<!-- SECTION : image-mosaic — la campagne de Noël -->
+<section class="block offres-mosaic" aria-label="La campagne de Noël"><div class="wrap">
+  <figure class="offres-mosaic__a"><img src="/assets/img/v2/noel-sac-m.webp?v=65c6ab69" srcset="/assets/img/v2/noel-sac-m.webp?v=65c6ab69 600w, /assets/img/v2/noel-sac.webp?v=65c6ab69 1200w" sizes="(max-width: 800px) 100vw, 38vw" alt="Une femme en manteau noir dans une rue enneigée de Paris, le sac LIBRERY à la main" loading="lazy" decoding="async"></figure>
+  <figure class="offres-mosaic__b"><img src="/assets/img/v2/noel-velours-hot-sand-m.webp?v=aca073a6" srcset="/assets/img/v2/noel-velours-hot-sand-m.webp?v=aca073a6 1200w, /assets/img/v2/noel-velours-hot-sand.webp?v=aca073a6 1920w" sizes="(max-width: 800px) 100vw, 60vw" alt="Le coffret de Noël et un extrait Hot Sand sur du velours bordeaux" loading="lazy" decoding="async"></figure>
+  <figure class="offres-mosaic__c"><img src="/assets/img/v2/noel-h-neige-m.webp?v=5e0393de" srcset="/assets/img/v2/noel-h-neige-m.webp?v=5e0393de 1200w, /assets/img/v2/noel-h-neige.webp?v=5e0393de 1920w" sizes="(max-width: 800px) 100vw, 60vw" alt="Le coffret rouge seul dans une plaine de neige, des pas qui y mènent" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section class="block block--tight"><div class="wrap letter">
+  <div><h2 class="h2">Vous hésitez ?</h2><p>Quatre questions sur la personne à qui vous l’offrez.</p></div>
+  <div><a class="btn" href="/portrait-olfactif">Portrait olfactif</a></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/logo.js?v=5a17e5f9"></script>
+<script src="/assets/js/imgw.js?v=a04f5b90"></script>
+<script src="/assets/js/data.js?v=fc9e3873"></script>
+<script src="/assets/js/paiement.js?v=7ab22a53"></script>
+<script src="/assets/js/main.js?v=d69d9c5f"></script>
+</body>
+</html>
