@@ -38,12 +38,13 @@ PAGES = {
     'offrir': 'page.offrir',
     'services': 'page.services',
     'contact': 'page.contact',
+    'offres-noel': 'page.offres-noel',   # Noël 2026 : page Shopify « offres-noel »
     'produit': 'product',
     'collection': 'collection',
 }
 # /labo (non lié dans la navigation) et /parfum/ (visionneuse à ne pas montrer) ne passent pas sur Shopify.
 
-ROUTES_PAGES = 'bibliotheque|preface|lexique|points-de-vente|portrait-olfactif|offrir|services|contact'
+ROUTES_PAGES = 'bibliotheque|preface|lexique|points-de-vente|portrait-olfactif|offrir|services|contact|offres-noel'
 
 ERREURS = []
 

@@ -134,7 +134,7 @@
                     ${Object.keys(FAMILIES).map(f => `<a href="/pages/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join('')}</div>
                 </div>
               </div>
-              ${noel ? `<a href="/offres-noel" class="nav__noel" ${cur('offres-noel')}>Noël<small class="nav__new">nouveau</small></a>` : ''}
+              ${noel ? `<a href="/pages/offres-noel" class="nav__noel" ${cur('offres-noel')}>Noël<small class="nav__new">nouveau</small></a>` : ''}
               <a href="/pages/preface" ${cur('preface')}>Préface</a>
               <a href="/pages/lexique" ${cur('lexique')}>Lexique</a>
               <a href="/pages/points-de-vente" ${cur('carte')}>Carte <span class="nav__aside">(nos points de vente)</span></a>
@@ -160,7 +160,7 @@
             <a href="/pages/bibliotheque#familles">Par famille olfactive</a>
             <a href="/pages/portrait-olfactif">Portrait olfactif</a>
           </div>
-          ${noel ? '<a href="/offres-noel">Les offres de Noël<small class="nav__new">nouveau</small></a>' : ''}
+          ${noel ? '<a href="/pages/offres-noel">Les offres de Noël<small class="nav__new">nouveau</small></a>' : ''}
           <a href="/pages/preface">Préface</a>
           <a href="/pages/lexique">Lexique</a>
           <a href="/pages/points-de-vente">Carte <span class="nav__aside">(nos points de vente)</span></a>
