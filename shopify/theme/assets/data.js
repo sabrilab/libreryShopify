@@ -53,7 +53,7 @@ const SOON_SHORT = 'Le 30 octobre';   // sous « 100 ml », dans le sélecteur d
 const SOON_NOTE = 'Le 100 ml sort le 30 octobre et les précommandes ouvrent très bientôt. En attendant, le 30 ml et l’échantillon 2 ml sont disponibles.';
 // Libellés « bientôt » propres à un format (sinon ceux du 100 ml ci-dessus)
 const SOON_FMT = {
-  '10': { label: 'Disponible en janvier', short: 'En janvier', note: 'Le 10 ml de ce parfum arrive en janvier. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles dès maintenant.' }
+  '10': { label: 'Rupture de stock', short: 'Rupture', note: 'Le 10 ml de ce parfum est en rupture de stock pour le moment. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles.' }   // Nolwenn, 3/12 : « rupture en attendant »
 };
 
 /* ---------- Noël 2026 (appel de Rafiq, 28/11) ----------
@@ -62,7 +62,8 @@ const SOON_FMT = {
    (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
    Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
 const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
-  coffret: 'coffret-noel', bougie: { name: 'La bougie LIBRERY', price: 40 } };
+  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300, offerte: false },   // offerte: false = offre « bougie offerte » masquée partout (Nolwenn, 7/12 : pas encore en stock) ; remettre true pour la réafficher
+  code: 'CHRISTMAS10', remise: 10 };   // offres de Noël (Bola et Nolwenn, 3/12) : −10 % avec le code, 10 ml offert dès `seuil`, bougie offerte dès `bougie.seuil` dans la limite des stocks
 // Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
 // Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
@@ -112,8 +113,8 @@ const PRODUCTS = [
     handle: 'vanilla-plum', folio: 39, name: 'Vanilla Plum', collection: 'skin-obsession', isNew: true, perfumer: 'coralie-spicher',
     tagline: 'L’obsession d’une douceur que l’on veut retenir.',
     keyNotes: 'Prune · Cuir · Vanille', families: ['Gourmand', 'Ambré'],
-    pack: 'vanilla-plum-pack', card: 'vanilla-plum-1', pack30: 'vanilla-plum-pack30', fmtImages: { '10': ['vanilla-plum-pack10', 'vanilla-plum-pack10-etui'] }, scene: 'vanilla-plum-2',
-    gallery: ['vanilla-plum-pack', 'vanilla-plum-pack30', 'vanilla-plum-pack10', 'vanilla-plum-pack10-etui', 'ecrin-vanilla-plum', 'vanilla-plum-2', 'vanilla-plum-mod', 'prune-livres', 'vanilla-plum-1'],
+    pack: 'vanilla-plum-pack', card: 'vanilla-plum-1', pack30: 'vanilla-plum-pack30', scene: 'vanilla-plum-2',
+    gallery: ['vanilla-plum-pack', 'vanilla-plum-pack30', 'ecrin-vanilla-plum', 'vanilla-plum-2', 'vanilla-plum-mod', 'prune-livres', 'vanilla-plum-1'],
     description: [
       "Il y a les parfums que l’on découvre. Et il y a ceux vers lesquels on se surprend à revenir.",
       "Vanilla Plum est né du désir de retrouver une sensation : celle d’un fruit mûr enveloppé dans une étreinte chaude, crémeuse et réconfortante.",
@@ -138,8 +139,8 @@ const PRODUCTS = [
     handle: 'magnetic-flowers', folio: 41, name: 'Magnetic Flowers', collection: 'skin-obsession', isNew: true, perfumer: 'coralie-spicher',
     tagline: 'L’obsession d’une attraction florale.',
     keyNotes: 'Sésame · Tubéreuse · Santal', families: ['Floral', 'Fruité'],
-    pack: 'magnetic-flowers-pack', card: 'magnetic-flowers-1', pack30: 'magnetic-flowers-pack30', fmtImages: { '10': ['magnetic-flowers-pack10', 'magnetic-flowers-pack10-etui'] }, scene: 'magnetic-flowers-1',
-    gallery: ['magnetic-flowers-pack', 'magnetic-flowers-pack30', 'magnetic-flowers-pack10', 'magnetic-flowers-pack10-etui', 'ecrin-magnetic-flowers', 'magnetic-flowers-1', 'magnetic-flowers-mod', 'ecrin-contenu', 'poire-livres', 'magnetic-flowers-30'],
+    pack: 'magnetic-flowers-pack', card: 'magnetic-flowers-1', pack30: 'magnetic-flowers-pack30', scene: 'magnetic-flowers-1',
+    gallery: ['magnetic-flowers-pack', 'magnetic-flowers-pack30', 'ecrin-magnetic-flowers', 'magnetic-flowers-1', 'magnetic-flowers-mod', 'ecrin-contenu', 'poire-livres', 'magnetic-flowers-30'],
     description: [
       "Certaines fleurs sont admirées pour leur beauté. D’autres possèdent un pouvoir d’attraction presque instinctif.",
       "Magnetic Flowers est né de cette fascination : un bouquet de fleurs blanches, lumineux et opulent, dont les facettes se dévoilent lentement sur la peau.",
@@ -164,8 +165,8 @@ const PRODUCTS = [
     handle: 'tonka-love', folio: 43, name: 'Tonka Love', collection: 'skin-obsession', isNew: true, perfumer: 'coralie-spicher',
     tagline: 'L’irrésistible chaleur de la tonka.',
     keyNotes: 'Cardamome · Tonka · Cèdre', families: ['Gourmand', 'Boisé'],
-    pack: 'tonka-love-pack', card: 'tonka-love-1', pack30: 'tonka-love-pack30', fmtImages: { '10': ['tonka-love-pack10', 'tonka-love-pack10-etui'] }, scene: 'tonka-love-1',
-    gallery: ['tonka-love-pack', 'tonka-love-pack30', 'tonka-love-pack10', 'tonka-love-pack10-etui', 'ecrin-tonka-love', 'tonka-love-1', 'tonka-love-mod', 'tonka-capot', 'tonka-love-2'],
+    pack: 'tonka-love-pack', card: 'tonka-love-1', pack30: 'tonka-love-pack30', scene: 'tonka-love-1',
+    gallery: ['tonka-love-pack', 'tonka-love-pack30', 'ecrin-tonka-love', 'tonka-love-1', 'tonka-love-mod', 'tonka-capot', 'tonka-love-2'],
     description: [
       "Certains ingrédients ont une présence qui s’attarde dans la mémoire. La tonka est de ceux-là. Chaude, veloutée, naturellement addictive, elle est au cœur de Tonka Love.",
       "Le parfum s’ouvre sur l’amande grillée, à la facette chaude et toastée, éclairée par la bergamote d’Italie. Le poivre et la cardamome du Guatemala ajoutent une étincelle vive et aromatique.",
@@ -191,8 +192,8 @@ const PRODUCTS = [
     handle: 'hot-sand', folio: 21, name: 'Hot Sand', collection: 'summer-vibes', perfumer: 'chris-maurice',
     tagline: 'Jasmin lumineux, chocolat blanc fondant et santal crémeux, dans une gourmandise solaire et addictive.',
     keyNotes: 'Jasmin · Chocolat blanc · Santal', families: ['Gourmand', 'Floral'],
-    pack: 'hot-sand-pack', card: 'hot-sand-1', pack30: 'hot-sand-pack30', fmtImages: { '10': ['hot-sand-pack10', 'hot-sand-pack10-etui'] }, scene: 'hot-sand-1',
-    gallery: ['hot-sand-pack', 'hot-sand-pack30', 'hot-sand-pack10', 'hot-sand-pack10-etui', 'ecrin-hot-sand', 'hot-sand-1', 'hot-sand-mod', 'camp-blanche', 'hero-portrait'],
+    pack: 'hot-sand-pack', card: 'hot-sand-1', pack30: 'hot-sand-pack30', scene: 'hot-sand-1',
+    gallery: ['hot-sand-pack', 'hot-sand-pack30', 'ecrin-hot-sand', 'hot-sand-1', 'hot-sand-mod', 'camp-blanche', 'hero-portrait'],
     description: [
       "Hot Sand capture la douceur aérienne d’une gourmandise d’été, où le sable encore tiède caresse la peau dorée par le soleil.",
       "En tête, l’eau de jasmin et l’orchidée flottent comme un souffle léger et lumineux, tandis que la ganache de chocolat blanc, la crème chantilly et le lait d’amande fondent en un cœur délicieusement crémeux. En fond, le cèdre, le santal crémeux et le musc blanc enveloppent la peau d’une chaleur douce et réconfortante, comme le souvenir tendre d’une journée au soleil.",
@@ -204,8 +205,8 @@ const PRODUCTS = [
     handle: 'mango-wave', folio: 23, name: 'Mango Wave', collection: 'summer-vibes', perfumer: 'chris-maurice',
     tagline: 'Mangue juteuse, framboise éclatante et ambre gourmand, dans un sillage solaire, fruité et irrésistible.',
     keyNotes: 'Mangue · Framboise · Ambre', families: ['Fruité', 'Ambré'],
-    pack: 'mango-wave-pack', card: 'mango-wave-pack', pack30: 'mango-wave-pack30', fmtImages: { '10': ['mango-wave-pack10', 'mango-wave-pack10-etui'] }, scene: 'mango-wave-reflet',
-    gallery: ['mango-wave-pack', 'mango-wave-pack30', 'mango-wave-pack10', 'mango-wave-pack10-etui', 'mango-wave-reflet', 'mango-wave-mangue', 'cover-pile'],
+    pack: 'mango-wave-pack', card: 'mango-wave-pack', pack30: 'mango-wave-pack30', scene: 'mango-wave-reflet',
+    gallery: ['mango-wave-pack', 'mango-wave-pack30', 'mango-wave-reflet', 'mango-wave-mangue', 'cover-pile'],
     description: [
       "Mango Wave est une vague d’énergie fruitée et de douceur gourmande. En tête, la mangue juteuse et l’orange acidulée éclatent comme un souffle lumineux, vibrant sur la peau.",
       "Le cœur, fruité et floral, mêle grenade, framboise et jasmin, esquissant la douceur d’un soir d’été suspendu entre chaleur et éclat. En fond, l’ambre, la mousse de chêne et la cassonade caramélisée composent un sillage captivant, riche et enveloppant.",
@@ -217,8 +218,8 @@ const PRODUCTS = [
     handle: 'sun-ice', folio: 25, name: 'Sun Ice', collection: 'summer-vibes', perfumer: 'nathalie-feisthauer',
     tagline: 'Pistache grillée, vanille de Tahiti et bois de santal, dans une gourmandise solaire, crémeuse et enveloppante.',
     keyNotes: 'Cassis · Pistache grillée · Vanille', families: ['Gourmand', 'Fruité'],
-    pack: 'sun-ice-pack', card: 'sun-ice-1', pack30: 'sun-ice-pack30', fmtImages: { '10': ['sun-ice-pack10', 'sun-ice-pack10-etui'] }, scene: 'sun-ice-1',
-    gallery: ['sun-ice-pack', 'sun-ice-pack30', 'sun-ice-pack10', 'sun-ice-pack10-etui', 'sun-ice-1', 'sun-ice-2', 'camp-livre'],
+    pack: 'sun-ice-pack', card: 'sun-ice-1', pack30: 'sun-ice-pack30', scene: 'sun-ice-1',
+    gallery: ['sun-ice-pack', 'sun-ice-pack30', 'sun-ice-1', 'sun-ice-2', 'camp-livre'],
     description: [
       "Sun Ice est une composition solaire, florale et gourmande, inspirée du plaisir d’une glace artisanale à la pistache, ce délice glacé qui fond lentement sous le soleil d’été, entre douceur sucrée et fraîcheur réconfortante.",
       "La fragrance s’ouvre sur une envolée pétillante de cassis et de bergamote d’Italie. Au cœur, la pomme croquante, la pistache grillée, le toffee caramélisé et l’héliotrope velouté composent une partition savoureuse, rappelant les notes dorées d’une gelateria au bord de mer.",
@@ -230,8 +231,8 @@ const PRODUCTS = [
     handle: 'palmeira', folio: 27, name: 'Palmeira', collection: 'summer-vibes', perfumer: 'chris-maurice',
     tagline: 'Fruits rouges juteux, violette et rose élégante, puis praline et santal, dans un sillage fruité, floral et chaleureux.',
     keyNotes: 'Framboise · Violette · Praline', families: ['Fruité', 'Floral'],
-    pack: 'palmeira-pack', card: 'palmeira-pack', pack30: 'palmeira-pack30', fmtImages: { '10': ['palmeira-pack10', 'palmeira-pack10-etui'] }, scene: 'palmeira-bois',
-    gallery: ['palmeira-pack', 'palmeira-pack30', 'palmeira-pack10', 'palmeira-pack10-etui', 'palmeira-bois', 'hero-summer', 'cover-pile'],
+    pack: 'palmeira-pack', card: 'palmeira-pack', pack30: 'palmeira-pack30', scene: 'palmeira-bois',
+    gallery: ['palmeira-pack', 'palmeira-pack30', 'palmeira-bois', 'hero-summer', 'cover-pile'],
     description: [
       "Palmeira s’ouvre comme une promenade sous les frondaisons d’un jardin d’été, où la lumière danse entre les feuilles et s’attarde sur les fruits.",
       "En tête, framboise, fraise, cassis et myrtille éclatent en un accord lumineux et juteux, comme un panier de baies fraîchement cueillies. Au cœur, un bouquet élégant de violette, rose, prune et Ambroxan apporte profondeur et sophistication, telle une lumière qui traverse les pages d’un récit d’été.",
@@ -243,8 +244,8 @@ const PRODUCTS = [
     handle: 'ambert-sunset', folio: 29, name: 'Ambert Sunset', collection: 'summer-vibes', perfumer: 'chris-maurice',
     tagline: 'Abricot doré, safran et osmanthus, puis rose, iris et jasmin, sur un fond d’ambre, de cuir et de santal.',
     keyNotes: 'Abricot · Iris · Cuir · Ambre', families: ['Ambré', 'Floral'],
-    pack: 'ambert-sunset-pack', card: 'ambert-sunset-1', pack30: 'ambert-sunset-pack30', fmtImages: { '10': ['ambert-sunset-pack10', 'ambert-sunset-pack10-etui'] }, scene: 'ambert-sunset-1',
-    gallery: ['ambert-sunset-pack', 'ambert-sunset-pack30', 'ambert-sunset-pack10', 'ambert-sunset-pack10-etui', 'ambert-sunset-1', 'ambert-sunset-2', 'ambert-sunset-mod', 'hero-collection'],
+    pack: 'ambert-sunset-pack', card: 'ambert-sunset-1', pack30: 'ambert-sunset-pack30', scene: 'ambert-sunset-1',
+    gallery: ['ambert-sunset-pack', 'ambert-sunset-pack30', 'ambert-sunset-1', 'ambert-sunset-2', 'ambert-sunset-mod', 'hero-collection'],
     description: [
       "Ambert Sunset s’ouvre comme le dernier souffle d’un jour d’été, lorsque le ciel se pare de teintes dorées et que l’air devient plus doux, presque tangible.",
       "Dès l’ouverture, l’abricot velouté, le safran épicé et l’osmanthus lumineux esquissent les premiers rayons d’un coucher de soleil. Au cœur, la rose, l’iris pallida poudré et le jasmin composent une partition florale noble et vibrante, presque crépusculaire. En fond, le cuir, l’ambre et le santal s’entrelacent en un sillage riche, sophistiqué et profondément sensuel.",
@@ -294,19 +295,37 @@ const PRODUCTS = [
   },
   {
     // Coffret de Noël à composer (Rafiq, 28/11) : sleeve rouge, carte « Merry Christmas » ; le client choisit ses 30 ml
-    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml : en attente de fabrication.
+    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml disponible aussi (Bola, 1/12) : au clic sur le format, la galerie montre le coffret allongé.
     // PRIX À CONFIRMER avec Rafiq (provisoire : ceux des coffrets 30 ml actuels).
     handle: 'coffret-noel', name: 'Coffret de Noël', subtitle: 'Vos extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, pick30: true,
-    // ecrin : aperçu du coffret ouvert dont la cale se remplit au fil du choix (esprit Carner) ; plus d'images du coffret Skin Obsession
-    card: 'coffret-30ml', scene: 'coffret-30ml-2', ecrin: true, placeholder: 'Photo du coffret rouge avec son ruban, à venir',
-    gallery: ['coffret-30ml', 'coffret-30ml-2'],
+    // photos : les vrais coffrets rouges de Noël (photos de Bola du 1/12, reprises en packshot studio comme les autres coffrets) :
+    // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
+    // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
+    card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true, sansApercu: true, // aperçu 3D du coffret retiré de la galerie (Bola, 2/12)
+    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige'], // 5 × 30 : mêmes images secondaires que le 3 × 30 (Bola, 2/12) // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
-    soon: ['5x30'],
+    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'] },
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
-    tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
+    // textes de Nolwenn (7/12) : titre, sous-titre et description
+    storyTitle: 'Parce que chaque histoire mérite son propre écrin.',
+    tagline: 'Composez votre coffret en associant les extraits de parfum de votre choix.',
     description: [
-      "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois parfums aujourd’hui, cinq très bientôt.",
-      "Chaque coffret est accompagné de sa carte « Merry Christmas », prêt à être glissé sous le sapin."
+      "Chaque parfum raconte une histoire. À vous de choisir celles que vous souhaitez réunir. Composez votre propre bibliothèque olfactive en sélectionnant vos extraits de parfum 30 ml parmi l’ensemble de nos créations. Trois fragrances, trois univers, trois histoires à découvrir ou à offrir.",
+      "Présenté dans son écrin rouge, le coffret se pare d’un ruban noir et d’une carte de Noël, pour une attention aussi singulière que les parfums qu’il renferme."
+    ]
+  },
+  {
+    // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
+    // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
+    card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
+    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
+    formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
+    keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
+    tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
+    description: [
+      "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
+      "Allumée, elle prolonge le soir comme une page qu’on ne referme pas. Fermée, elle se pose sur une étagère comme un objet de bibliothèque."
     ]
   },
   {
@@ -383,6 +402,15 @@ const COLLECTIONS = {
     intro: ["Nos coffrets ouvrent les premières pages de chaque collection. La valeur du Coffret Découverte 2 ml vous est recréditée sur l’achat d’un parfum 100 ml, pendant 30 jours (code non cumulable)."],
     chapters: []
   },
+  /* Travel Size (Nolwenn, 3/12) : les 30 ml et les 10 ml sur une même page, depuis le menu Bibliothèque.
+     Shopify : collection « travel-size » (variantes 30 ml et 10 ml), gabarit à deux grilles */
+  'travel-size': {
+    title: 'Travel Size', number: '—', chapter: 'Les formats voyage', kicker: '30 ml · 10 ml', travel: true,
+    hero: 'camp-trente',
+    epigraph: 'Toute la bibliothèque, au format du voyage.',
+    intro: ["Chaque parfum LIBRERY existe en 30 ml, et désormais en 10 ml : de quoi glisser son extrait dans un sac, une poche de manteau ou une valise, et le garder près de soi toute la journée."],
+    chapters: []
+  },
   'bougies': {
     title: 'Bougies', number: '—', chapter: 'Chapitre à venir', kicker: 'Bientôt',
     hero: 'hero-collection', soon: true, hidden: true, // en pause en attendant les photos (12/10) ; Shopify : collection dépubliée + redirection d'URL
@@ -432,6 +460,8 @@ const STORES = [
 
 /* Noël : le 10 ml « bientôt » sur les parfums hors DIX_ML_DISPO */
 for (const p of PRODUCTS) if (!p.type && !p.formats && !DIX_ML_DISPO.includes(p.handle)) p.soon = (p.soon || []).concat('10');
+/* 10 ml : flacon et son étui (10ml-nouvelles, 3/12) ; Shopify : image de la variante 10 ml */
+for (const p of PRODUCTS) if (!p.type && !p.formats) p.pack10 = p.handle + '-pack10';
 if (typeof SOON_FMT !== 'undefined') SOON_FMT['5x30'] = { label: 'Disponible très bientôt', short: 'Bientôt', note: 'Le coffret de cinq 30 ml arrive très bientôt. Le coffret de trois est disponible dès maintenant.' };
 
 /* Produits en pause : retirés des listes, réactivés en supprimant leur `paused: true`. */

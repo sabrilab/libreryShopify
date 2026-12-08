@@ -26,7 +26,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="{{ canonical_url }}">
 {%- render 'librery-seo' -%}
-<link rel="icon" type="image/png" href="{{ base }}/assets/img/v2/emblem-brun.png">
+{%- comment -%} icônes servies par Shopify (même domaine que la boutique), carrées et en multiples de 48 px : c'est ce que Google demande pour afficher le logo à côté du nom dans ses résultats {%- endcomment -%}
+<link rel="icon" type="image/png" sizes="48x48" href="{{ 'librery-favicon-48.png' | asset_url }}">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ 'librery-favicon-96.png' | asset_url }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ 'librery-favicon-192.png' | asset_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ 'librery-apple-touch-icon.png' | asset_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -38,7 +42,8 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
   "chevet3d": {{ 'chevet3d.js' | asset_url | json }},
   "chevet-photo": {{ 'chevet-photo.js' | asset_url | json }},
-  "sillage3d": {{ 'sillage3d.js' | asset_url | json }}
+  "sillage3d": {{ 'sillage3d.js' | asset_url | json }},
+  "coffret3d": {{ 'coffret3d.js' | asset_url | json }}
 } }</script>
 <script>try{if(sessionStorage.getItem("librery-vu"))document.documentElement.classList.add("is-seen")}catch(e){}</script>
 {{ content_for_header }}

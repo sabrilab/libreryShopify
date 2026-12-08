@@ -1,7 +1,7 @@
 <!-- title: LIBRERY — La bibliothèque olfactive | page: home | body: page-home -->
 
-<!-- SECTION : hero-video — le film Skin Obsession en boucle, seul, sans image (retour du 12/10)
-     (Shopify : section « video hero », fichier vidéo + version mobile) -->
+<!-- SECTION : hero-video — le film Skin Obsession en boucle, seul, sans image (retour du 12/10 ; gardé en ouverture à Noël, Rafik et Nolwenn, 2/12 :
+     il sera remplacé par le film de Noël de leurs partenaires) (Shopify : section « video hero », fichier vidéo + version mobile) -->
 <section class="s-hero" aria-label="LIBRERY">
   <video class="s-hero__film" src="/assets/video/skin-obsession-2.mp4#t=0.001" data-mobile="/assets/video/skin-obsession-2-m.mp4#t=0.001" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Le film Skin Obsession"></video>
   <div class="scrim-t"></div><div class="scrim-b"></div>
@@ -14,23 +14,22 @@
   </div></div>
 </section>
 
-<!-- SECTION : noel — accueil de Noël 2026 (Rafiq, 28/11). Visible quand NOEL.on (data.js), retiré sinon.
-     Les cadres « slot » attendent les photos de la campagne de Noël de Rafiq et Nolwenn. -->
-<section class="noel-home" data-noel hidden aria-labelledby="noel-t">
-  <div class="wrap">
-    <div class="noel-home__head">
-      <span class="noel-home__kick">Noël chez LIBRERY</span>
-      <h2 class="h1" id="noel-t">Un chapitre à <em>offrir</em></h2>
-      <p>Composez votre coffret de Noël, glissez une bougie sous le sapin : dès <b data-noel-seuil>150&nbsp;€</b> d’achat, la maison vous offre un parfum en 10&nbsp;ml.</p>
+<!-- SECTION : noel-duo — juste après le film, le coffret à composer (Rafik et Nolwenn, 2/12) : les deux images retenues pour l'ouverture
+     (le coffret sur les toits de Paris, le coffret et la clé dans la neige), et le lien vers la page « Les offres de Noël ».
+     Visible quand NOEL.on (data.js), retirée sinon. (Shopify : section « image double », deux images + texte + boutons) -->
+<section class="noel-duo" data-noel hidden aria-labelledby="noel-duo-t">
+  <a class="noel-duo__pic" href="/offres-noel" tabindex="-1"><picture><source media="(max-width: 800px)" srcset="/assets/img/v2/noel-h-toits-portrait.webp"><img src="/assets/img/v2/noel-h-toits-m.webp" srcset="/assets/img/v2/noel-h-toits-m.webp 1200w, /assets/img/v2/noel-h-toits.webp 1920w" sizes="50vw" alt="Le coffret de Noël noué de son ruban noir sur un parapet enneigé, les toits de Paris à la tombée de la nuit" decoding="async" style="object-position:72% 60%"></picture></a>
+  <a class="noel-duo__pic" href="/offres-noel" tabindex="-1"><picture><source media="(max-width: 800px)" srcset="/assets/img/v2/noel-h-cle-portrait.webp"><img src="/assets/img/v2/noel-h-cle-m.webp" srcset="/assets/img/v2/noel-h-cle-m.webp 1200w, /assets/img/v2/noel-h-cle.webp 1920w" sizes="50vw" alt="Le coffret de Noël et une clé ancienne posés dans la neige" decoding="async" style="object-position:66% 45%"></picture></a>
+  <div class="noel-duo__scrim"></div>
+  <div class="noel-duo__txt">
+    <span class="noel-home__kick">Noël chez LIBRERY</span>
+    <h2 class="noel-duo__t" id="noel-duo-t">Un chapitre<br>à <em>offrir</em></h2>
+    <p>Le coffret rouge de la maison, noué de son ruban noir : composez-le avec trois ou cinq extraits 30&nbsp;ml.</p>
+    <div class="noel-duo__fmt">
+      <a class="noel-duo__choix" href="/produit?p=coffret-noel&amp;format=3x30"><b>3 extraits</b><span>Le coffret compact</span></a>
+      <a class="noel-duo__choix" href="/produit?p=coffret-noel&amp;format=5x30"><b>5 extraits</b><span>Le grand coffret</span></a>
     </div>
-    <div class="noel-home__grid">
-      <a class="noel-home__main slot" href="/produit?p=coffret-noel"><span class="slot__note">Photo de la campagne de Noël, à venir</span>
-        <span class="noel-home__cap"><span class="ui">Le coffret de Noël</span><b>Vos trois extraits 30 ml, dans leur coffret rouge</b><span class="tlink">Composer mon coffret</span></span></a>
-      <a class="noel-home__tile slot" href="/collection?c=coffrets"><span class="slot__note">Photo de la bougie, à venir</span>
-        <span class="noel-home__cap"><span class="ui">La bougie</span><b><span data-noel-bougie>40&nbsp;€</span></b></span></a>
-      <a class="noel-home__tile noel-home__tile--offre" href="/bibliotheque"><span class="noel-home__flocon" aria-hidden="true"></span>
-        <span class="noel-home__cap"><span class="ui">Le cadeau de la maison</span><b>Un 10&nbsp;ml offert dès <span data-noel-seuil>150&nbsp;€</span> d’achat</b><span class="tlink">Choisir un parfum</span></span></a>
-    </div>
+    <a class="btn btn--light" href="/offres-noel">Les offres de Noël</a>
   </div>
 </section>
 
@@ -63,23 +62,14 @@
   </div></div>
 </section>
 
-<!-- SECTION : book — le catalogue, présenté comme un livre ouvert (index + couverture) -->
-<section class="book" id="catalogue" aria-label="Le catalogue">
-  <div class="wrap book__in">
-    <a class="book__cover" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener" aria-label="Feuilleter le catalogue">
-      <img src="/assets/img/v2/catalogue-couverture.webp" alt="Couverture du catalogue LIBRERY" loading="lazy">
-    </a>
-    <div class="book__page">
-      <p class="book__kicker">Le catalogue · 56 pages</p>
-      <h2 class="h2">Sommaire</h2>
-      <ol class="book__toc">
-        <li><a href="/preface"><span class="book__t">La maison<small>Préface, manifeste, fondateur</small></span><span class="book__th">{{pic ecrin-ouvert|L’écrin LIBRERY ouvert|96px}}</span></a></li>
-        <li><a href="/collection?c=summer-vibes"><span class="book__t">Summer <em>Vibes</em><small>Collection I, cinq parfums</small></span><span class="book__th">{{pic camp-blanche|Summer Vibes|96px}}</span></a></li>
-        <li><a href="/collection?c=skin-obsession"><span class="book__t">Skin <em>Obsession</em><small>Collection II, trois extraits</small></span><span class="book__th">{{pic hero-skin|Skin Obsession|96px}}</span></a></li>
-        <li><a href="/preface#parfumeurs"><span class="book__t">Les parfumeurs<small>Chris Maurice, Nathalie Feisthauer, Coralie Spicher</small></span><span class="book__th">{{pic coralie-spicher|Coralie Spicher|96px}}</span></a></li>
-      </ol>
-      <div class="book__cta"><a class="btn" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener">Feuilleter le catalogue</a><a class="tlink" href="https://librery-catalogue-3d.vercel.app/telechargements/LIBRERY-catalogue-doubles-pages.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div>
-    </div>
+<!-- SECTION : cata — le catalogue en bandeau compact (variante A validée par Bola le 2/12, à la place de « pile + sommaire ») -->
+<section class="cata" id="catalogue" aria-label="Le catalogue">
+  <div class="wrap cata__v cata--a" data-cata="a">
+    <a class="cata__cov" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener" aria-label="Feuilleter le catalogue"><img src="/assets/img/v2/catalogue-couverture-m.webp" alt="Couverture du catalogue LIBRERY" loading="lazy" width="724" height="1024"></a>
+    <div class="cata__txt"><p class="cata__k">Le catalogue · 56 pages</p>
+      <h2 class="cata__t">Toute la bibliothèque, <em>à feuilleter</em></h2>
+      <p class="cata__p">La maison, Summer Vibes, Skin Obsession et nos parfumeurs.</p></div>
+    <div class="cata__cta"><a class="btn" href="https://librery-catalogue-3d.vercel.app/" target="_blank" rel="noopener">Feuilleter</a><a class="tlink" href="https://librery-catalogue-3d.vercel.app/telechargements/LIBRERY-catalogue-doubles-pages.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div>
   </div>
 </section>
 
