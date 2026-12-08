@@ -384,7 +384,7 @@
       ? `<span class="card__fmts"><span>${f[0].label} — ${isSoon(p, f[0]) ? soonTxt(f[0]).label.toLowerCase() : eur(f[0].price)}</span>${f30 && p.pack30 ? `<span class="card__f30" data-f30>${f30.label} — ${eur(f30.price)}</span>` : ''}</span>`
       : `<span class="card__meta">${esc(p.subtitle || p.type)} — ${formatsOf(p).length > 1 ? 'dès ' : ''}${eur(minPrice(p))}</span>`;
     return `
-      <a class="card" href="/products/${p.handle}${p.fmtLink ? `?format=${p.fmtLink}` : ''}">
+      <a class="card" href="/products/${p.handle}${p.fmtLink ? `?fmt=${p.fmtLink}` : ''}">
         <div class="card__media">
           <div class="card__track">
             <div class="card__slide">${packPic(p.pack || p.card, p.name, S_CARD)}${p.pack30 ? packPic(p.pack30, '', S_CARD, 'card__30') : ''}</div>
@@ -1912,7 +1912,7 @@
     // Shopify : un produit en pause est un brouillon (404 + redirection), l'adresse ne se réécrit plus ici
     const col = COLLECTIONS[p.collection];
     const perf = p.perfumer && PERFUMERS[p.perfumer];
-    const fmts = formatsOf(p), askedF = new URLSearchParams(location.search).get('format');
+    const fmts = formatsOf(p), askedF = new URLSearchParams(location.search).get('fmt');
     let current = fmts.find(f => f.id === askedF) || fmts[0];   // ?format=5x30 : la page s'ouvre sur ce format (accueil, offres de Noël)
     const defFmt = p.fmtImages ? current.id : ['30', '10'].includes(current.id) ? current.id : '100';   // packshot montré au chargement
     const isPerfume = !p.type; let picks = [];
