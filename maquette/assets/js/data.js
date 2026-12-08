@@ -317,7 +317,7 @@ const PRODUCTS = [
   {
     // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
     // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
-    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true, paused: true,   // en pause (Bola, 8/12 : bougies invisibles pour le moment) ; retirer paused pour la remettre
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
     gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
     formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
