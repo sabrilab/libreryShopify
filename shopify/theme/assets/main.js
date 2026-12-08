@@ -384,7 +384,7 @@
       ? `<span class="card__fmts"><span>${f[0].label} — ${isSoon(p, f[0]) ? soonTxt(f[0]).label.toLowerCase() : eur(f[0].price)}</span>${f30 && p.pack30 ? `<span class="card__f30" data-f30>${f30.label} — ${eur(f30.price)}</span>` : ''}</span>`
       : `<span class="card__meta">${esc(p.subtitle || p.type)} — ${formatsOf(p).length > 1 ? 'dès ' : ''}${eur(minPrice(p))}</span>`;
     return `
-      <a class="card" href="/products/${p.handle}${p.fmtLink ? `&amp;format=${p.fmtLink}` : ''}">
+      <a class="card" href="/products/${p.handle}${p.fmtLink ? `?format=${p.fmtLink}` : ''}">
         <div class="card__media">
           <div class="card__track">
             <div class="card__slide">${packPic(p.pack || p.card, p.name, S_CARD)}${p.pack30 ? packPic(p.pack30, '', S_CARD, 'card__30') : ''}</div>

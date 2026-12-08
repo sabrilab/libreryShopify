@@ -78,6 +78,10 @@ def routes(texte):
     """Adresses de la maquette → adresses Shopify (dans le HTML comme dans le JS)."""
     texte = re.sub(r'/produit\?p=', '/products/', texte)
     texte = re.sub(r'/collection\?c=', '/collections/', texte)
+    # paramètres qui suivaient ?p=… : le premier « & » devient « ? » (/products/coffret-noel?format=5x30)
+    texte = re.sub(r'(/products/[a-z0-9-]+)&(?:amp;)?', r'\1?', texte)
+    texte = texte.replace('/products/${p.handle}${p.fmtLink ? `&amp;format=', '/products/${p.handle}${p.fmtLink ? `?format=')
+    texte = texte.replace('/products/${p.handle}${p.fmtLink ? `&format=', '/products/${p.handle}${p.fmtLink ? `?format=')
     # /bibliotheque, /preface… quand l'adresse commence une chaîne ou un attribut (pas « page-bibliotheque »)
     texte = re.sub(r'(?<=["\'`])/(' + ROUTES_PAGES + r')(?=[?#"\'`]|$)', r'/pages/\1', texte)
     return texte
