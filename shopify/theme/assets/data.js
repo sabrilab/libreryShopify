@@ -53,7 +53,7 @@ const SOON_SHORT = 'Le 30 octobre';   // sous « 100 ml », dans le sélecteur d
 const SOON_NOTE = 'Le 100 ml sort le 30 octobre et les précommandes ouvrent très bientôt. En attendant, le 30 ml et l’échantillon 2 ml sont disponibles.';
 // Libellés « bientôt » propres à un format (sinon ceux du 100 ml ci-dessus)
 const SOON_FMT = {
-  '10': { label: 'Disponible en janvier', short: 'En janvier', note: 'Le 10 ml de ce parfum arrive en janvier. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles dès maintenant.' }
+  '10': { label: 'Rupture de stock', short: 'Rupture', note: 'Le 10 ml de ce parfum est en rupture de stock pour le moment. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles.' }   // Nolwenn, 3/12 : « rupture en attendant »
 };
 
 /* ---------- Noël 2026 (appel de Rafiq, 28/11) ----------
@@ -62,7 +62,8 @@ const SOON_FMT = {
    (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
    Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
 const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
-  coffret: 'coffret-noel', bougie: { name: 'La bougie LIBRERY', price: 40 } };
+  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300, offerte: false },   // offerte: false = offre « bougie offerte » masquée partout (Nolwenn, 7/12 : pas encore en stock) ; remettre true pour la réafficher
+  code: 'CHRISTMAS10', remise: 10 };   // offres de Noël (Bola et Nolwenn, 3/12) : −10 % avec le code, 10 ml offert dès `seuil`, bougie offerte dès `bougie.seuil` dans la limite des stocks
 // Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
 // Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
@@ -294,21 +295,37 @@ const PRODUCTS = [
   },
   {
     // Coffret de Noël à composer (Rafiq, 28/11) : sleeve rouge, carte « Merry Christmas » ; le client choisit ses 30 ml
-    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml : en attente de fabrication.
+    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml disponible aussi (Bola, 1/12) : au clic sur le format, la galerie montre le coffret allongé.
     // PRIX À CONFIRMER avec Rafiq (provisoire : ceux des coffrets 30 ml actuels).
     handle: 'coffret-noel', name: 'Coffret de Noël', subtitle: 'Vos extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, pick30: true,
     // photos : les vrais coffrets rouges de Noël (photos de Bola du 1/12, reprises en packshot studio comme les autres coffrets) :
     // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
     // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
-    card: 'discovery-noel-3x30', scene: 'noel-coffrets-scene', ecrin: true, photoFirst: true,
-    gallery: ['discovery-noel-3x30', 'noel-coffrets-scene', 'discovery-noel-5x30'],
+    card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true, sansApercu: true, // aperçu 3D du coffret retiré de la galerie (Bola, 2/12)
+    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige'], // 5 × 30 : mêmes images secondaires que le 3 × 30 (Bola, 2/12) // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
     formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
-    soon: ['5x30'],
+    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'] },
     keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
-    tagline: 'Composez votre chapitre de Noël : vos parfums préférés en 30 ml, dans leur coffret rouge.',
+    // textes de Nolwenn (7/12) : titre, sous-titre et description
+    storyTitle: 'Parce que chaque histoire mérite son propre écrin.',
+    tagline: 'Composez votre coffret en associant les extraits de parfum de votre choix.',
     description: [
-      "Pour Noël, la maison LIBRERY habille son coffret de rouge. Choisissez vous-même les extraits qu’il renferme, parmi tous nos 30 ml : trois parfums aujourd’hui, cinq très bientôt.",
-      "Chaque coffret est accompagné de sa carte « Merry Christmas », prêt à être glissé sous le sapin."
+      "Chaque parfum raconte une histoire. À vous de choisir celles que vous souhaitez réunir. Composez votre propre bibliothèque olfactive en sélectionnant vos extraits de parfum 30 ml parmi l’ensemble de nos créations. Trois fragrances, trois univers, trois histoires à découvrir ou à offrir.",
+      "Présenté dans son écrin rouge, le coffret se pare d’un ruban noir et d’une carte de Noël, pour une attention aussi singulière que les parfums qu’il renferme."
+    ]
+  },
+  {
+    // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
+    // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
+    card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
+    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
+    formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
+    keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
+    tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
+    description: [
+      "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
+      "Allumée, elle prolonge le soir comme une page qu’on ne referme pas. Fermée, elle se pose sur une étagère comme un objet de bibliothèque."
     ]
   },
   {
@@ -385,6 +402,15 @@ const COLLECTIONS = {
     intro: ["Nos coffrets ouvrent les premières pages de chaque collection. La valeur du Coffret Découverte 2 ml vous est recréditée sur l’achat d’un parfum 100 ml, pendant 30 jours (code non cumulable)."],
     chapters: []
   },
+  /* Travel Size (Nolwenn, 3/12) : les 30 ml et les 10 ml sur une même page, depuis le menu Bibliothèque.
+     Shopify : collection « travel-size » (variantes 30 ml et 10 ml), gabarit à deux grilles */
+  'travel-size': {
+    title: 'Travel Size', number: '—', chapter: 'Les formats voyage', kicker: '30 ml · 10 ml', travel: true,
+    hero: 'camp-trente',
+    epigraph: 'Toute la bibliothèque, au format du voyage.',
+    intro: ["Chaque parfum LIBRERY existe en 30 ml, et désormais en 10 ml : de quoi glisser son extrait dans un sac, une poche de manteau ou une valise, et le garder près de soi toute la journée."],
+    chapters: []
+  },
   'bougies': {
     title: 'Bougies', number: '—', chapter: 'Chapitre à venir', kicker: 'Bientôt',
     hero: 'hero-collection', soon: true, hidden: true, // en pause en attendant les photos (12/10) ; Shopify : collection dépubliée + redirection d'URL
@@ -434,6 +460,8 @@ const STORES = [
 
 /* Noël : le 10 ml « bientôt » sur les parfums hors DIX_ML_DISPO */
 for (const p of PRODUCTS) if (!p.type && !p.formats && !DIX_ML_DISPO.includes(p.handle)) p.soon = (p.soon || []).concat('10');
+/* 10 ml : flacon et son étui (10ml-nouvelles, 3/12) ; Shopify : image de la variante 10 ml */
+for (const p of PRODUCTS) if (!p.type && !p.formats) p.pack10 = p.handle + '-pack10';
 if (typeof SOON_FMT !== 'undefined') SOON_FMT['5x30'] = { label: 'Disponible très bientôt', short: 'Bientôt', note: 'Le coffret de cinq 30 ml arrive très bientôt. Le coffret de trois est disponible dès maintenant.' };
 
 /* Produits en pause : retirés des listes, réactivés en supprimant leur `paused: true`. */
