@@ -35,13 +35,14 @@ const FAMILY_ART = { 'Gourmand': 'famille-gourmand', 'Floral': 'famille-floral',
 /* Services — promesses affichées partout (bandeau, fiche produit, panier) */
 const SERVICES = [
   { i: 'vial', t: 'Essayez-le avant de l’ouvrir', d: 'Un échantillon 2 ml du parfum glissé avec chaque flacon : testez-le d’abord, retour gratuit si le flacon reste scellé.' },
-  { i: 'vials', t: 'Deux échantillons offerts', d: 'À choisir dans la bibliothèque, avec chaque commande.' },
+  { i: 'vials', t: 'Deux échantillons offerts', d: 'À choisir dans la bibliothèque, avec chaque flacon.' },
   { i: 'parcel', t: 'Livraison offerte dès 100 €', d: 'Expédition soignée depuis Paris, retours gratuits sous 30 jours.' }
 ];
 
 const FORMATS = [
   { id: '100', label: '100 ml', price: 170 },
   { id: '30', label: '30 ml', price: 90 },
+  { id: '10', label: '10 ml', price: 40 },   // Noël 2026 (Rafiq, 28/11) : 10 ml sur toutes les références, 40 € (prix à confirmer)
   { id: '2', label: '2 ml', price: 7 }
 ];
 /* Format pas encore en stock : `soon: ['100']` sur le produit (Skin Obsession, retour de Rafiq le 15/10).
@@ -50,6 +51,29 @@ const FORMATS = [
 const SOON_LABEL = 'Disponible le 30 octobre';
 const SOON_SHORT = 'Le 30 octobre';   // sous « 100 ml », dans le sélecteur de format
 const SOON_NOTE = 'Le 100 ml sort le 30 octobre et les précommandes ouvrent très bientôt. En attendant, le 30 ml et l’échantillon 2 ml sont disponibles.';
+// Libellés « bientôt » propres à un format (sinon ceux du 100 ml ci-dessus)
+const SOON_FMT = {
+  '10': { label: 'Rupture de stock', short: 'Rupture', note: 'Le 10 ml de ce parfum est en rupture de stock pour le moment. Le 100 ml, le 30 ml et l’échantillon 2 ml sont disponibles.' }   // Nolwenn, 3/12 : « rupture en attendant »
+};
+
+/* ---------- Noël 2026 (appel de Rafiq, 28/11) ----------
+   NOEL.on = false éteint tout (flocons, accueil de Noël, 10 ml offert) ; rien d'autre à toucher.
+   10 ml : sur toutes les références ; seuls DIX_ML_DISPO sont en stock, les autres arrivent en janvier
+   (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
+   Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
+const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
+  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300, offerte: false },   // offerte: false = offre « bougie offerte » masquée partout (Nolwenn, 7/12 : pas encore en stock) ; remettre true pour la réafficher
+  code: 'CHRISTMAS10', remise: 10 };   // offres de Noël (Bola et Nolwenn, 3/12) : −10 % avec le code, 10 ml offert dès `seuil`, bougie offerte dès `bougie.seuil` dans la limite des stocks
+// Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
+const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
+// Couleur du jus de chaque parfum (relevée par le Librery Studio sur les packshots : src/studio/objets.js)
+const JUS = { 'sun-ice': '#c8c63a', 'ambert-sunset': '#dd7330', 'mango-wave': '#5b4ea2', 'palmeira': '#8b3a8d', 'hot-sand': '#e2a23c',
+  'tonka-love': '#ece2cc', 'magnetic-flowers': '#efe7d6', 'vanilla-plum': '#eadcc3' };
+
+// Emballage cadeau (Sabri, 29/10) : papier noir et or, ruban de satin LIBRERY, pour un flacon 100 ml ou 30 ml.
+// Shopify : produit « emballage-cadeau » (prix modifiable dans l'admin, il remplace celui-ci), une unité par flacon emballé.
+const GIFT_WRAP = { handle: 'emballage-cadeau', name: 'Emballage cadeau', price: 10, formats: ['100', '30'],
+  image: '/assets/img/cadeau/librery-emballage-cadeau.jpg' };
 
 const PERFUMERS = {
   'chris-maurice': {
@@ -86,7 +110,7 @@ const PERFUMERS = {
 const PRODUCTS = [
   /* ============ Skin Obsession — Collection II (nouveauté) ============ */
   {
-    handle: 'vanilla-plum', folio: 39, name: 'Vanilla Plum', collection: 'skin-obsession', isNew: true, soon: ['100'], perfumer: 'coralie-spicher',
+    handle: 'vanilla-plum', folio: 39, name: 'Vanilla Plum', collection: 'skin-obsession', isNew: true, perfumer: 'coralie-spicher',
     tagline: 'L’obsession d’une douceur que l’on veut retenir.',
     keyNotes: 'Prune · Cuir · Vanille', families: ['Gourmand', 'Ambré'],
     pack: 'vanilla-plum-pack', card: 'vanilla-plum-1', pack30: 'vanilla-plum-pack30', scene: 'vanilla-plum-2',
@@ -112,7 +136,7 @@ const PRODUCTS = [
     }
   },
   {
-    handle: 'magnetic-flowers', folio: 41, name: 'Magnetic Flowers', collection: 'skin-obsession', isNew: true, soon: ['100'], perfumer: 'coralie-spicher',
+    handle: 'magnetic-flowers', folio: 41, name: 'Magnetic Flowers', collection: 'skin-obsession', isNew: true, perfumer: 'coralie-spicher',
     tagline: 'L’obsession d’une attraction florale.',
     keyNotes: 'Sésame · Tubéreuse · Santal', families: ['Floral', 'Fruité'],
     pack: 'magnetic-flowers-pack', card: 'magnetic-flowers-1', pack30: 'magnetic-flowers-pack30', scene: 'magnetic-flowers-1',
@@ -138,7 +162,7 @@ const PRODUCTS = [
     }
   },
   {
-    handle: 'tonka-love', folio: 43, name: 'Tonka Love', collection: 'skin-obsession', isNew: true, soon: ['100'], perfumer: 'coralie-spicher',
+    handle: 'tonka-love', folio: 43, name: 'Tonka Love', collection: 'skin-obsession', isNew: true, perfumer: 'coralie-spicher',
     tagline: 'L’irrésistible chaleur de la tonka.',
     keyNotes: 'Cardamome · Tonka · Cèdre', families: ['Gourmand', 'Boisé'],
     pack: 'tonka-love-pack', card: 'tonka-love-1', pack30: 'tonka-love-pack30', scene: 'tonka-love-1',
@@ -240,7 +264,7 @@ const PRODUCTS = [
     tagline: 'Une préface à la collection.',
     description: [
       "La maison LIBRERY vous invite à parcourir sa bibliothèque olfactive. Pensé comme une préface à la collection, le Coffret Découverte ouvre les premières pages de nos créations à travers des formats de 2 ml. Chaque fragrance révèle un souvenir, une émotion, un chapitre à explorer au fil de votre lecture sensorielle.",
-      "À la suite de votre commande, un code d’une valeur équivalente à celle du coffret vous est envoyé par e-mail. À usage unique et valable 30 jours, il s’utilise uniquement sur un parfum 100 ml et n’est pas cumulable avec un autre code (dont celui de bienvenue de 10 %)."
+      "À la suite de votre commande, la valeur du coffret vous revient : saisissez le code COFFRET40 au paiement d’un parfum 100 ml. Il vaut 40 €, s’utilise une fois, pendant 30 jours, et n’est pas cumulable avec un autre code (dont celui de bienvenue de 10 %)."
     ]
   },
   {
@@ -257,19 +281,62 @@ const PRODUCTS = [
     ]
   },
   {
-    handle: 'coffret-collection', name: 'Coffret Collection', subtitle: 'Une collection · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true,
-    card: 'discovery-sv-ouvert', scene: 'discovery-so-ouvert',
-    gallery: ['discovery-sv-ouvert', 'discovery-sv-ferme', 'discovery-so-ouvert', 'discovery-so-ferme', 'coffret-30ml', 'camp-coffrets'],
-    // la galerie suit la version choisie (packshots Nano Banana 2.1 d'après les photos de LIBRERY, 12/10)
-    fmtImages: { sv: ['discovery-sv-ouvert', 'discovery-sv-ferme'], so: ['discovery-so-ouvert', 'discovery-so-ferme'] },
-    formats: [
-      { id: 'sv', label: 'Summer Vibes · 5 × 30 ml', price: 430 },
-      { id: 'so', label: 'Skin Obsession · 3 × 30 ml', price: 250 }
-    ],
-    keyNotes: 'Extraits 30 ml · Une collection entière',
+    // le Coffret Collection (une seule fiche, deux versions) devient deux coffrets distincts (Sabri, 28/10) ; /products/coffret-collection redirige
+    handle: 'coffret-decouverte-skin-obsession', name: 'Coffret Découverte Skin Obsession', subtitle: 'Les trois extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, setOf: 'skin-obsession',
+    card: 'discovery-so-ouvert', scene: 'discovery-so-ferme',
+    gallery: ['discovery-so-ouvert', 'discovery-so-ferme', 'coffret-30ml', 'camp-coffrets'],
+    formats: [{ id: '3x30', label: '3 × 30 ml', price: 250 }],
+    keyNotes: 'Extraits 30 ml · Toute la collection Skin Obsession',
     tagline: 'Un chapitre entier, à parcourir.',
     description: [
-      "Nos coffrets en extrait de parfum 30 ml réunissent les créations d’une même collection.",
+      "Vanilla Plum, Magnetic Flowers et Tonka Love, les trois extraits de Skin Obsession en 30 ml, réunis dans un même coffret.",
+      "Une immersion plus profonde dans chaque univers, pour parcourir ses chapitres, en saisir les subtilités, ressentir les émotions qu’il raconte et les souvenirs qu’il renferme — comme on feuillette un livre dont chaque page écrit un peu de votre propre histoire."
+    ]
+  },
+  {
+    // Coffret de Noël à composer (Rafiq, 28/11) : sleeve rouge, carte « Merry Christmas » ; le client choisit ses 30 ml
+    // parmi ceux qui sont en stock (même principe que les échantillons du panier). 5 × 30 ml disponible aussi (Bola, 1/12) : au clic sur le format, la galerie montre le coffret allongé.
+    // PRIX À CONFIRMER avec Rafiq (provisoire : ceux des coffrets 30 ml actuels).
+    handle: 'coffret-noel', name: 'Coffret de Noël', subtitle: 'Vos extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, pick30: true,
+    // photos : les vrais coffrets rouges de Noël (photos de Bola du 1/12, reprises en packshot studio comme les autres coffrets) :
+    // le compact au ruban noir = 3 × 30 ml, l'allongé = 5 × 30 ml ; scène de Noël au survol de la vignette.
+    // photoFirst → les photos ouvrent la galerie, puis l'aperçu du coffret dont la cale se remplit au fil du choix (esprit Carner)
+    card: 'discovery-noel-3x30', scene: 'noel-velours-summer-v', ecrin: true, photoFirst: true, sansApercu: true, // aperçu 3D du coffret retiré de la galerie (Bola, 2/12)
+    gallery: ['discovery-noel-3x30', 'discovery-noel-5x30', 'noel-velours-summer-v', 'noel-bibliotheque-main', 'noel-3x30-neige'], // 5 × 30 : mêmes images secondaires que le 3 × 30 (Bola, 2/12) // scènes Seedream 5.5 ; velours aux vraies proportions avec 4 Summer Vibes (Rafik et Nolwenn, 2/12)
+    formats: [{ id: '3x30', label: '3 × 30 ml', price: 250, builder: 3 }, { id: '5x30', label: '5 × 30 ml', price: 430, builder: 5 }],
+    fmtImages: { '3x30': ['discovery-noel-3x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'], '5x30': ['discovery-noel-5x30', 'noel-bibliotheque-main', 'noel-3x30-neige', 'noel-velours-summer-v'] },
+    keyNotes: 'Trois ou cinq extraits 30 ml, choisis par vous',
+    // textes de Nolwenn (7/12) : titre, sous-titre et description
+    storyTitle: 'Parce que chaque histoire mérite son propre écrin.',
+    tagline: 'Composez votre coffret en associant les extraits de parfum de votre choix.',
+    description: [
+      "Chaque parfum raconte une histoire. À vous de choisir celles que vous souhaitez réunir. Composez votre propre bibliothèque olfactive en sélectionnant vos extraits de parfum 30 ml parmi l’ensemble de nos créations. Trois fragrances, trois univers, trois histoires à découvrir ou à offrir.",
+      "Présenté dans son écrin rouge, le coffret se pare d’un ruban noir et d’une carte de Noël, pour une attention aussi singulière que les parfums qu’il renferme."
+    ]
+  },
+  {
+    // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
+    // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
+    card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
+    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
+    formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
+    keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
+    tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
+    description: [
+      "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
+      "Allumée, elle prolonge le soir comme une page qu’on ne referme pas. Fermée, elle se pose sur une étagère comme un objet de bibliothèque."
+    ]
+  },
+  {
+    handle: 'coffret-decouverte-summer-vibes', name: 'Coffret Découverte Summer Vibes', subtitle: 'Les cinq extraits · 30 ml', collection: 'coffrets', type: 'Coffret', exclusive: true, setOf: 'summer-vibes',
+    card: 'discovery-sv-ouvert', scene: 'discovery-sv-ferme',
+    gallery: ['discovery-sv-ouvert', 'discovery-sv-ferme', 'coffret-30ml', 'camp-coffrets'],
+    formats: [{ id: '5x30', label: '5 × 30 ml', price: 430 }],
+    keyNotes: 'Extraits 30 ml · Toute la collection Summer Vibes',
+    tagline: 'Un chapitre entier, à parcourir.',
+    description: [
+      "Sun Ice, Ambert Sunset, Mango Wave, Palmeira et Hot Sand, les cinq extraits de Summer Vibes en 30 ml, réunis dans un même coffret.",
       "Une immersion plus profonde dans chaque univers, pour parcourir ses chapitres, en saisir les subtilités, ressentir les émotions qu’il raconte et les souvenirs qu’il renferme — comme on feuillette un livre dont chaque page écrit un peu de votre propre histoire."
     ]
   }
@@ -283,7 +350,7 @@ const COLLECTIONS = {
     mosaic: [['skin-livres', 'Skin Obsession, la collection'], ['skin-voiture', 'La campagne'], ['skin-cabriolet', 'Skin Obsession, la campagne']], wide: 'skin-trio',
     title: 'Skin Obsession', folio: 32, number: '03', chapter: 'Collection II', kicker: 'Nouvelle collection',
     hero: 'hero-skin', tiles: 'end',
-    video: '/assets/video/skin-obsession.mp4', videoMobile: '/assets/video/skin-obsession-m.mp4',
+    video: '/assets/video/skin-obsession-2.mp4', videoMobile: '/assets/video/skin-obsession-2-m.mp4',
     epigraph: 'La peau est le livre. Le parfum est l’histoire. L’obsession, le désir de le relire.',
     intro: [
       "Il est un instant, presque imperceptible, lors d’une première rencontre : un éveil qui trouble les sens. La découverte d’un monde soudain révélé, une matière qui intrigue, un accord qui émeut.",
@@ -335,6 +402,15 @@ const COLLECTIONS = {
     intro: ["Nos coffrets ouvrent les premières pages de chaque collection. La valeur du Coffret Découverte 2 ml vous est recréditée sur l’achat d’un parfum 100 ml, pendant 30 jours (code non cumulable)."],
     chapters: []
   },
+  /* Travel Size (Nolwenn, 3/12) : les 30 ml et les 10 ml sur une même page, depuis le menu Bibliothèque.
+     Shopify : collection « travel-size » (variantes 30 ml et 10 ml), gabarit à deux grilles */
+  'travel-size': {
+    title: 'Travel Size', number: '—', chapter: 'Les formats voyage', kicker: '30 ml · 10 ml', travel: true,
+    hero: 'camp-trente',
+    epigraph: 'Toute la bibliothèque, au format du voyage.',
+    intro: ["Chaque parfum LIBRERY existe en 30 ml, et désormais en 10 ml : de quoi glisser son extrait dans un sac, une poche de manteau ou une valise, et le garder près de soi toute la journée."],
+    chapters: []
+  },
   'bougies': {
     title: 'Bougies', number: '—', chapter: 'Chapitre à venir', kicker: 'Bientôt',
     hero: 'hero-collection', soon: true, hidden: true, // en pause en attendant les photos (12/10) ; Shopify : collection dépubliée + redirection d'URL
@@ -355,34 +431,38 @@ const SHELF = [
   { img: 'hot-sand-1', t: 'Le jasmin', h: 'hot-sand' }
 ];
 
-/* Points de vente — liste envoyée par LIBRERY le 12/10/2026 (13/10 : Imm Couture et Odor BXL retirés, Olfactions ajouté), géocodée avec OpenStreetMap (Nominatim).
+/* Points de vente — liste envoyée par LIBRERY le 12/10/2026 (13/10 : Imm Couture et Odor BXL retirés, Olfactions ajouté ; 17/10 : Sayhar et Maison Ephyr ajoutés, téléphones retirés), géocodée avec OpenStreetMap (Nominatim).
    Au niveau de la rue seulement : Les Passionnez, La Rouge, Kyomu, Amyris Essenze. `online` : sans adresse ni repère. */
 const STORES = [
-  { name: 'Maison Diaphane', address: '11 Rue des Lices', city: '49100 Angers', country: 'France', phone: '+33 2 41 09 15 70', url: 'https://maison-diaphane.com/', lat: 47.4686, lng: -0.5539 },
-  { name: 'Les Passionnez', address: '43 avenue Fortuné Ferrini', city: '13080 Aix-en-Provence', country: 'France', phone: '+33 6 83 22 24 45', url: 'https://lespassionnez.com/', lat: 43.4879, lng: 5.4236 },
-  { name: 'NF Senteurs', address: '30 Avenue Charles de Gaulle', city: '84130 Le Pontet', country: 'France', phone: '+33 6 82 49 50 45', lat: 43.9589, lng: 4.8527 },
-  { name: 'Parfumerie Basic', address: '39 Rue Jeanne-d’Arc', city: '51100 Reims', country: 'France', phone: '+33 7 67 77 67 05', url: 'https://www.parfumerie-basic.fr/', lat: 49.2548, lng: 4.025 },
+  { name: 'Maison Diaphane', address: '11 Rue des Lices', city: '49100 Angers', country: 'France', url: 'https://maison-diaphane.com/', lat: 47.4686, lng: -0.5539 },
+  { name: 'NF Senteurs', address: '30 Avenue Charles de Gaulle', city: '84130 Le Pontet', country: 'France', lat: 43.9589, lng: 4.8527 },
+  { name: 'Parfumerie Basic', address: '39 Rue Jeanne-d’Arc', city: '51100 Reims', country: 'France', url: 'https://www.parfumerie-basic.fr/', lat: 49.2548, lng: 4.025 },
   { name: 'Secret Garden', address: '90 Avenue Pasteur', city: '93260 Les Lilas', country: 'France', url: 'https://secretsgarden.fr', lat: 48.876, lng: 2.4153 },
-  { name: 'DSB Parfums', address: '186 Boulevard de Stalingrad', city: '94500 Champigny-sur-Marne', country: 'France', phone: '+33 1 80 91 22 16', url: 'https://dsb-parfums.fr/', lat: 48.8235, lng: 2.4968 },
-  { name: 'Olfactions', address: '10 Avenue Winston Churchill', city: '31100 Toulouse', country: 'France', url: 'https://olfactions.fr', lat: 43.5688, lng: 1.4013 },
+  { name: 'DSB Parfums', address: '186 Boulevard de Stalingrad', city: '94500 Champigny-sur-Marne', country: 'France', url: 'https://dsb-parfums.fr/', lat: 48.8235, lng: 2.4968 },
   { name: 'Sillâge', address: '9 Rue aux Juifs', city: '76000 Rouen', country: 'France', url: 'https://sillage-parfums.fr/', lat: 49.4416, lng: 1.0939 },
-  { name: 'UNI/VERE Parfumerie', address: '30 Rue d’Aboukir', city: '75002 Paris', country: 'France', phone: '+33 9 86 47 67 13', lat: 48.867, lng: 2.3446 },
-  { name: 'Smell Fragrance', address: '26 Rue des Cordeliers', city: '64000 Pau', country: 'France', phone: '+33 6 59 67 00 91', url: 'https://smellfragrance.fr/', lat: 43.2972, lng: -0.3718 },
-  { name: 'BL Parfumerie', address: 'Avenue de Béthusy 38B', city: '1005 Lausanne', country: 'Suisse', lat: 46.5213, lng: 6.6461 },
+  { name: 'Sayhar', address: '27 Rue de Marignan', city: '75008 Paris', country: 'France', url: 'https://sayhar.fr/', lat: 48.8695, lng: 2.3064 },
+  { name: 'Smell Fragrance', address: '26 Rue des Cordeliers', city: '64000 Pau', country: 'France', url: 'https://smellfragrance.fr/', lat: 43.2972, lng: -0.3718 },
   { name: 'Scent Split', address: '1800 Post Oak Blvd, Ste 6140', city: 'Houston, TX 77056', country: 'États-Unis', url: 'https://www.scentsplit.com', lat: 29.7472, lng: -95.4618 },
-  { name: 'Absolute Fragrance', address: '2150 W First St, Ste 3B', city: 'Fort Myers, FL 33901', country: 'États-Unis', phone: '+1 215-251-4466', url: 'https://www.absolutefragrances.com/', lat: 26.639, lng: -81.8777 },
+  { name: 'Absolute Fragrance', address: '2150 W First St, Ste 3B', city: 'Fort Myers, FL 33901', country: 'États-Unis', url: 'https://www.absolutefragrances.com/', lat: 26.639, lng: -81.8777 },
   { name: 'Scents Eternal', address: '9351 Warren Parkway', city: 'Frisco, TX 75035', country: 'États-Unis', url: 'https://scentseternal.com/', lat: 33.1092, lng: -96.8019 },
   { name: 'BeautyLIV', address: '', city: '', country: 'États-Unis', url: 'https://www.beautyliv.com', online: true },
-  { name: 'Parfum Exquis', address: '4956 Boulevard Décarie', city: 'Montréal, QC H3X 2H7', country: 'Canada', phone: '+1 438-930-5109', url: 'https://parfumexquis.com/', lat: 45.4827, lng: -73.6279 },
-  { name: 'Pua Pua Duftkonzept', address: 'Lammstraße 7', city: '76133 Karlsruhe', country: 'Allemagne', phone: '+49 721 96316088', url: 'https://puapua.de/', lat: 49.0092, lng: 8.4028 },
-  { name: 'La Rouge Perfumes', address: 'G5, Park View', city: 'Erbil 44001', country: 'Irak', phone: '+964 750 600 8000', url: 'http://larouge.vip/', lat: 36.2095, lng: 43.9822 },
-  { name: 'House of Merlo', address: 'Mokotowska 46', city: '00-543 Varsovie', country: 'Pologne', phone: '+48 531 015 416', url: 'https://houseofmerlo.pl', lat: 52.2247, lng: 21.0215 },
-  { name: 'Edulge', address: 'Berkeley Square House, 2e étage', city: 'Londres W1J 6BD', country: 'Royaume-Uni', phone: '+44 20 3397 6641', url: 'http://www.edulge.com/', lat: 51.5094, lng: -0.1443 },
-  { name: 'Kyomu', address: 'Calle Valle de Nocito 5', city: '28803 Alcalá de Henares', country: 'Espagne', phone: '+34 657 757 948', url: 'https://www.kyomu-brand.es/', lat: 40.4733, lng: -3.3723 },
-  { name: 'Amyris Essenze', address: 'Piazza Rosolino Pilo 27', city: '00152 Rome', country: 'Italie', phone: '+39 06 4549 6069', url: 'https://amyrisessenze.com/', lat: 41.8818, lng: 12.461 },
+  { name: 'Parfum Exquis', address: '4956 Boulevard Décarie', city: 'Montréal, QC H3X 2H7', country: 'Canada', url: 'https://parfumexquis.com/', lat: 45.4827, lng: -73.6279 },
+  { name: 'Maison Ephyr', address: '159 Yorkville Avenue', city: 'Toronto, ON M5R 1A9', country: 'Canada', url: 'https://ephyr.ca/', lat: 43.6703, lng: -79.3944 },
+  { name: 'Pua Pua Duftkonzept', address: 'Lammstraße 7', city: '76133 Karlsruhe', country: 'Allemagne', url: 'https://puapua.de/', lat: 49.0092, lng: 8.4028 },
+  { name: 'La Rouge Perfumes', address: 'G5, Park View', city: 'Erbil 44001', country: 'Irak', url: 'http://larouge.vip/', lat: 36.2095, lng: 43.9822 },
+  { name: 'House of Merlo', address: 'Mokotowska 46', city: '00-543 Varsovie', country: 'Pologne', url: 'https://houseofmerlo.pl', lat: 52.2247, lng: 21.0215 },
+  { name: 'Edulge', address: 'Berkeley Square House, 2e étage', city: 'Londres W1J 6BD', country: 'Royaume-Uni', url: 'http://www.edulge.com/', lat: 51.5094, lng: -0.1443 },
+  { name: 'Kyomu', address: 'Calle Valle de Nocito 5', city: '28803 Alcalá de Henares', country: 'Espagne', url: 'https://www.kyomu-brand.es/', lat: 40.4733, lng: -3.3723 },
+  { name: 'Amyris Essenze', address: 'Piazza Rosolino Pilo 27', city: '00152 Rome', country: 'Italie', url: 'https://amyrisessenze.com/', lat: 41.8818, lng: 12.461 },
   { name: 'ParfuMaria Parfumsalon', address: 'Tinbergenlaan 5', city: '3401 MT IJsselstein', country: 'Pays-Bas', note: 'Sur rendez-vous', lat: 52.0148, lng: 5.0605 },
   { name: 'Oligarch Perfumery', address: '765 Glen Huntly Rd', city: 'Caulfield VIC 3162', country: 'Australie', url: 'https://oligarch.com.au/', lat: -37.8866, lng: 145.0211 }
 ];
+
+/* Noël : le 10 ml « bientôt » sur les parfums hors DIX_ML_DISPO */
+for (const p of PRODUCTS) if (!p.type && !p.formats && !DIX_ML_DISPO.includes(p.handle)) p.soon = (p.soon || []).concat('10');
+/* 10 ml : flacon et son étui (10ml-nouvelles, 3/12) ; Shopify : image de la variante 10 ml */
+for (const p of PRODUCTS) if (!p.type && !p.formats) p.pack10 = p.handle + '-pack10';
+if (typeof SOON_FMT !== 'undefined') SOON_FMT['5x30'] = { label: 'Disponible très bientôt', short: 'Bientôt', note: 'Le coffret de cinq 30 ml arrive très bientôt. Le coffret de trois est disponible dès maintenant.' };
 
 /* Produits en pause : retirés des listes, réactivés en supprimant leur `paused: true`. */
 const PAUSED_PRODUCTS = PRODUCTS.filter(p => p.paused);
