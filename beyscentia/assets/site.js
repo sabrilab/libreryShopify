@@ -40,7 +40,7 @@ const mega=`<div class="mega"><div class="in">
  <a class="card" href="parfums.html?col=skin-obsession"><img src="${IMG}hero-skin.webp" alt=""><span>Skin Obsession</span></a>
  <a class="card" href="coffrets.html"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span>Essayer en 2 ml</span></a>
 </div></div>`;
-const hd=`<div class="ann" role="region" aria-label="Annonces"><span class="msg" id="annMsg">Livraison offerte dès 100 € · 2 échantillons offerts avec chaque flacon</span><span class="cd" id="cd" aria-label="Fin des offres de fêtes"></span></div>
+const hd=`<div class="ann" role="region" aria-label="Annonces"><span class="msg" id="annMsg">Livraison offerte dès 100 €</span><span class="cd" id="cd" aria-label="Fin des offres de fêtes"></span></div>
 <header class="hd${page==='home'?' over':''}" id="hd"><div class="bar">
  <div style="display:flex;align-items:center;height:100%"><button class="burger" data-open="mnav" aria-label="Menu">${I.m}</button>
  <nav aria-label="Navigation principale"><div><a href="parfums.html">Parfums</a>${mega}</div><div><a href="parfums.html?maison=librery">Librery</a></div><div><a href="coffrets.html">Coffrets</a></div><div><a href="parfums.html?maison=bey">Bey Parfum</a></div><div><a href="index.html#maisons">Maisons</a></div></nav></div>
@@ -75,14 +75,14 @@ document.body.insertAdjacentHTML('afterbegin',hd);
 document.body.insertAdjacentHTML('beforeend',ft);
 
 /* compte à rebours des fêtes + messages */
-const msgs=['Livraison offerte dès 100 € · 2 échantillons offerts avec chaque flacon','Offres de fêtes : un 10 ml offert dès 150 € d\'achat','Coffret Découverte : 40 € déduits de votre premier 100 ml'];
+const msgs=['Livraison offerte dès 100 €','Un 10 ml offert dès 150 €','2 échantillons avec chaque flacon'];
 let mi=0;setInterval(()=>{const m=$('#annMsg');m.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;m.textContent=msgs[mi];m.style.opacity=1},400)},4500);
 const tick=()=>{let s=Math.max(0,(NOEL_FIN-Date.now())/1000);const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);
  $('#cd').innerHTML=innerWidth<700?`Offres de fêtes · 10 ml offert dès 150 € · encore <b>${d}</b> j`:`Offres de fêtes · 10 ml offert dès 150 € · encore <b>${d}</b> j <b>${String(h).padStart(2,'0')}</b> h`;};tick();setInterval(tick,30000);
 
 /* en-tête transparent sur l'accueil */
 const hdr=$('#hd');
-if(page==='home'){const f=()=>{const top=scrollY<40;hdr.classList.toggle('over',top);hdr.style.top=top?(innerWidth<700?'34px':'38px'):'0'};addEventListener('scroll',f,{passive:true});f();}
+if(page==='home'){const f=()=>{const top=scrollY<40;hdr.classList.toggle('over',top);hdr.style.top=top?(innerWidth<1000?'34px':'68px'):'0'};addEventListener('scroll',f,{passive:true});f();}
 
 /* tiroirs */
 const scrim=$('#scrim');
@@ -250,7 +250,7 @@ function product(){
   <div class="fams2">${p.fam.map(x=>`<a href="parfums.html?fam=${encodeURIComponent(x)}">${x}</a>`).join('')}${p.isNew?'<span style="border-color:var(--gold);color:var(--gold)">Nouveau</span>':''}</div>
   <div class="fmt"><h5>Format <span>${f.v==='2 ml'?'Pour essayer deux à trois semaines':f.v==='10 ml'?'Le format voyage':f.v==='30 ml'?'Le flacon du quotidien':'Le grand flacon'}</span></h5>
   <div class="fmts">${p.fmt.map(x=>`<button data-v="${x.v}" class="${x===f?'on':''}${x.off?' off':''}" ${x.off?'aria-disabled="true"':''}>${x.v==='10 ml'&&!x.off&&p.m==='librery'?'<em>Nouveau</em>':''}<b>${x.v}</b><small>${x.off?(x.soon||'Bientôt'):eur(x.p)}</small>${x.off?'':`<small class="pm">${ppm(x)}</small>`}</button>`).join('')}</div></div>
-  <div class="atc"><div class="qty"><button id="qm" aria-label="Moins">−</button><span id="qv">${q}</span><button id="qp" aria-label="Plus">+</button></div><button class="btn" id="atc"><span class="lg">Ajouter au panier · </span><span class="sm">Ajouter · </span>${eur(f.p*q)}</button></div>
+  <div class="atc"><div class="qty"><button id="qm" aria-label="Moins">−</button><span id="qv">${q}</span><button id="qp" aria-label="Plus">+</button></div><button class="btn" id="atc"><span class="lg">Ajouter au panier · </span><span class="sm">Ajouter · </span>${eur(f.p*q)}</button></div>${f.off?'':'<button class="btn buy" id="buy">Acheter maintenant</button>'}
   ${!OWN(p)?'':f.v==='2 ml'?`<div class="try"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span><b>Ou les huit Librery</b><br>Coffret Découverte, 40 € crédités ensuite.</span><button data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button></div>`:f.v==='100 ml'&&p.m==='librery'?`<div class="try"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span><b>Pas encore sûr ?</b><br>Le Coffret Découverte, 40 €, déduits ensuite de ce flacon.</span><button data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button></div>`:!OWN(p)?'':`<div class="try"><img src="${cover(p)}" alt=""><span><b>Pas encore sûr ?</b><br>Essayez d'abord le 2 ml à 7 €.</span><button data-add="${p.h}" data-v="2 ml">Ajouter le 2 ml</button></div>`}
   <div class="perks">${f.p*q>=150?'<span class="noel">Offre des fêtes : un 10 ml offert avec ce flacon, jusqu\'au 31/12</span>':f.v==='30 ml'?'<span class="noel">Offre des fêtes : ajoutez 60 €, un 10 ml vous est offert</span>':''}${f.v==='100 ml'&&p.m==='librery'?'<span>Coffret Découverte déjà reçu ? Vos 40 € sont déduits avec votre code</span>':''}<span>Livraison offerte dès 100 € · expédié sous 48 h</span><span>${/30|100/.test(f.v)?'2 échantillons offerts avec ce flacon':'Paiement en 4× sans frais'}</span><span>Emballage cadeau à 10 €, carte manuscrite</span></div>
   <div class="acc">
@@ -261,7 +261,7 @@ function product(){
   </div>`;
   $$('#buy .fmts button').forEach(b=>b.onclick=()=>{const x=p.fmt.find(y=>y.v===b.dataset.v);if(x.off)return toast((x.soon||'Bientôt')+' : ce format arrive.');f=x;draw();sticky()});
   $('#qm').onclick=()=>{q=Math.max(1,q-1);draw()};$('#qp').onclick=()=>{q++;draw()};
-  $('#atc').onclick=()=>f.off?toast('C\'est noté : vous serez prévenu du retour (prototype).'):addCart(p.h,f.v,q);if(f.off)$('#atc').textContent='M\'alerter du retour';
+  $('#atc').onclick=()=>f.off?toast('C\'est noté : vous serez prévenu du retour (prototype).'):addCart(p.h,f.v,q);if(f.off)$('#atc').textContent='M\'alerter du retour';if($('#buy'))$('#buy').onclick=()=>addCart(p.h,f.v,q);
   if(window.__io){__io.disconnect();__io.observe($('#atc'))}
  };
  const sticky=()=>{$('#stick').innerHTML=`<div class="in"><img src="${cover(p)}" alt=""><div class="n"><b>${esc(p.n)}</b>${f.v} · ${eur(f.p)}</div><button class="btn" id="satc">Ajouter</button></div>`;$('#satc').onclick=()=>addCart(p.h,f.v,1)};

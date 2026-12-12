@@ -2,6 +2,11 @@
 (function(){
 const {$,$$,page,card,BY,IMG,cover,eur,esc,COLS,reveal,addCart,NOEL_FIN,CAPTURE}=window.BS;
 const isHome=page==='home'&&$('#slides');
+/* bandeau d'annonce façon Prestige : message + lien à gauche, compte à rebours en chiffres à droite */
+{const ann=$('.ann');if(ann){const m=$('#annMsg');if(m)m.insertAdjacentHTML('afterend','<a class="annl" href="parfums.html">Découvrir</a>');
+ ann.insertAdjacentHTML('beforeend','<div class="cd2" id="cd2" aria-label="Fin des offres de fêtes"></div>');
+ const t=()=>{let s=Math.max(0,(NOEL_FIN-Date.now())/1000);const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const mi=Math.floor(s/60);s=Math.floor(s-mi*60);
+  const u=(n,l)=>`<span><b>${String(n).padStart(2,'0')}</b><i>${l}</i></span>`;$('#cd2').innerHTML=u(d,'Jours')+'<em>:</em>'+u(h,'H')+'<em>:</em>'+u(mi,'Min')+'<em>:</em>'+u(s,'Sec')};t();setInterval(t,1000)}}
 /* ---------- accueil ---------- */
 if(isHome){
  /* diaporama */
