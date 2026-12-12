@@ -1,0 +1,17 @@
+{%- comment -%} Un article du journal : titre, date, image, texte saisi dans l'admin, puis renvoi vers les parfums. {%- endcomment -%}
+<article>
+<section class="page-head"><div class="wrap">
+  <p class="ui muted"><a href="{{ blog.url }}">{{ blog.title }}</a> · {{ article.published_at | date: format: 'date' }}</p>
+  <h1 class="h1">{{ article.title }}</h1>
+</div></section>
+{%- if article.image -%}
+<section class="block"><div class="wrap">{{ article.image | image_url: width: 1800 | image_tag: loading: 'eager', widths: '900, 1400, 1800', sizes: '(max-width: 800px) 100vw, 80vw', alt: article.image.alt | default: article.title, style: 'width:100%;height:auto;display:block' }}</div></section>
+{%- endif -%}
+<section class="block"><div class="wrap"><div class="prose prose--page">{{ article.content }}</div>
+  <p style="margin-top:48px"><a class="tlink" href="{{ routes.root_url }}pages/bibliotheque">Découvrir la Bibliothèque</a> · <a class="tlink" href="{{ routes.root_url }}products/coffret-decouverte">Essayer avec le Coffret Découverte</a></p>
+</div></section>
+</article>
+
+{% schema %}
+{ "name": "Article du journal", "tag": "div", "class": "librery-article" }
+{% endschema %}

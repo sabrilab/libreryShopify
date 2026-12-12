@@ -16,6 +16,10 @@
     assign image = product.featured_media
   elsif collection and collection.image
     assign image = collection.image
+  elsif collection and collection.products.first.featured_media
+    assign image = collection.products.first.featured_media
+  elsif article and article.image
+    assign image = article.image
   endif
 -%}
 <title>{{ titre | escape }}{% if current_page != 1 %} — page {{ current_page }}{% endif %}</title>
@@ -24,7 +28,7 @@
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:title" content="{{ titre | escape }}">
 <meta property="og:description" content="{{ desc }}">
-<meta property="og:type" content="{% if product %}product{% else %}website{% endif %}">
+<meta property="og:type" content="{% if product %}product{% elsif article %}article{% else %}website{% endif %}">
 {%- if image %}
 <meta property="og:image" content="https:{{ image | image_url: width: 1200 }}">
 {%- endif %}
@@ -46,6 +50,8 @@
     "name": {{ shop.name | json }},
     "url": {{ request.origin | append: '/' | json }},
     "logo": {{ 'librery-favicon-512.png' | asset_url | prepend: 'https:' | json }},
+    "description": {{ settings.description_defaut | default: shop.description | strip_html | json }},
+    "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
     "sameAs": ["https://www.instagram.com/libreryparfums/"]
   }
 ]
@@ -61,6 +67,16 @@
   {%- if product.featured_media %}"image": {{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
   "description": {{ product.description | strip_html | strip | json }},
   "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+  "category": "Parfum",
+  {%- comment -%} Avis : rempli par l'application d'avis (Judge.me, Shopify Product Reviews…) via les métachamps standard « reviews ». {%- endcomment -%}
+  {%- if product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count.value > 0 %}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ product.metafields.reviews.rating.value.rating | json }},
+    "bestRating": {{ product.metafields.reviews.rating.value.scale_max | json }},
+    "reviewCount": {{ product.metafields.reviews.rating_count.value | json }}
+  },
+  {%- endif %}
   "offers": [
     {%- for v in product.variants -%}
     {
@@ -74,6 +90,82 @@
     }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]
+}
+</script>
+{%- endif %}
+
+{%- comment -%} Fil d'Ariane (Google l'affiche sous le titre ; les assistants IA y lisent la hiérarchie). {%- endcomment -%}
+{%- if product or collection or article %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Bibliothèque", "item": {{ request.origin | append: '/pages/bibliotheque' | json }} }
+    {%- if product and product.collections.first -%}
+    , { "@type": "ListItem", "position": 2, "name": {{ product.collections.first.title | json }}, "item": {{ request.origin | append: product.collections.first.url | json }} }
+    , { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
+    {%- elsif product -%}
+    , { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
+    {%- elsif collection -%}
+    , { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ request.origin | append: collection.url | json }} }
+    {%- elsif article -%}
+    , { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ request.origin | append: blog.url | json }} }
+    , { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ request.origin | append: article.url | json }} }
+    {%- endif %}
+  ]
+}
+</script>
+{%- endif %}
+{%- comment -%}
+  Questions fréquentes d'un parfum : métachamp produit « librery.faq » (type JSON), saisi dans l'admin :
+  [{"q": "Combien de temps tient Tonka Love ?", "r": "…"}, …]. Il sert aussi au bloc FAQ visible de la fiche.
+{%- endcomment -%}
+{%- assign faq = product.metafields.librery.faq.value -%}
+{%- if product and faq != blank %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in faq -%}
+    { "@type": "Question", "name": {{ item.q | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.r | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif %}
+{%- if collection and template.name == 'collection' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ collection.title | json }},
+  "url": {{ request.origin | append: collection.url | json }},
+  {%- if collection.description != blank %}"description": {{ collection.description | strip_html | strip | json }},{% endif %}
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {%- for p in collection.products limit: 30 -%}
+      { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ request.origin | append: p.url | json }}, "name": {{ p.title | json }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+}
+</script>
+{%- endif %}
+{%- if article %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article.title | json }},
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "author": { "@type": "Organization", "name": {{ shop.name | json }} },
+  "publisher": { "@type": "Organization", "name": {{ shop.name | json }}, "logo": { "@type": "ImageObject", "url": {{ 'librery-favicon-512.png' | asset_url | prepend: 'https:' | json }} } },
+  {%- if article.image %}"image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
+  "mainEntityOfPage": {{ request.origin | append: article.url | json }}
 }
 </script>
 {%- endif %}

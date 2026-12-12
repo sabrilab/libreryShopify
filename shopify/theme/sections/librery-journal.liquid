@@ -1,0 +1,31 @@
+{%- comment -%}
+  Le journal de la maison (blog Shopify « infos », Contenu → Articles de blog). Liste des articles, du plus récent au plus ancien.
+  Sert le référencement : guides des notes, idées cadeaux, conseils, que Google et les assistants IA citent.
+{%- endcomment -%}
+<section class="page-head"><div class="wrap"><h1 class="h1">{{ blog.title | default: 'Le journal' }}</h1>
+  <p class="lede">Notes, matières et rituels : le journal de la maison LIBRERY.</p></div></section>
+<section class="block"><div class="wrap">
+  {%- paginate blog.articles by 12 -%}
+  {%- if blog.articles_count == 0 -%}
+    <p class="lede">Les premiers chapitres arrivent bientôt. <a class="tlink" href="{{ routes.root_url }}pages/bibliotheque">Découvrir la Bibliothèque</a></p>
+  {%- else -%}
+  <ul class="journal-liste" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:48px 32px">
+    {%- for a in blog.articles -%}
+    <li>
+      <a href="{{ a.url }}" style="text-decoration:none;color:inherit;display:block">
+        {%- if a.image -%}{{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 900', sizes: '(max-width: 800px) 92vw, 30vw', alt: a.image.alt | default: a.title, style: 'width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block' }}{%- endif -%}
+        <p class="ui muted" style="margin:16px 0 6px">{{ a.published_at | date: format: 'date' }}</p>
+        <h2 class="h3" style="margin:0">{{ a.title }}</h2>
+        {%- if a.excerpt != blank %}<p style="margin:8px 0 0">{{ a.excerpt | strip_html | truncatewords: 28 }}</p>{% endif -%}
+      </a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- if paginate.pages > 1 -%}<p class="ui" style="margin-top:48px">{{ paginate | default_pagination: previous: '← Précédents', next: 'Suivants →' }}</p>{%- endif -%}
+  {%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+
+{% schema %}
+{ "name": "Journal", "tag": "div", "class": "librery-journal" }
+{% endschema %}

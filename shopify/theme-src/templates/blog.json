@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "librery-journal", "settings": {} } },
+  "order": ["main"]
+}
