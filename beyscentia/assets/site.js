@@ -184,7 +184,7 @@ function drawDiag(){
 
 /* ---------- pages ---------- */
 const params=new URLSearchParams(location.search);
-if(page==='home')home();
+if(page==='home'&&$('#ladder'))home();
 if(page==='list')list();
 if(page==='product')product();
 if(page==='coffrets')coffrets();
@@ -215,7 +215,7 @@ function list(){
  const st={maison:params.get('maison')||'',col:params.get('col')||'',fam:params.get('fam')||'',q:params.get('q')||'',sort:'sel'};const refp=p=>(p.fmt.find(f=>f.v==='100 ml'&&!f.off)||p.fmt.find(f=>f.v==='30 ml'&&!f.off)||{p:0}).p;
  const head=$('#chead');
  const heads={'skin-obsession':['hero-skin','Librery · Nouvelle collection','Skin Obsession','Trois extraits pensés pour la peau, signés Coralie Spicher.'],'summer-vibes':['hero-summer','Librery · Collection','Summer Vibes','Cinq extraits solaires en verre teinté, signés Chris Maurice et Nathalie Feisthauer.'],'librery':['hero-collection','Maison à l\'honneur','Librery','Huit extraits de parfum, deux collections, trois parfumeurs.'],'bey':['bey-stargate-2','Maison','Bey Parfum','La collection Renaissance : six extraits signés Chris Maurice et Nathalie Feisthauer.']};
- const drawHead=()=>{const k=st.col||st.maison;const h=heads[k];head.innerHTML=h?`<section class="chero"><img src="${IMG+h[0]}.webp" alt=""><div class="t"><div class="kick" style="color:#f1dcb4">${h[1]}</div><h1>${h[2]}</h1><p>${h[3]}</p></div></section>`:`<div class="ch w"><div class="kick">${st.q?'Recherche':st.fam?'Famille olfactive':'La parfumerie'}</div><h1>${st.q?'« '+esc(st.q)+' »':st.fam?esc(st.fam):'Tous les parfums'}</h1><p>${st.fam?esc(FAMILLES[st.fam]||''):'Librery et Bey Parfum, du 2 ml au flacon de 100 ml.'}</p></div>`};
+ const drawHead=()=>{const k=st.col||st.maison;const h=heads[k]||(!st.q&&!st.fam?['camp-trente','La parfumerie','Tous les parfums','Librery et Bey Parfum, du 2 ml au flacon de 100 ml.']:null);head.innerHTML=h?`<section class="chero"><img src="${IMG+h[0]}.webp" alt=""><div class="t"><div class="kick" style="color:#f1dcb4">${h[1]}</div><h1>${h[2]}</h1><p>${h[3]}</p></div></section>`:`<div class="ch w"><div class="kick">${st.q?'Recherche':st.fam?'Famille olfactive':'La parfumerie'}</div><h1>${st.q?'« '+esc(st.q)+' »':st.fam?esc(st.fam):'Tous les parfums'}</h1><p>${st.fam?esc(FAMILLES[st.fam]||''):'Librery et Bey Parfum, du 2 ml au flacon de 100 ml.'}</p></div>`};
  const fl=()=>P.filter(p=>(!st.maison||p.m===st.maison)&&(!st.col||p.col===st.col)&&(!st.fam||p.fam.includes(st.fam))&&(!st.q||norm(st.q).split(/\s+/).every(w=>hay(p).includes(w))));
  const side=()=>{const g=(t,k,opts)=>`<div class="grp"><h5>${t}</h5>${opts.map(([v,l])=>`<label><input type="radio" name="${k}" value="${v}"${st[k]===v?' checked':''}>${l}<span class="n">${P.filter(p=>!v||(k==='fam'?p.fam.includes(v):p[k==='maison'?'m':'col']===v)).length}</span></label>`).join('')}</div>`;
   return g('Maison','maison',[['','Toutes'],['librery','Librery'],['bey','Bey Parfum']])+g('Collection','col',[['','Toutes'],['skin-obsession','Skin Obsession'],['summer-vibes','Summer Vibes'],['renaissance','Renaissance']])+`<a href="#" data-diag class="btn ghost full" style="color:var(--ink)">Faire le diagnostic</a>`};
@@ -299,4 +299,5 @@ function coffrets(){
 function reveal(){const io=reveal.io||(reveal.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');reveal.io.unobserve(e.target)}}),{rootMargin:'0px 0px 8% 0px',threshold:0}));$$('.rv:not(.in)').forEach(e=>io.observe(e));if(CAPTURE)$$('.rv').forEach(e=>e.classList.add('in'))}
 reveal();
 if(CAPTURE){$$('.rv').forEach(e=>e.classList.add('in'));$$('img[loading=lazy]').forEach(i=>i.loading='eager')}
+window.BS={$,$$,page,card,BY,IMG,cover,eur,esc,COLS,reveal,addCart,NOEL_FIN,CAPTURE};
 }
