@@ -30,7 +30,7 @@ const I={
 };
 
 /* ---------- chrome commun ---------- */
-const logo=`<a class="logo" href="index.html" aria-label="Beyscentia, accueil"><b>BEYSCENTIA</b><small>MAISON DE PARFUMS · PARIS</small></a>`;
+const logo=`<a class="logo" href="index.html" aria-label="Beyscentia, accueil"><i class="mark" aria-hidden="true"></i></a>`;
 const mega=`<div class="mega"><div class="in">
  <div><h5>Librery</h5><a class="l" href="parfums.html?col=skin-obsession">Skin Obsession <span class="bdg g" style="font-size:9px;padding:2px 6px;margin-left:6px">Nouveau</span></a><a class="l" href="parfums.html?col=summer-vibes">Summer Vibes</a><a class="l" href="parfums.html?maison=librery">Tous les extraits Librery</a><a class="l" href="coffrets.html">Coffrets Librery</a></div>
  <div><h5>Bey Parfum</h5><a class="l" href="parfums.html?maison=bey">Collection Renaissance</a>${BEY.slice(0,4).map(p=>`<a class="l" href="parfum.html?h=${p.h}">${esc(p.n)}</a>`).join('')}</div>
