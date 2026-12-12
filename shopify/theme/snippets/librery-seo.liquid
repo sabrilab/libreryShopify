@@ -6,7 +6,11 @@
   assign titre = page_title
   if template.name == 'index'
     assign titre = shop.name | append: ' — Maison de parfum, Paris'
-  elsif titre contains shop.name
+  else
+    assign titre_bas = titre | downcase
+    assign marque_bas = shop.name | downcase
+  endif
+  if template.name == 'index' or titre_bas contains marque_bas
   else
     assign titre = titre | append: ' — ' | append: shop.name
   endif
