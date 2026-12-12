@@ -8,9 +8,10 @@ const P=PRODUITS, BY=Object.fromEntries(P.map(p=>[p.h,p])), CB=Object.fromEntrie
 const OFF={'coffret-skin-obsession':'Bientôt de retour','discovery-bey':'Bientôt de retour'};
 const SEUIL=100, NOEL_FIN=new Date('2026-12-31T23:59:59+01:00');
 const LIB=P.filter(p=>p.m==='librery'), BEY=P.filter(p=>p.m==='bey');
-const COLS={'skin-obsession':'Skin Obsession','summer-vibes':'Summer Vibes','renaissance':'Renaissance'};
+const COLS={'skin-obsession':'Skin Obsession','summer-vibes':'Summer Vibes','renaissance':'Renaissance','ramon-monegal':'Ramon Monegal','oman-luxury':'Oman Luxury','widian':'Widian'};
+const MN={librery:'Librery',bey:'Bey Parfum',rm:'Ramon Monegal',oman:'Oman Luxury',widian:'Widian'};const OWN=p=>p.m==='librery'||p.m==='bey';
 const famArt={'Gourmand':'famille-gourmand','Floral':'famille-floral','Fruité':'famille-fruite','Ambré':'famille-ambre','Boisé':'famille-boise'};
-const cover=p=>IMG+(p.m==='bey'?p.h+'-pk':p.h+'-pack')+'.webp';
+const cover=p=>IMG+(p.m==='bey'?p.h+'-pk':p.m==='librery'?p.h+'-pack':p.g[0])+'.webp';
 const alt2=p=>IMG+(p.mod||p.g.find(g=>!/pack|ecrin/.test(g))||p.g[1])+'.webp';
 const minp=p=>Math.min(...p.fmt.filter(f=>!f.off).map(f=>f.p));
 const page=document.body.dataset.page;
@@ -42,7 +43,7 @@ const mega=`<div class="mega"><div class="in">
 const hd=`<div class="ann" role="region" aria-label="Annonces"><span class="msg" id="annMsg">Livraison offerte dès 100 € · 2 échantillons offerts avec chaque flacon</span><span class="cd" id="cd" aria-label="Fin des offres de fêtes"></span></div>
 <header class="hd${page==='home'?' over':''}" id="hd"><div class="bar">
  <div style="display:flex;align-items:center;height:100%"><button class="burger" data-open="mnav" aria-label="Menu">${I.m}</button>
- <nav aria-label="Navigation principale"><div><a href="parfums.html">Parfums</a>${mega}</div><div><a href="parfums.html?maison=librery">Librery</a></div><div><a href="coffrets.html">Coffrets</a></div><div><a href="parfums.html?maison=bey">Bey Parfum</a></div><div><a href="#" data-diag>Diagnostic</a></div></nav></div>
+ <nav aria-label="Navigation principale"><div><a href="parfums.html">Parfums</a>${mega}</div><div><a href="parfums.html?maison=librery">Librery</a></div><div><a href="coffrets.html">Coffrets</a></div><div><a href="parfums.html?maison=bey">Bey Parfum</a></div><div><a href="index.html#maisons">Maisons</a></div></nav></div>
  ${logo}
  <div class="ic"><button data-search aria-label="Rechercher">${I.s}</button><a href="#" aria-label="Compte" onclick="return false">${I.u}</a><button data-open="cart" aria-label="Panier" style="display:flex;align-items:center">${I.b}<span class="cartn" id="cartn">0</span></button></div>
 </div></header>`;
@@ -104,7 +105,7 @@ $('#nlf').addEventListener('submit',e=>{e.preventDefault();toast('Merci : votre 
 let cart=[];try{cart=JSON.parse(localStorage.getItem('bey-cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('bey-cart',JSON.stringify(cart))}catch(e){};renderCart()};
 const DIX=['vanilla-plum','magnetic-flowers','tonka-love','hot-sand'];let dixChoice=null;try{dixChoice=localStorage.getItem('bey-dix')}catch(e){}
-const item=(h,v)=>{if(h==='emballage')return{n:'Emballage cadeau',sub:'Papier, ruban et carte manuscrite',p:10,img:IMG+'noel-velours-deux-coffrets.webp',flacon:false};const p=BY[h];if(p){const f=p.fmt.find(f=>f.v===v)||p.fmt[0];return{n:p.n,sub:(p.m==='bey'?'Bey Parfum':'Librery')+' · '+f.v,p:f.p,img:cover(p),flacon:/30|100/.test(f.v)}}
+const item=(h,v)=>{if(h==='emballage')return{n:'Emballage cadeau',sub:'Papier, ruban et carte manuscrite',p:10,img:IMG+'noel-velours-deux-coffrets.webp',flacon:false};const p=BY[h];if(p){const f=p.fmt.find(f=>f.v===v)||p.fmt[0];return{n:p.n,sub:(MN[p.m])+' · '+f.v,p:f.p,img:cover(p),flacon:/30|100/.test(f.v)}}
  const c=CB[h]||(h.startsWith('compo')?{n:'Coffret composé',sub:v,p:+h.split(':')[1],g:['discovery-2ml-ouvert']}:null);if(!c)return null;
  return{n:c.n,sub:c.sub||v,p:c.p,img:c.g[0].startsWith('bey-')||c.g[0]?IMG+c.g[0]+'.webp':'',flacon:c.p>=90}};
 function addCart(h,v,q){const k=h+'|'+(v||'');const e=cart.find(x=>x.k===k);if(e)e.q+=q;else cart.push({k,h,v:v||'',q});save();open('cart');}
@@ -137,11 +138,11 @@ renderCart();
 
 /* ---------- carte produit ---------- */
 const card=p=>{const o=p.fmt.find(f=>f.v==='100 ml');return `<a class="pc rv" href="parfum.html?h=${p.h}">
- <div class="im"><div class="bd">${p.isNew?'<span class="bdg g">Nouveau</span>':''}${o&&o.off?'<span class="bdg">100 ml bientôt</span>':''}</div>
- <img class="a pk" src="${cover(p)}" alt="${esc(p.n)}" loading="lazy"><img class="b" src="${alt2(p)}" alt="" loading="lazy">
+ <div class="im"><div class="bd">${p.isNew?'<span class="bdg g">Nouveau</span>':''}${p.soldout?'<span class="bdg">Bientôt de retour</span>':o&&o.off&&OWN(p)?'<span class="bdg">100 ml bientôt</span>':''}</div>
+ <img class="a${OWN(p)?' pk':' mx'}" src="${cover(p)}" alt="${esc(p.n)}" loading="lazy"><img class="b" src="${alt2(p)}" alt="" loading="lazy">
  <div class="qa">${['2 ml','10 ml','100 ml'].map(v=>{const f=p.fmt.find(x=>x.v===v&&!x.off)||(v==='100 ml'?p.fmt.find(x=>x.v==='30 ml'&&!x.off):v==='10 ml'?p.fmt.find(x=>x.v==='30 ml'):null);return f?`<button data-add="${p.h}" data-v="${f.v}"${f.off?' disabled':''}>${f.v}</button>`:''}).join('')}</div></div>
- <div class="tx"><div class="mh">${p.m==='bey'?'Bey Parfum':COLS[p.col]}</div><h3>${esc(p.n)}</h3><div class="kn">${esc(p.kn)}</div>
- <div class="pr">${(()=>{const big=p.fmt.find(f=>f.v==='100 ml'&&!f.off)||p.fmt.find(f=>f.v==='30 ml'&&!f.off);const two=p.fmt.find(f=>f.v==='2 ml');return `<b>${big?eur(big.p)+' · '+big.v:''}</b>${two?`<small class="try2" data-add="${p.h}" data-v="2 ml" role="button" tabindex="0">Essai 2 ml · ${eur(two.p)} <u>Ajouter</u></small>`:''}`})()}</div></div></a>`};
+ <div class="tx"><div class="mh">${p.m==='librery'?COLS[p.col]:MN[p.m]}</div><h3>${esc(p.n)}</h3><div class="kn">${esc(p.kn)}</div>
+ <div class="pr">${(()=>{const big=p.fmt.find(f=>f.v==='100 ml'&&!f.off)||p.fmt.find(f=>f.v==='30 ml'&&!f.off)||(OWN(p)?[...p.fmt].reverse().find(f=>!f.off):null)||p.fmt[p.fmt.length-1];const two=p.fmt.find(f=>f.v==='2 ml'&&!f.off);return `<b>${big?eur(big.p)+' · '+big.v:''}</b>${two?`<small class="try2" data-add="${p.h}" data-v="2 ml" role="button" tabindex="0">Essai 2 ml · ${eur(two.p)} <u>Ajouter</u></small>`:''}`})()}</div></div></a>`};
 const ccard=c=>`<a class="pc rv" id="${page==='coffrets'?c.h:''}" href="${page==='coffrets'?'#'+c.h:'coffrets.html#'+c.h}"><div class="im" style="background:#fff"><div class="bd">${c.noel?'<span class="bdg r">Édition fêtes</span>':''}${c.cr?'<span class="bdg g">40 € crédités</span>':''}${OFF[c.h]?`<span class="bdg">${OFF[c.h]}</span>`:''}</div><img src="${IMG+c.g[0]}.webp" alt="${esc(c.n)}" loading="lazy" style="transform:none">${c.g[1]?`<img class="b" src="${IMG+c.g[1]}.webp" alt="" loading="lazy">`:''}
  <div class="qa"><button ${OFF[c.h]?'data-alert="1"':`data-add="${c.h}" data-v=""`}>${OFF[c.h]?'M\'alerter du retour':'Ajouter au panier'}</button></div></div>
  <div class="tx"><div class="mh">${c.bey?'Bey Parfum':'Librery'}</div><h3>${esc(c.n)}</h3><div class="kn">${esc(c.sub)}</div><div class="pr"><b>${c.noel?'dès ':''}${eur(c.p)}</b>${({'coffret-skin-obsession':'<small>au lieu de 270 € à l\'unité</small>','coffret-summer-vibes':'<small>au lieu de 450 € à l\'unité</small>','coffret-decouverte':'<small>au lieu de 56 € · 40 € déduits de votre 100 ml</small>'})[c.h]||''}</div>${OFF[c.h]?'<small class="alrt" data-alert="1" role="button" tabindex="0">M\'alerter du retour</small>':''}</div></a>`;
@@ -150,7 +151,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-rail]');if
 
 /* ---------- recherche instantanée ---------- */
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const hay=p=>norm([p.n,p.kn,p.tag,p.per,COLS[p.col],p.m==='bey'?'bey parfum renaissance':'librery',...p.fam,p.notes?Object.values(p.notes).join(' '):''].join(' '));
+const hay=p=>norm([p.n,p.kn,p.tag,p.per,COLS[p.col],(MN[p.m]+' '+(COLS[p.col]||'')).toLowerCase(),...p.fam,p.notes?Object.values(p.notes).join(' '):''].join(' '));
 function openSearch(){close();const S=$('#srch');S.classList.add('on');scrim.classList.add('on');
  $('#ssug').innerHTML=['Vanille','Tubéreuse','Santal','Mangue','Gourmand','Boisé','Coralie Spicher'].map(t=>`<button class="chip" data-st="${t}">${t}</button>`).join('');
  const run=()=>{const q=norm($('#sq').value.trim());const L=q?P.filter(p=>q.split(/\s+/).every(w=>hay(p).includes(w))):P.filter(p=>p.isNew).concat(LIB.filter(p=>!p.isNew)).slice(0,4);
@@ -175,9 +176,9 @@ function drawDiag(){
   <div class="dnav">${step?'<button class="link" id="dback">Retour</button>':'<span></span>'}<button class="btn" id="dnext"${A[q.k]?'':' disabled'}>${step===2?'Voir mes parfums':'Continuer'}</button></div>`;
   $$('#din [data-o]').forEach(b=>b.onclick=()=>{A[q.k]=b.dataset.o;drawDiag();clearTimeout(drawDiag.t);const st=step;drawDiag.t=setTimeout(()=>{if(step===st&&$('#diag').classList.contains('on')){step++;drawDiag()}},420)});
   $('#dnext').onclick=()=>{clearTimeout(drawDiag.t);if(A[q.k]){step++;drawDiag()}};$('#dback')&&($('#dback').onclick=()=>{clearTimeout(drawDiag.t);step--;drawDiag()});
- }else{const r=[...P].sort((a,b)=>score(b)-score(a)).slice(0,3);const top=score(r[0])||1;
+ }else{const r=[...P].filter(p=>!p.soldout).sort((a,b)=>score(b)-score(a)).slice(0,3);const top=score(r[0])||1;
   $('#din').innerHTML=`<div class="kick">Votre sélection</div><div class="dq"><h3 style="margin-bottom:8px">Trois parfums à essayer</h3><p style="color:var(--mute);margin:0 0 18px">${esc(A.fam)}, ${esc((A.mom||'').toLowerCase())}, sillage ${esc((A.int||'').toLowerCase())}. Commencez par les 2&nbsp;ml&nbsp;: 21&nbsp;€ les&nbsp;trois.</p></div>
-  <div class="res">${r.map(p=>`<div class="r"><img src="${cover(p)}" alt=""><div><div class="match">Accord n°${r.indexOf(p)+1}</div><h4><a href="parfum.html?h=${p.h}">${esc(p.n)}</a></h4><div class="m">${p.m==='bey'?'Bey Parfum':'Librery'} · ${esc(p.kn)}</div></div><button data-add="${p.h}" data-v="2 ml">2 ml · 7 €</button></div>`).join('')}</div>
+  <div class="res">${r.map(p=>`<div class="r"><img src="${cover(p)}" alt=""><div><div class="match">Accord n°${r.indexOf(p)+1}</div><h4><a href="parfum.html?h=${p.h}">${esc(p.n)}</a></h4><div class="m">${MN[p.m]} · ${esc(p.kn)}</div></div><button data-add="${p.h}" data-v="2 ml">2 ml · 7 €</button></div>`).join('')}</div>
   <div class="dnav fin"><button class="btn" id="dall">Ajouter les trois · 21 €</button><button class="link" data-add="coffret-decouverte" data-v="">Ou les huit Librery · 40 €, recrédités</button><button class="link mute" id="dre">Recommencer</button></div>`;
   $('#dre').onclick=()=>{A={};step=0;drawDiag()};$('#dall').onclick=()=>{r.forEach(p=>{const k=p.h+'|2 ml';const e=cart.find(x=>x.k===k);if(e)e.q++;else cart.push({k,h:p.h,v:'2 ml',q:1})});save();close();setTimeout(()=>open('cart'),300)};
  }}
@@ -214,11 +215,11 @@ function home(){
 function list(){
  const st={maison:params.get('maison')||'',col:params.get('col')||'',fam:params.get('fam')||'',q:params.get('q')||'',sort:'sel'};const refp=p=>(p.fmt.find(f=>f.v==='100 ml'&&!f.off)||p.fmt.find(f=>f.v==='30 ml'&&!f.off)||{p:0}).p;
  const head=$('#chead');
- const heads={'skin-obsession':['hero-skin','Librery · Nouvelle collection','Skin Obsession','Trois extraits pensés pour la peau, signés Coralie Spicher.'],'summer-vibes':['hero-summer','Librery · Collection','Summer Vibes','Cinq extraits solaires en verre teinté, signés Chris Maurice et Nathalie Feisthauer.'],'librery':['hero-collection','Maison à l\'honneur','Librery','Huit extraits de parfum, deux collections, trois parfumeurs.'],'bey':['bey-stargate-2','Maison','Bey Parfum','La collection Renaissance : six extraits signés Chris Maurice et Nathalie Feisthauer.']};
+ const heads={'rm':['x-ramon-monegal-matador-2','Maison invitée · Barcelone','Ramon Monegal','Les parfums de Ramón Monegal, maître parfumeur de Barcelone.'],'oman':['x-oman-luxury-wanderlust-1','Maison invitée','Oman Luxury','Des eaux de parfum inspirées du patrimoine d\'Oman.'],'widian':['x-black-i-3','Maison invitée','Widian','Parfums et brumes de la maison Widian.'],'skin-obsession':['hero-skin','Librery · Nouvelle collection','Skin Obsession','Trois extraits pensés pour la peau, signés Coralie Spicher.'],'summer-vibes':['hero-summer','Librery · Collection','Summer Vibes','Cinq extraits solaires en verre teinté, signés Chris Maurice et Nathalie Feisthauer.'],'librery':['hero-collection','Maison à l\'honneur','Librery','Huit extraits de parfum, deux collections, trois parfumeurs.'],'bey':['bey-stargate-2','Maison','Bey Parfum','La collection Renaissance : six extraits signés Chris Maurice et Nathalie Feisthauer.']};
  const drawHead=()=>{const k=st.col||st.maison;const h=heads[k]||(!st.q&&!st.fam?['camp-trente','La parfumerie','Tous les parfums','Librery et Bey Parfum, du 2 ml au flacon de 100 ml.']:null);head.innerHTML=h?`<section class="chero"><img src="${IMG+h[0]}.webp" alt=""><div class="t"><div class="kick" style="color:#f1dcb4">${h[1]}</div><h1>${h[2]}</h1><p>${h[3]}</p></div></section>`:`<div class="ch w"><div class="kick">${st.q?'Recherche':st.fam?'Famille olfactive':'La parfumerie'}</div><h1>${st.q?'« '+esc(st.q)+' »':st.fam?esc(st.fam):'Tous les parfums'}</h1><p>${st.fam?esc(FAMILLES[st.fam]||''):'Librery et Bey Parfum, du 2 ml au flacon de 100 ml.'}</p></div>`};
  const fl=()=>P.filter(p=>(!st.maison||p.m===st.maison)&&(!st.col||p.col===st.col)&&(!st.fam||p.fam.includes(st.fam))&&(!st.q||norm(st.q).split(/\s+/).every(w=>hay(p).includes(w))));
  const side=()=>{const g=(t,k,opts)=>`<div class="grp"><h5>${t}</h5>${opts.map(([v,l])=>`<label><input type="radio" name="${k}" value="${v}"${st[k]===v?' checked':''}>${l}<span class="n">${P.filter(p=>!v||(k==='fam'?p.fam.includes(v):p[k==='maison'?'m':'col']===v)).length}</span></label>`).join('')}</div>`;
-  return g('Maison','maison',[['','Toutes'],['librery','Librery'],['bey','Bey Parfum']])+g('Collection','col',[['','Toutes'],['skin-obsession','Skin Obsession'],['summer-vibes','Summer Vibes'],['renaissance','Renaissance']])+`<a href="#" data-diag class="btn ghost full" style="color:var(--ink)">Faire le diagnostic</a>`};
+  return g('Maison','maison',[['','Toutes'],['librery','Librery'],['bey','Bey Parfum'],['rm','Ramon Monegal'],['oman','Oman Luxury'],['widian','Widian']])+g('Collection','col',[['','Toutes'],['skin-obsession','Skin Obsession'],['summer-vibes','Summer Vibes'],['renaissance','Renaissance']])+`<a href="#" data-diag class="btn ghost full" style="color:var(--ink)">Faire le diagnostic</a>`};
  const draw=()=>{drawHead();let L=fl();if(st.sort==='asc')L.sort((a,b)=>refp(a)-refp(b));if(st.sort==='desc')L.sort((a,b)=>refp(b)-refp(a));if(st.sort==='new')L.sort((a,b)=>b.isNew-a.isNew);
   $('#side').innerHTML=side();$('#fside').innerHTML=side();
   $('#chips').innerHTML=Object.keys(famArt).map(f=>`<button class="chip${st.fam===f?' on':''}" data-f="${f}">${f}</button>`).join('');
@@ -235,39 +236,39 @@ function list(){
 
 function product(){
  const p=BY[params.get('h')]||BY['tonka-love'];document.title=p.n+' · Beyscentia';
- let f=p.fmt.find(x=>x.v==='100 ml'&&!x.off)||p.fmt.find(x=>!x.off);let q=1;
- const gal=p.m==='bey'?p.g:[p.h+'-pack',...p.g.filter(g=>g!==p.h+'-pack')].slice(0,5);
+ let f=p.fmt.find(x=>x.v==='100 ml'&&!x.off)||p.fmt.find(x=>!x.off)||p.fmt[p.fmt.length-1];let q=1;
+ const gal=p.m!=='librery'?p.g:[p.h+'-pack',...p.g.filter(g=>g!==p.h+'-pack')].slice(0,5);
  const per={'Coralie Spicher':'coralie-spicher','Chris Maurice':'chris-maurice','Nathalie Feisthauer':'nathalie-feisthauer'}[p.per];
- $('#crumb').innerHTML=`<a href="index.html">Accueil</a> / <a href="parfums.html?maison=${p.m}">${p.m==='bey'?'Bey Parfum':'Librery'}</a> / ${p.m==='librery'?`<a href="parfums.html?col=${p.col}">${COLS[p.col]}</a> / `:''}${esc(p.n)}`;
- $('#gal').innerHTML=gal.map((g,i)=>`<figure><img src="${IMG+g}.webp" alt="${esc(p.n)}" class="${i===0?'pk':/pack/.test(g)?'pk2':''}" ${i?'loading="lazy"':''}></figure>`).join('');
+ $('#crumb').innerHTML=`<a href="index.html">Accueil</a> / <a href="parfums.html?maison=${p.m}">${MN[p.m]}</a> / ${p.m==='librery'?`<a href="parfums.html?col=${p.col}">${COLS[p.col]}</a> / `:''}${esc(p.n)}`;
+ $('#gal').innerHTML=gal.map((g,i)=>`<figure><img src="${IMG+g}.webp" alt="${esc(p.n)}" class="${i===0&&OWN(p)?'pk':!OWN(p)?'mx':/pack/.test(g)?'pk2':''}" ${i?'loading="lazy"':''}></figure>`).join('');
  $('#dots').innerHTML=gal.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
  $('#gal').addEventListener('scroll',e=>{const i=Math.round(e.target.scrollLeft/e.target.clientWidth);$$('#dots i').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
  const ppm=x=>(x.p/parseInt(x.v)).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' € / ml';
  const draw=()=>{
-  $('#buy').innerHTML=`<div class="mh">${p.m==='bey'?'Bey Parfum · Renaissance':'Librery · '+COLS[p.col]}</div><h1>${esc(p.n)}</h1><p class="tag">${esc(p.tag)}</p>
-  <div class="price" id="price">${eur(f.p)}</div><div class="ppm">Extrait de parfum · ${f.v} · ${ppm(f)}</div>
+  $('#buy').innerHTML=`<div class="mh">${p.m==='librery'?'Librery · '+COLS[p.col]:MN[p.m]+(p.m==='bey'?' · Renaissance':'')}</div><h1>${esc(p.n)}</h1><p class="tag">${esc(p.tag)}</p>
+  <div class="price" id="price">${eur(f.p)}</div><div class="ppm">${OWN(p)?'Extrait de parfum':'Parfum'} · ${f.v} · ${ppm(f)}</div>
   <div class="fams2">${p.fam.map(x=>`<a href="parfums.html?fam=${encodeURIComponent(x)}">${x}</a>`).join('')}${p.isNew?'<span style="border-color:var(--gold);color:var(--gold)">Nouveau</span>':''}</div>
   <div class="fmt"><h5>Format <span>${f.v==='2 ml'?'Pour essayer deux à trois semaines':f.v==='10 ml'?'Le format voyage':f.v==='30 ml'?'Le flacon du quotidien':'Le grand flacon'}</span></h5>
   <div class="fmts">${p.fmt.map(x=>`<button data-v="${x.v}" class="${x===f?'on':''}${x.off?' off':''}" ${x.off?'aria-disabled="true"':''}>${x.v==='10 ml'&&!x.off&&p.m==='librery'?'<em>Nouveau</em>':''}<b>${x.v}</b><small>${x.off?(x.soon||'Bientôt'):eur(x.p)}</small>${x.off?'':`<small class="pm">${ppm(x)}</small>`}</button>`).join('')}</div></div>
   <div class="atc"><div class="qty"><button id="qm" aria-label="Moins">−</button><span id="qv">${q}</span><button id="qp" aria-label="Plus">+</button></div><button class="btn" id="atc"><span class="lg">Ajouter au panier · </span><span class="sm">Ajouter · </span>${eur(f.p*q)}</button></div>
-  ${f.v==='2 ml'?`<div class="try"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span><b>Ou les huit Librery</b><br>Coffret Découverte, 40 € crédités ensuite.</span><button data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button></div>`:f.v==='100 ml'&&p.m==='librery'?`<div class="try"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span><b>Pas encore sûr ?</b><br>Le Coffret Découverte, 40 €, déduits ensuite de ce flacon.</span><button data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button></div>`:`<div class="try"><img src="${cover(p)}" alt=""><span><b>Pas encore sûr ?</b><br>Essayez d'abord le 2 ml à 7 €.</span><button data-add="${p.h}" data-v="2 ml">Ajouter le 2 ml</button></div>`}
+  ${!OWN(p)?'':f.v==='2 ml'?`<div class="try"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span><b>Ou les huit Librery</b><br>Coffret Découverte, 40 € crédités ensuite.</span><button data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button></div>`:f.v==='100 ml'&&p.m==='librery'?`<div class="try"><img src="${IMG}discovery-2ml-ouvert.webp" alt=""><span><b>Pas encore sûr ?</b><br>Le Coffret Découverte, 40 €, déduits ensuite de ce flacon.</span><button data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button></div>`:!OWN(p)?'':`<div class="try"><img src="${cover(p)}" alt=""><span><b>Pas encore sûr ?</b><br>Essayez d'abord le 2 ml à 7 €.</span><button data-add="${p.h}" data-v="2 ml">Ajouter le 2 ml</button></div>`}
   <div class="perks">${f.p*q>=150?'<span class="noel">Offre des fêtes : un 10 ml offert avec ce flacon, jusqu\'au 31/12</span>':f.v==='30 ml'?'<span class="noel">Offre des fêtes : ajoutez 60 €, un 10 ml vous est offert</span>':''}${f.v==='100 ml'&&p.m==='librery'?'<span>Coffret Découverte déjà reçu ? Vos 40 € sont déduits avec votre code</span>':''}<span>Livraison offerte dès 100 € · expédié sous 48 h</span><span>${/30|100/.test(f.v)?'2 échantillons offerts avec ce flacon':'Paiement en 4× sans frais'}</span><span>Emballage cadeau à 10 €, carte manuscrite</span></div>
   <div class="acc">
    ${p.notes?`<details open><summary>La pyramide</summary><div class="c pyr"><div><b>Tête</b><span class="t">${esc(p.notes.tete)}</span></div><div><b>Cœur</b><span class="t">${esc(p.notes.coeur)}</span></div><div><b>Fond</b><span class="t">${esc(p.notes.fond)}</span></div></div></details>`:`<details open><summary>Le caractère</summary><div class="c"><p>${esc(p.kn)}</p></div></details>`}
    <details><summary>L'histoire</summary><div class="c">${p.desc.filter(Boolean).slice(0,3).map(d=>`<p>${esc(d)}</p>`).join('')}</div></details>
-   <details><summary>Le parfumeur</summary><div class="c"><div class="perf">${per?`<img src="${IMG+per}.webp" alt="">`:''}<div><b style="font:400 21px var(--serif)">${esc(p.per)}</b><div style="color:var(--mute);font-size:14px">${p.m==='bey'?'Pour Bey Parfum':'Pour Librery Paris'}</div></div></div></div></details>
+   ${p.per?'':'<!--'}<details><summary>Le parfumeur</summary><div class="c"><div class="perf">${per?`<img src="${IMG+per}.webp" alt="">`:''}<div><b style="font:400 21px var(--serif)">${esc(p.per)}</b><div style="color:var(--mute);font-size:14px">${p.m==='librery'?'Pour Librery Paris':'Pour '+MN[p.m]}</div></div></div></div></details>${p.per?"":"-->"}
    <details><summary>Livraison et retours</summary><div class="c"><p>Colissimo 8,80 € ou Mondial Relay 3,99 €, offerte dès 100 € en France. Retours sous 14 jours, flacon non ouvert.</p></div></details>
   </div>`;
   $$('#buy .fmts button').forEach(b=>b.onclick=()=>{const x=p.fmt.find(y=>y.v===b.dataset.v);if(x.off)return toast((x.soon||'Bientôt')+' : ce format arrive.');f=x;draw();sticky()});
   $('#qm').onclick=()=>{q=Math.max(1,q-1);draw()};$('#qp').onclick=()=>{q++;draw()};
-  $('#atc').onclick=()=>addCart(p.h,f.v,q);
+  $('#atc').onclick=()=>f.off?toast('C\'est noté : vous serez prévenu du retour (prototype).'):addCart(p.h,f.v,q);if(f.off)$('#atc').textContent='M\'alerter du retour';
   if(window.__io){__io.disconnect();__io.observe($('#atc'))}
  };
  const sticky=()=>{$('#stick').innerHTML=`<div class="in"><img src="${cover(p)}" alt=""><div class="n"><b>${esc(p.n)}</b>${f.v} · ${eur(f.p)}</div><button class="btn" id="satc">Ajouter</button></div>`;$('#satc').onclick=()=>addCart(p.h,f.v,1)};
  draw();sticky();
  const io=window.__io=new IntersectionObserver(([e])=>$('#stick').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('#atc'));
  const same=[...P.filter(x=>x!==p&&x.col===p.col),...P.filter(x=>x!==p&&x.col!==p.col&&x.m===p.m)].slice(0,4);const near=P.filter(x=>x!==p&&!same.includes(x)&&x.fam.some(y=>p.fam.includes(y))).slice(0,4);
- $('#more').innerHTML=same.map(card).join('');$('#moreT').textContent=p.m==='bey'?'La collection Renaissance':COLS[p.col];
+ $('#more').innerHTML=same.map(card).join('');$('#moreT').textContent=p.m==='librery'?COLS[p.col]:p.m==='bey'?'La collection Renaissance':MN[p.m];
  $('#near').innerHTML=near.map(card).join('');
  $('#bigpic').innerHTML=p.m==='librery'?`<img src="${IMG+(p.col==='skin-obsession'?'hero-skin':'hero-summer')}.webp" alt="">`:`<img src="${IMG}bey-${p.h.replace('bey-','')}-2.webp" alt="">`;
 }
@@ -277,10 +278,10 @@ function coffrets(){
  $('#cgrid').insertAdjacentHTML('beforebegin',`<div class="cfeat rv" id="coffret-decouverte"><div class="im"><img src="${IMG}discovery-2ml-ouvert.webp" alt="Coffret Découverte Librery"></div><div class="tx"><div class="kick">Pour commencer · 40 € crédités</div><h3>Coffret Découverte</h3><p>Les huit extraits Librery en 2 ml (56 € à l'unité), deux à trois semaines chacun. Les 40 € sont déduits de votre premier 100 ml.</p><div class="row"><button class="btn" data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button><a class="link" href="#composer">Ou composer le sien</a></div></div></div>`);
  $('#cgrid').innerHTML=COFFRETS.filter(c=>c!==D).sort((a,b)=>!!OFF[a.h]-!!OFF[b.h]).map(ccard).join('');
  let pick=[],fmt='2 ml';const mx=()=>fmt==='2 ml'?8:5;
- const L=P;
+ const L=P.filter(OWN);
  const draw=()=>{const max=mx();$('#segtop').innerHTML=`<button class="${fmt==='2 ml'?'on':''}" data-fmt="2 ml">8 × 2 ml · pour essayer</button><button class="${fmt==='30 ml'?'on':''}" data-fmt="30 ml">3 ou 5 × 30 ml · pour offrir</button>`;$('#cbar').innerHTML=`<span><b>${pick.length} sur ${fmt==='30 ml'?(pick.length>3?5:'3 ou 5'):max}</b> · ${fmt==='2 ml'?'40 €':pick.length===5?'430 €':pick.length===3?'250 €':'dès 250 €'}</span><a class="btn" href="#sum">Mon coffret</a>`;if(pick.length>max)pick=pick.slice(0,max);$('#slots').style.gridTemplateColumns=`repeat(${fmt==='2 ml'?8:5},minmax(0,1fr))`;$('#slots').classList.toggle('s8',fmt==='2 ml');
   $('#slots').innerHTML=Array.from({length:max},(_,i)=>{const p=BY[pick[i]];return p?`<div class="slot f"><img src="${cover(p)}" alt=""><button data-rm="${i}" aria-label="Retirer">×</button><span>${esc(p.n)}</span></div>`:`<div class="slot">+</div>`}).join('');
-  $('#picks').innerHTML=L.map(p=>`<button class="pick${pick.includes(p.h)?' on':''}" data-p="${p.h}"><span class="pi"><img src="${cover(p)}" alt=""${p.m==='bey'?' style="transform:none"':''}></span><b>${esc(p.n)}</b><small>${p.m==='bey'?'Bey Parfum':COLS[p.col]}</small></button>`).join('');
+  $('#picks').innerHTML=L.map(p=>`<button class="pick${pick.includes(p.h)?' on':''}" data-p="${p.h}"><span class="pi"><img src="${cover(p)}" alt=""${!OWN(p)?' style="transform:none"':''}></span><b>${esc(p.n)}</b><small>${p.m==='librery'?COLS[p.col]:MN[p.m]}</small></button>`).join('');
   const ok=pick.length===max||(fmt==='30 ml'&&pick.length===3);
   $('#sum').innerHTML=`<div class="kick">Votre coffret</div><h3>${pick.length} sur ${fmt==='30 ml'?(pick.length>3?5:'3 ou 5'):max}</h3><p style="color:var(--mute);margin:0">Choisissez vos extraits, nous composons le coffret à la main.</p>
    <div class="seg"><button class="${fmt==='2 ml'?'on':''}" data-fmt="2 ml">8 × 2 ml · pour essayer</button><button class="${fmt==='30 ml'?'on':''}" data-fmt="30 ml">3 ou 5 × 30 ml · pour offrir</button></div>

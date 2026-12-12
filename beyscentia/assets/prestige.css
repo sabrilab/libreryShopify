@@ -1,7 +1,7 @@
 /* Beyscentia — habillage dans l'esprit du thème Prestige (Shopify, Maestrooo) :
    fond gris clair, capitales espacées, boutons carrés noir/blanc, produits posés sur le fond,
    en-tête transparent centré, sections centrées. Les proportions au nombre d'or sont gardées. */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Nunito:wght@400;700&display=swap");
 :root{--paper:#efefef;--sand:#e7e7e7;--card:#efefef;--line:#dadada;--ink:#1c1c1c;--mute:#6e6e6e;--gold:#1c1c1c;
 --sans:'Instrument Sans','Hanken Grotesk',system-ui,sans-serif;--serif:var(--sans);--serif2:var(--sans);--cap:.2em}
 body.px{font-family:var(--sans);font-size:15px;background:var(--paper);color:var(--ink)}
@@ -247,3 +247,79 @@ body.px{font-family:var(--sans);font-size:15px;background:var(--paper);color:var
 .px .steps li h3{font-size:15px;letter-spacing:.18em}
 .px .cfeat h3{font-size:clamp(20px,2vw,26px)}
 .px .cfeat .kick{color:var(--mute)}
+
+/* ===== Passe « mesures » : valeurs relevées sur la démo Prestige (1440 px) ===== */
+:root{--hfont:'Instrument Sans',sans-serif;--bfont:Nunito,sans-serif;--g:48px;--sv:80px}
+@media(max-width:999px){:root{--g:20px;--sv:56px}}
+body.px{font:400 14px/1.65 var(--bfont);color:#1c1c1c;background:#efefef}
+.px h1,.px h2,.px h3,.px h4,.px h5,.px .kk,.px .kick{font-family:var(--hfont);font-weight:400;letter-spacing:.18em;text-transform:uppercase}
+.px .kk,.px .kick{font-size:12px;line-height:1.7;font-weight:400;color:inherit}
+/* boutons : Nunito 13 px, 0,18 em, 44 px, filet 1 px */
+.xb,.px .btn{font:400 13px/1.65 var(--bfont);letter-spacing:.18em;padding:10.4px 28px;min-height:44px;border:1px solid transparent}
+.xb.w{background:#fff;color:#1c1c1c;border-color:#fff}.xb.w:hover{background:transparent;color:#fff}
+.xb.k{background:#1c1c1c;color:#fff;border-color:#1c1c1c}.xb.k:hover{background:transparent;color:#1c1c1c}
+.xs-hero .xb.k{background:#1c1c1c;border-color:#1c1c1c}.xs-hero .xb.k:hover{background:transparent;color:#fff;border-color:#fff}
+.xfull .xb.w:hover,.xcount .xb.w:hover{color:#fff}
+/* conteneur pleine largeur, gouttière 48 px, sections 80 px */
+.xw{max-width:none;padding:0 var(--g)}
+.xs{padding:var(--sv) 0}
+.xh{margin-bottom:40px}.xh .kk{margin-bottom:16px}
+.xh h2,.px .sh h2{font-size:28px;line-height:1.4}
+@media(max-width:999px){.xh h2,.px .sh h2{font-size:22px}}
+/* en-tête : 75 px, padding 25,6 / 48, navigation Instrument 12 px */
+.px .hd .bar{height:75px;padding:0 var(--g);max-width:none}
+.px .hd nav a{font:400 12px/1.7 var(--hfont);letter-spacing:.18em}
+.px .logo .mark{width:200px;height:40px}
+@media(max-width:999px){.px .hd .bar{height:64px}.px .logo .mark{width:150px;height:32px}}
+/* diaporama : titre 32 px, sur-titre 12 px, boutons de même largeur espacés de 20 px */
+.xs-hero{height:calc(100svh - 68px);max-height:none}
+.xs-hero .kk{margin-bottom:0}
+.xs-hero h1{font-size:32px;line-height:1.3;letter-spacing:.18em;margin:20px 0 32px}
+.xs-hero .b2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px}
+@media(max-width:999px){.xs-hero h1{font-size:26px}.xs-hero .b2{gap:16px}}
+.xdown{width:50px;height:50px;bottom:-25px}
+/* onglets : 28 px, gris pour l'inactif */
+.xtabs{gap:40px;margin-top:16px}
+.xtabs button{font:400 28px/1.4 var(--hfont);letter-spacing:.18em;padding:0 0 2px;color:rgba(28,28,28,.4)}
+@media(max-width:999px){.xtabs button{font-size:22px}.xtabs{gap:24px}}
+/* grille produits : 4 colonnes, 60 / 64 px, image carrée, infos à 20 px, nom et prix en 12 px */
+.xgrid{gap:64px 60px}
+.px .grid3,.px .grid4{gap:64px 60px!important}
+.px .pc .im{aspect-ratio:1/1}
+.px .pc .im img.pk{transform:scale(1.42) translateY(4%)}
+.px .pc:hover .im img.pk{transform:scale(1.46) translateY(4%)}
+.px .pc .tx{padding-top:20px;display:grid;gap:12px}
+.px .pc h3{font:400 12px/1.7 var(--hfont);letter-spacing:.18em;margin:0}
+.px .pc .pr,.px .pc .pr b{font:400 12px/1.7 var(--hfont);letter-spacing:.18em;color:rgba(28,28,28,.65);text-transform:uppercase}
+.px .pc .pr small{font:400 11px/1.6 var(--bfont);letter-spacing:.06em;text-transform:none;color:rgba(28,28,28,.65)}
+.px .pc .bdg{font:400 11px/1.65 var(--hfont)!important;letter-spacing:.18em;color:rgba(0,0,0,.65)!important;background:#efefef!important;padding:1px 5px!important}
+@media(max-width:999px){.xgrid,.px .grid3,.px .grid4{gap:40px 12px!important}}
+/* image pleine largeur et compte à rebours : titres 28 px */
+.xfull h2,.xcount h2,.xcollab h2{font-size:28px;line-height:1.4;margin:20px 0 32px}
+.xfull .kk{margin-bottom:0}
+.xaim h2{font-size:32px;line-height:1.3;letter-spacing:.18em;max-width:680px}
+@media(max-width:999px){.xfull h2,.xcount h2,.xcollab h2{font-size:22px}.xaim h2{font-size:24px}}
+/* fiche : vignettes 56 px, image carrée, titre 22 px */
+.px .buy h1{font-size:22px;line-height:1.5;letter-spacing:.18em}
+.thumbs button{padding:1px;box-shadow:none;border:1px solid transparent}.thumbs button.on{border-color:#1c1c1c;box-shadow:none}
+.px .gal figure{aspect-ratio:1/1}
+/* liste : titre 32 px */
+.px .chero h1{font-size:32px;line-height:1.3;letter-spacing:.18em}
+.px .crumb,.px .count{font-family:var(--hfont)}
+/* maisons */
+.xhouses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;text-align:center}
+.xhouses .im{aspect-ratio:3/4;overflow:hidden;margin-bottom:20px}
+.xhouses img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.xhouses a:hover img{transform:scale(1.04)}
+.xhouses b{display:block;font:400 12px/1.7 var(--hfont);letter-spacing:.18em;text-transform:uppercase}
+.xhouses span{font-size:13px;color:rgba(28,28,28,.65)}
+@media(max-width:999px){.xhouses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--g));padding:0 var(--g);scrollbar-width:none}.xhouses a{flex:0 0 62%;scroll-snap-align:start}}
+/* produits des maisons invitées : fond blanc fondu dans le gris */
+.px img.mx{mix-blend-mode:multiply!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;object-fit:contain!important}
+.px .pc .im img.mx{inset:0}
+.px .gal figure img.mx{object-fit:contain}
+/* packshots maison : fond gris 239 ramené au blanc puis multiplié, le sol clair disparaît */
+.px .pc .im img.pk,.px .gal figure:first-child img.pk,.xlook .prod .im img,.xpotw .im img,.xmarq img,.xcmp img,.px .li img,.px .ups .u img,.px .res .r img,.px .stick img,.px .pick .pi img,.px .slot img{filter:brightness(1.067);mix-blend-mode:multiply;-webkit-mask-image:none!important;mask-image:none!important}
+.px .li img,.px .ups .u img,.px .try img,.px .res .r img{background:transparent}
+.px .hd nav a{white-space:nowrap}
+.px .logo .mark{width:240px;height:48px}@media(max-width:999px){.px .logo .mark{width:160px;height:34px}}

@@ -14,11 +14,11 @@ if(isHome){
  const tab=k=>{$$('#xtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$('#xg1').innerHTML=T[k].map(h=>card(BY[h])).join('');
   const a=$('#xall');a.href='parfums.html?maison='+(k==='lib'?'librery':'bey');a.textContent=k==='lib'?'Tous les extraits Librery':'Toute la collection Renaissance';reveal()};
  $$('#xtabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('lib');
- $('#xg2').innerHTML=['hot-sand','mango-wave','sun-ice','palmeira'].map(h=>card(BY[h])).join('');
+ $('#xg2').innerHTML=['x-ramon-monegal-cherry-musk','x-liwa-hair-mist','x-ramon-monegal-matador','x-granada'].map(h=>card(BY[h])).join('');
  /* bandeaux */
  const mq=items=>{const one=items.map(([t,i])=>`<span>${t}</span><img src="${IMG+i}.webp" alt="">`).join('');return one+one+one};
  $('#mq1').innerHTML=mq([['Skin Obsession','vanilla-plum-pack'],['Nouveau : le 10 ml','hot-sand-pack10']]);
- $('#mq2').innerHTML=mq([['Coffret Découverte','discovery-2ml-ouvert'],['Huit extraits · 2 ml','tonka-love-pack']]);
+ $('#mq2').innerHTML=mq([['Ramon Monegal','x-ramon-monegal-bravo-1'],['Widian','x-sahara-1'],['Oman Luxury','x-oman-luxury-zafar-1'],['Bey Parfum','bey-stargate-pk']]);
  /* film */
  const vm=$('#vmod'),vf=$('#vfilm');
  $('#play').onclick=()=>{vf.src='video/'+(innerWidth<760?'skin-obsession-2-m.mp4':'skin-obsession-2.mp4');vm.classList.add('on');vf.muted=false;vf.play().catch(()=>{})};
