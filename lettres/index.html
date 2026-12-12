@@ -64,6 +64,7 @@
   .av { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; flex: none; }
   .av img { width: 23px; }
   .av { box-shadow: inset 0 0 0 1px rgba(183,145,106,.45); }
+  .av--img { background: none; box-shadow: none; overflow: hidden; } .av--img img, .from .av--img img { width: 100% !important; height: 100% !important; }
   .it__r1 { display: flex; align-items: baseline; gap: 8px; }
   .it__n { flex: 1; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .it__d { font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -171,7 +172,7 @@
       <div class="box"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h12M8 6V4h4v2M5.5 6l.8 10a1 1 0 0 0 1 .9h5.4a1 1 0 0 0 1-.9l.8-10"/></svg>Corbeille</div>
       <h6>Dossiers</h6>
       <div class="box on" style="background:none;font-weight:400"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6a1.5 1.5 0 0 1 1.5-1.5h3.2l1.6 1.8h6.2A1.5 1.5 0 0 1 17 7.8v6.7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></svg>Lettres de la maison</div>
-      <div class="sig"><img src="embleme-or.png" alt=""><span>Aperçu des lettres LIBRERY<br>tel qu’on les reçoit</span></div>
+      <div class="sig"><img src="embleme-or.png" alt=""><span>Aperçu des lettres<br>LIBRERY et Beyscentia</span></div>
     </nav>
 
     <section class="list" aria-label="Réception">
@@ -227,7 +228,7 @@
     return x.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }) + ' à ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const av = '<span class="av"><img src="embleme-or.png" alt=""></span>';
+  const av = l => l && l.avatar ? `<span class="av av--img"><img src="${l.avatar}" alt=""></span>` : '<span class="av"><img src="embleme-or.png" alt=""></span>';
 
   function liste() {
     const q = $('#q').value.trim().toLowerCase();
@@ -236,7 +237,7 @@
     $('#count').textContent = nonlues || '';
     $('#sub').textContent = L.length + (L.length > 1 ? ' lettres' : ' lettre') + (nonlues ? ' · ' + nonlues + ' non lue' + (nonlues > 1 ? 's' : '') : '');
     let h = vis.map(l => `<button class="item${cur && cur.slug === l.slug ? ' on' : ''}${lu.has(l.slug) ? '' : ' unread'}" data-slug="${l.slug}">
-      ${av}<span><span class="it__r1"><span class="it__n">${esc(l.de)}</span><span class="it__d">${fmtCourt(l.date)}</span></span>
+      ${av(l)}<span><span class="it__r1"><span class="it__n">${esc(l.de)}</span><span class="it__d">${fmtCourt(l.date)}</span></span>
       <span class="it__s" style="display:block">${esc(l.objet)}</span><span class="it__p">${esc(l.apercu)}</span>
       ${l.etiquette ? `<span class="tag">${esc(l.etiquette)}</span>` : ''}</span></button>`).join('');
     if (!vis.length) h = '<p class="empty">Aucune lettre ne correspond.</p>';
@@ -273,7 +274,7 @@
     const tel = vue === 'phone' && !mq.matches;
     read.classList.toggle('phone', tel);
     $('#v-desk').classList.toggle('on', !tel); $('#v-phone').classList.toggle('on', tel);
-    $('#head').innerHTML = `<h2>${esc(cur.objet)}</h2><div class="from">${av}<div class="from__t"><b>${esc(cur.de)}</b>${cur.adresse ? '&lt;' + esc(cur.adresse) + '&gt;' : ''}<br>À : vous</div><div class="from__d">${fmtLong(cur.date)}</div></div>`;
+    $('#head').innerHTML = `<h2>${esc(cur.objet)}</h2><div class="from">${av(cur)}<div class="from__t"><b>${esc(cur.de)}</b>${cur.adresse ? '&lt;' + esc(cur.adresse) + '&gt;' : ''}<br>À : vous</div><div class="from__d">${fmtLong(cur.date)}</div></div>`;
     $('#head').style.display = tel ? 'none' : '';
     const m = $('#mail'); m.innerHTML = '';
     const f = cadre();
