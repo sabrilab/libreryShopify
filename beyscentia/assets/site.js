@@ -10,7 +10,7 @@ const SEUIL=100, NOEL_FIN=new Date('2026-12-31T23:59:59+01:00');
 const LIB=P.filter(p=>p.m==='librery'), BEY=P.filter(p=>p.m==='bey');
 const COLS={'skin-obsession':'Skin Obsession','summer-vibes':'Summer Vibes','renaissance':'Renaissance'};
 const famArt={'Gourmand':'famille-gourmand','Floral':'famille-floral','Fruité':'famille-fruite','Ambré':'famille-ambre','Boisé':'famille-boise'};
-const cover=p=>IMG+(p.m==='bey'?p.g[0]:p.h+'-pack')+'.webp';
+const cover=p=>IMG+(p.m==='bey'?p.h+'-pk':p.h+'-pack')+'.webp';
 const alt2=p=>IMG+(p.mod||p.g.find(g=>!/pack|ecrin/.test(g))||p.g[1])+'.webp';
 const minp=p=>Math.min(...p.fmt.filter(f=>!f.off).map(f=>f.p));
 const page=document.body.dataset.page;
@@ -77,7 +77,7 @@ document.body.insertAdjacentHTML('beforeend',ft);
 const msgs=['Livraison offerte dès 100 € · 2 échantillons offerts avec chaque flacon','Offres de fêtes : un 10 ml offert dès 150 € d\'achat','Coffret Découverte : 40 € déduits de votre premier 100 ml'];
 let mi=0;setInterval(()=>{const m=$('#annMsg');m.style.opacity=0;setTimeout(()=>{mi=(mi+1)%msgs.length;m.textContent=msgs[mi];m.style.opacity=1},400)},4500);
 const tick=()=>{let s=Math.max(0,(NOEL_FIN-Date.now())/1000);const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);
- $('#cd').innerHTML=innerWidth<700?`Offres de fêtes · 10 ml offert dès 150 € · encore <b>${d}</b> j`:`Fin des fêtes dans <b>${d}</b> j <b>${String(h).padStart(2,'0')}</b> h <b>${String(m).padStart(2,'0')}</b> min`;};tick();setInterval(tick,30000);
+ $('#cd').innerHTML=innerWidth<700?`Offres de fêtes · 10 ml offert dès 150 € · encore <b>${d}</b> j`:`Offres de fêtes · 10 ml offert dès 150 € · encore <b>${d}</b> j <b>${String(h).padStart(2,'0')}</b> h`;};tick();setInterval(tick,30000);
 
 /* en-tête transparent sur l'accueil */
 const hdr=$('#hd');
@@ -94,7 +94,7 @@ document.addEventListener('click',e=>{
  const dg=e.target.closest('[data-diag]');if(dg){e.preventDefault();close();openDiag()}
  if(e.target.closest('[data-search]')){e.preventDefault();openSearch()}
  if(e.target.closest('[data-sclose]')){$('#srch').classList.remove('on');scrim.classList.remove('on')}
- const add=e.target.closest('[data-add]');if(add){e.preventDefault();e.stopPropagation();addCart(add.dataset.add,add.dataset.v,1)}
+ const a3=e.target.closest('[data-add3]');if(a3){e.preventDefault();a3.dataset.add3.split(',').forEach(h=>addCart(h,'2 ml',1));return}const add=e.target.closest('[data-add]');if(add){e.preventDefault();e.stopPropagation();addCart(add.dataset.add,add.dataset.v,1)}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('#srch').classList.remove('on')}});
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
@@ -120,14 +120,14 @@ function renderCart(){
  else sug=LIB.filter(x=>!rows.some(r=>r.h===x.h)).slice(0,3).map(x=>({h:x.h,v:'2 ml',n:x.n,d:x.kn,img:cover(x),p:7}));
  const n150=150-tot, hasGift=rows.some(r=>r.h==='emballage');
  if(tot>=150&&big)sug=sug.filter(x=>x.v!=='10 ml');
- const dflt=dixChoice&&DIX.includes(dixChoice)?dixChoice:(rows.find(r=>DIX.includes(r.h))||{}).h||'hot-sand';
+ const dflt=dixChoice&&DIX.includes(dixChoice)?dixChoice:DIX.find(h=>!rows.some(r=>r.h===h))||DIX[0];
  $('#cartb').innerHTML=`<div class="ship">${left>0?`Plus que <b>${eur(left)}</b> pour la livraison offerte`:n150>0?`Livraison offerte. Plus que <b>${eur(n150)}</b> pour votre 10 ml offert`:`<b>Livraison offerte · 10 ml des fêtes offert</b>`}<div class="tr two"><i style="width:${Math.min(100,tot/150*100)}%"></i><em style="left:66.67%"><span>100 €</span></em><em style="left:100%"><span>150 €</span></em></div></div>
  ${rows.map((x,i)=>`<div class="li"><img src="${x.img}" alt=""><div><h4>${esc(x.n)}</h4><div class="m">${esc(x.sub)}</div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Moins">−</button><span>${x.q}</span><button data-q="${i}" data-d="1" aria-label="Plus">+</button></div><button class="rm" data-rm="${i}">Retirer</button></div><div>${eur(x.p*x.q)}</div></div>`).join('')}
  ${tot>=150?`<div class="li dix"><img src="${IMG+dflt}-pack10.webp" alt=""><div><h4>10 ml offert · fêtes</h4><label class="m">Votre parfum <select id="dixsel">${DIX.map(h=>`<option value="${h}"${h===dflt?' selected':''}>${BY[h].n}</option>`).join('')}</select></label></div><div class="off">Offert</div></div>`:''}
  <div class="ups"><h5>${big?'Pour compléter':'Essayez aussi'}</h5>${sug.map(x=>`<div class="u"><img src="${x.img}" alt=""><div><b style="font-weight:500">${esc(x.n)}</b><div class="m" style="color:var(--mute);font-size:12.5px">${esc(x.d)}</div></div><button data-add="${x.h}" data-v="${x.v}">+ ${eur(x.p)}</button></div>`).join('')}</div>
  <div class="gift"><i></i>${fl?'2 échantillons offerts, choisis à la préparation de votre commande.':'Ajoutez un 30 ml ou un 100 ml : 2 échantillons offerts.'}</div>
  <label class="gwrap"><input type="checkbox" id="gwrap"${hasGift?' checked':''}>Emballage cadeau, ruban et carte manuscrite · 10 €</label>`;
- $('#cartf').innerHTML=`<div class="lines"><span>Livraison</span><span>${left>0?'calculée ensuite':'offerte'}</span></div><div class="tot"><span>Sous-total</span><b style="font-weight:500">${eur(tot)}</b></div><button class="btn full" id="checkout">Passer commande</button><p style="font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0">Paiement en 4× sans frais · taxes incluses · expédié sous 48 h</p><div class="pay2"><span>Apple Pay</span><span>Shop Pay</span><span>PayPal</span><span>CB</span></div>`;
+ $('#cartf').innerHTML=`<div class="lines"><span>Livraison</span><span>${left>0?'calculée ensuite':'offerte'}</span></div><div class="tot"><span>Sous-total</span><b style="font-weight:500">${eur(tot)}</b></div><button class="btn full" id="checkout">Passer commande</button><p class="dfn" style="font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0">Paiement en 4× sans frais · taxes incluses · expédié sous 48 h</p><div class="pay2"><span>Apple Pay</span><span>Shop Pay</span><span>PayPal</span><span>CB</span></div>`;
  const ds=$('#dixsel');if(ds)ds.onchange=()=>{dixChoice=ds.value;try{localStorage.setItem('bey-dix',ds.value)}catch(e){};renderCart()};
  const gw=$('#gwrap');if(gw)gw.onchange=()=>{if(gw.checked){if(!cart.some(x=>x.h==='emballage'))cart.push({k:'emballage|',h:'emballage',v:'',q:1})}else cart=cart.filter(x=>x.h!=='emballage');save()};
  $('#checkout').onclick=()=>toast('Prototype : le paiement se fera par le paiement Shopify de Beyscentia.');
@@ -138,13 +138,13 @@ renderCart();
 /* ---------- carte produit ---------- */
 const card=p=>{const o=p.fmt.find(f=>f.v==='100 ml');return `<a class="pc rv" href="parfum.html?h=${p.h}">
  <div class="im"><div class="bd">${p.isNew?'<span class="bdg g">Nouveau</span>':''}${o&&o.off?'<span class="bdg">100 ml bientôt</span>':''}</div>
- <img class="a${p.m==='librery'?' pk':''}" src="${cover(p)}" alt="${esc(p.n)}" loading="lazy"><img class="b" src="${alt2(p)}" alt="" loading="lazy">
+ <img class="a pk" src="${cover(p)}" alt="${esc(p.n)}" loading="lazy"><img class="b" src="${alt2(p)}" alt="" loading="lazy">
  <div class="qa">${['2 ml','10 ml','100 ml'].map(v=>{const f=p.fmt.find(x=>x.v===v&&!x.off)||(v==='100 ml'?p.fmt.find(x=>x.v==='30 ml'&&!x.off):v==='10 ml'?p.fmt.find(x=>x.v==='30 ml'):null);return f?`<button data-add="${p.h}" data-v="${f.v}"${f.off?' disabled':''}>${f.v}</button>`:''}).join('')}</div></div>
  <div class="tx"><div class="mh">${p.m==='bey'?'Bey Parfum':COLS[p.col]}</div><h3>${esc(p.n)}</h3><div class="kn">${esc(p.kn)}</div>
  <div class="pr">${(()=>{const big=p.fmt.find(f=>f.v==='100 ml'&&!f.off)||p.fmt.find(f=>f.v==='30 ml'&&!f.off);const two=p.fmt.find(f=>f.v==='2 ml');return `<b>${big?eur(big.p)+' · '+big.v:''}</b>${two?`<small class="try2" data-add="${p.h}" data-v="2 ml" role="button" tabindex="0">Essai 2 ml · ${eur(two.p)} <u>Ajouter</u></small>`:''}`})()}</div></div></a>`};
 const ccard=c=>`<a class="pc rv" id="${page==='coffrets'?c.h:''}" href="${page==='coffrets'?'#'+c.h:'coffrets.html#'+c.h}"><div class="im" style="background:#fff"><div class="bd">${c.noel?'<span class="bdg r">Édition fêtes</span>':''}${c.cr?'<span class="bdg g">40 € crédités</span>':''}${OFF[c.h]?`<span class="bdg">${OFF[c.h]}</span>`:''}</div><img src="${IMG+c.g[0]}.webp" alt="${esc(c.n)}" loading="lazy" style="transform:none">${c.g[1]?`<img class="b" src="${IMG+c.g[1]}.webp" alt="" loading="lazy">`:''}
  <div class="qa"><button ${OFF[c.h]?'data-alert="1"':`data-add="${c.h}" data-v=""`}>${OFF[c.h]?'M\'alerter du retour':'Ajouter au panier'}</button></div></div>
- <div class="tx"><div class="mh">${c.bey?'Bey Parfum':'Librery'}</div><h3>${esc(c.n)}</h3><div class="kn">${esc(c.sub)}</div><div class="pr"><b>${c.noel?'dès ':''}${eur(c.p)}</b>${({'coffret-skin-obsession':'<small>au lieu de 270 € à l\'unité</small>','coffret-summer-vibes':'<small>au lieu de 450 € à l\'unité</small>','coffret-decouverte':'<small>56 € à l\'unité, puis recrédités</small>'})[c.h]||''}</div></div></a>`;
+ <div class="tx"><div class="mh">${c.bey?'Bey Parfum':'Librery'}</div><h3>${esc(c.n)}</h3><div class="kn">${esc(c.sub)}</div><div class="pr"><b>${c.noel?'dès ':''}${eur(c.p)}</b>${({'coffret-skin-obsession':'<small>au lieu de 270 € à l\'unité</small>','coffret-summer-vibes':'<small>au lieu de 450 € à l\'unité</small>','coffret-decouverte':'<small>au lieu de 56 € · 40 € déduits de votre 100 ml</small>'})[c.h]||''}</div>${OFF[c.h]?'<small class="alrt" data-alert="1" role="button" tabindex="0">M\'alerter du retour</small>':''}</div></a>`;
 const rail=(id,html)=>{const t=$('#'+id);t.innerHTML=html;};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-rail]');if(!a)return;const t=$('#'+a.dataset.rail);t.scrollBy({left:(a.dataset.dir==='l'?-1:1)*t.clientWidth*.8,behavior:'smooth'})});
 
@@ -239,7 +239,7 @@ function product(){
  const gal=p.m==='bey'?p.g:[p.h+'-pack',...p.g.filter(g=>g!==p.h+'-pack')].slice(0,5);
  const per={'Coralie Spicher':'coralie-spicher','Chris Maurice':'chris-maurice','Nathalie Feisthauer':'nathalie-feisthauer'}[p.per];
  $('#crumb').innerHTML=`<a href="index.html">Accueil</a> / <a href="parfums.html?maison=${p.m}">${p.m==='bey'?'Bey Parfum':'Librery'}</a> / ${p.m==='librery'?`<a href="parfums.html?col=${p.col}">${COLS[p.col]}</a> / `:''}${esc(p.n)}`;
- $('#gal').innerHTML=gal.map((g,i)=>`<figure><img src="${IMG+g}.webp" alt="${esc(p.n)}" class="${i===0&&p.m==='librery'?'pk':/pack/.test(g)?'pk2':''}" ${i?'loading="lazy"':''}></figure>`).join('');
+ $('#gal').innerHTML=gal.map((g,i)=>`<figure><img src="${IMG+g}.webp" alt="${esc(p.n)}" class="${i===0?'pk':/pack/.test(g)?'pk2':''}" ${i?'loading="lazy"':''}></figure>`).join('');
  $('#dots').innerHTML=gal.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
  $('#gal').addEventListener('scroll',e=>{const i=Math.round(e.target.scrollLeft/e.target.clientWidth);$$('#dots i').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
  const ppm=x=>(x.p/parseInt(x.v)).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' € / ml';
@@ -274,7 +274,7 @@ function product(){
 
 function coffrets(){
  const D=CB['coffret-decouverte'];
- $('#cgrid').insertAdjacentHTML('beforebegin',`<div class="cfeat rv" id="coffret-decouverte"><div class="im"><img src="${IMG}discovery-2ml-ouvert.webp" alt="Coffret Découverte Librery"></div><div class="tx"><div class="kick">Le plus offert · 40 € crédités</div><h3>Coffret Découverte</h3><p>Les huit extraits Librery en 2 ml (56 € à l'unité), deux à trois semaines chacun. Les 40 € sont déduits de votre premier 100 ml pendant 30 jours.</p><div class="row"><button class="btn" data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button><a class="link" href="#composer">Ou composer le sien</a></div></div></div>`);
+ $('#cgrid').insertAdjacentHTML('beforebegin',`<div class="cfeat rv" id="coffret-decouverte"><div class="im"><img src="${IMG}discovery-2ml-ouvert.webp" alt="Coffret Découverte Librery"></div><div class="tx"><div class="kick">Pour commencer · 40 € crédités</div><h3>Coffret Découverte</h3><p>Les huit extraits Librery en 2 ml (56 € à l'unité), deux à trois semaines chacun. Les 40 € sont déduits de votre premier 100 ml.</p><div class="row"><button class="btn" data-add="coffret-decouverte" data-v="">Ajouter · 40 €</button><a class="link" href="#composer">Ou composer le sien</a></div></div></div>`);
  $('#cgrid').innerHTML=COFFRETS.filter(c=>c!==D).sort((a,b)=>!!OFF[a.h]-!!OFF[b.h]).map(ccard).join('');
  let pick=[],fmt='2 ml';const mx=()=>fmt==='2 ml'?8:5;
  const L=P;
