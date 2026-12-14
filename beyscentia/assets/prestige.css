@@ -92,7 +92,7 @@ body.px{font-family:var(--sans);font-size:15px;background:var(--paper);color:var
 .xmod .x{position:absolute;top:var(--s4);right:var(--s4);color:#fff;font-size:30px;width:44px;height:44px}
 /* parti pris */
 .xaim{text-align:center}
-.xaim .ico{display:block;width:62px;height:62px;margin:0 auto var(--s5);background:var(--ink);-webkit-mask:url(../img/logo/monogramme.svg) center/contain no-repeat;mask:url(../img/logo/monogramme.svg) center/contain no-repeat;opacity:.85}
+.xaim .ico{display:block;width:62px;height:62px;margin:0 auto var(--s5);background:var(--ink);-webkit-mask:url(../img/logo/actuel-embleme.png) center/contain no-repeat;mask:url(../img/logo/actuel-embleme.png) center/contain no-repeat;opacity:.85}
 .xaim h2{font-size:clamp(22px,2.6vw,34px);letter-spacing:.18em;max-width:900px;margin:0 auto;line-height:1.35}
 .xaim .ln{display:flex;gap:var(--s4);justify-content:center;margin-top:var(--s4);font-size:13px}
 .xaim .ln a{border-bottom:1px solid}
@@ -352,3 +352,8 @@ body.px{font:400 14px/1.65 var(--bfont);color:#1c1c1c;background:#efefef}
 .px .atc #atc:hover{border-color:var(--ink)}
 .px .btn.buy{display:flex;width:100%;justify-content:center;margin-top:12px;background:var(--ink);color:#fff;border:1px solid var(--ink);min-height:46px;font-family:var(--bfont);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .px .pinfo h1,.px .pi h1{font-size:22px;letter-spacing:.18em}
+/* logo actuel de Beyscentia (conservé, 14/12) */
+.px .logo .mark{width:180px;height:66px}
+@media(max-width:999px){.px .logo .mark{width:112px;height:42px}}
+.px .ft .logo .mark{width:200px;height:75px}
+.xaim .ico{width:56px;height:62px}
