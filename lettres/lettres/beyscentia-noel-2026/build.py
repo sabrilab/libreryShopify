@@ -105,7 +105,7 @@ html = f'''<!DOCTYPE html>
 
   <!-- En-tête -->
   <tr><td align="center" style="padding:36px 0 22px;">
-    <a href="{u('/')}" target="_blank"><img src="{IMG}logo-horizontal-encre.png" width="250" alt="Beyscentia Paris" style="width:250px;height:auto;display:block;border:0;"></a>
+    <a href="{u('/')}" target="_blank"><img src="{IMG}logo-actuel-encre.png" width="230" alt="Beyscentia Paris" style="width:230px;height:auto;display:block;border:0;"></a>
   </td></tr>
   <tr><td align="center" class="nav" style="padding:0 0 30px;font-family:{JO};font-size:10.5px;line-height:14px;letter-spacing:3px;text-transform:uppercase;">
     <a href="{u('/collections/parfums')}" target="_blank" style="color:{INK};text-decoration:none;padding:0 12px;">Parfums</a><a href="{u(L_SO)}" target="_blank" style="color:{INK};text-decoration:none;padding:0 12px;">Librery</a><a href="{u('/collections/echantillons')}" target="_blank" style="color:{INK};text-decoration:none;padding:0 12px;">Échantillons</a><a href="{u(L_NOEL)}" target="_blank" style="color:{CH};text-decoration:none;padding:0 12px;">Noël</a>
@@ -190,7 +190,7 @@ html = f'''<!DOCTYPE html>
 
   <!-- Le conseil -->
   <tr><td bgcolor="{GR}" align="center" class="pad" style="background:{GR};padding:58px 64px 56px;">
-    <img src="{IMG}embleme-champagne.png" width="44" alt="" style="width:44px;height:auto;display:block;border:0;margin:0 auto 22px;">
+    <img src="{IMG}embleme-actuel-champagne.png" width="46" alt="" style="width:46px;height:auto;display:block;border:0;margin:0 auto 22px;">
     <p class="h2" style="margin:0 0 20px;font-family:{BO};font-style:italic;font-size:30px;line-height:38px;color:{INK};">« Un parfum s’offre comme un livre&nbsp;: on choisit celui qui ressemble à la personne. »</p>
     {kick('Le conseil de la parfumerie', BODY, 0, 3)}
   </td></tr>
@@ -210,7 +210,7 @@ html = f'''<!DOCTYPE html>
   </td></tr>
 
   <!-- Fermeture -->
-  <tr><td>{img('sac.jpg', 'Le sac Beyscentia, blanc au monogramme BS, posé sur un bloc de pierre', '/')}</td></tr>
+  <tr><td>{img('bibliotheque.jpg', 'Flacons Librery entre de vieux livres reliés, dans la lumière chaude du soir', L_SO)}</td></tr>
   <tr><td bgcolor="{INK}" align="center" class="pad" style="background:{INK};padding:54px 50px 56px;">
     <p class="h2" style="margin:0 0 12px;font-family:{BO};font-size:42px;line-height:46px;color:{IV};">Joyeuses {it('fêtes')}</p>
     {p('Toute l’équipe Beyscentia, à Paris.', 15, 24, GR, 28, 'center')}
@@ -220,7 +220,7 @@ html = f'''<!DOCTYPE html>
   <!-- Pied -->
   <tr><td bgcolor="{INK}" align="center" class="pad" style="background:{INK};padding:0 48px 44px;">
     {hair('#3a3632')}
-    <img src="{IMG}monogramme-ivoire.png" width="56" alt="Beyscentia" style="width:56px;height:auto;display:block;border:0;margin:34px auto 22px;">
+    <img src="{IMG}embleme-actuel-ivoire.png" width="60" alt="Beyscentia" style="width:60px;height:auto;display:block;border:0;margin:34px auto 22px;">
     <p style="margin:0 0 20px;font-family:{JO};font-size:10.5px;line-height:18px;letter-spacing:3px;text-transform:uppercase;">
       <a href="{u('/collections/parfums')}" target="_blank" style="color:{IV};text-decoration:none;">Parfums</a><span style="color:{CH};">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="{u('/collections/echantillons')}" target="_blank" style="color:{IV};text-decoration:none;">Échantillons</a><span style="color:{CH};">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="{u('/')}" target="_blank" style="color:{IV};text-decoration:none;">beyscentia.fr</a>
     </p>
