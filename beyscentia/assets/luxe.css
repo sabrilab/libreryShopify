@@ -1,0 +1,59 @@
+/* ===== Passe « haut de gamme » (14/12) : images par type, tuiles uniformes, finitions ===== */
+:root{--tile:#e7e4de;--tile2:#e1ded7}
+.px{--sv:clamp(64px,8vw,112px)}
+
+/* --- tuiles produit : une seule couleur, plus de cadres blancs --- */
+.px .ktile,.px .pc .im.ktile,.px .gal figure.ktile,.px .xhouses .im.ktile,.px .xpotw .im.ktile{background:var(--tile)!important;position:relative;overflow:hidden}
+.px img.k-cut{object-fit:fill!important;transform:none!important;mix-blend-mode:multiply!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important;transition:opacity .5s ease}
+.px img.k-cut.k-g{filter:brightness(1.085) contrast(1.03)!important}
+.px img.k-ph{mix-blend-mode:normal!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.px .ktile img.k-ph{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;transform:none;transition:opacity .5s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.px .gal figure.ktile:hover img.k-cut,.px .pc:hover .im img.k-cut{transform:none!important}
+.px .pc:hover .im img.k-ph.b{transform:scale(1.03)}
+
+/* fiche produit : toutes les vues au même format, carré */
+.px .gal figure,.px .gal figure:first-child{aspect-ratio:1/1;background:var(--tile)}
+@media(max-width:860px){.px .gal figure,.px .gal figure:first-child{aspect-ratio:4/5}}
+
+/* cartes : nom et prix plus calmes, essai 2 ml discret */
+.px .pc .im{aspect-ratio:4/5}
+.px .pc .nm,.px .pc h3{letter-spacing:.2em}
+.px .pc .try,.px .pc .ess{opacity:.7;font-size:11.5px}
+.px .pc .bdg{background:rgba(255,255,255,.78);backdrop-filter:blur(6px);letter-spacing:.16em;font-size:10px;padding:4px 8px}
+
+/* --- mosaïque : légendes en bas à gauche, voile dégradé --- */
+.xmos .m:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45));pointer-events:none}
+.xmos span{inset:auto auto 0 0!important;display:block!important;place-items:initial!important;background:none!important;padding:0 0 clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px);z-index:2;font:400 clamp(18px,1.8vw,26px)/1.2 var(--hfont)!important;letter-spacing:.2em!important}
+.xmos span:after{content:'Découvrir';display:block;margin-top:12px;font:400 12px/1 var(--bfont);letter-spacing:.18em;text-decoration:underline;text-underline-offset:6px;opacity:.9}
+
+/* --- maisons : même tuile, même taille de flacon --- */
+.xhouses .im{aspect-ratio:3/4;background:var(--tile);margin-bottom:18px}
+.xhouses a:hover .im img.k-cut{transform:none!important}
+.xhouses a .im{transition:background .4s}
+.xhouses a:hover .im{background:var(--tile2)!important}
+.xhouses b{font-size:12.5px;letter-spacing:.22em}
+
+/* --- bandeaux défilants : sans vignettes, séparateur fin --- */
+.xmarq img{display:none!important}
+.xmarq span{color:#b9b6b0;font-weight:300}
+.xmarq span:after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#cfccc6;vertical-align:middle;margin-left:clamp(34px,4vw,55px)}
+
+/* --- comparateur : même fond que les tuiles --- */
+.xcmp,.xcmp .lw{background:var(--tile)!important}
+.xcmp img{filter:brightness(1.085) contrast(1.03)!important;mix-blend-mode:multiply!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+/* --- journal : photos d'ambiance, format éditorial --- */
+.xblog .im{aspect-ratio:4/3}
+.xblog h3{font-size:15px;line-height:1.5}
+
+/* --- en-tête : liseré fin une fois la page défilée --- */
+.px .hd:not(.over){border-bottom:1px solid rgba(28,28,28,.08)}
+
+/* --- titres de section : plus d'air --- */
+.px .xh{margin-bottom:clamp(36px,4vw,56px)}
+.px .xh .kk{color:rgba(28,28,28,.55);letter-spacing:.28em}
+.xcmp img{transform:scale(1.02)!important;object-position:center 55%!important;object-fit:cover!important}
+/* coffrets : bloc vedette et cases vides dans la même gamme de tons */
+.px .cfeat,.px .cfeat>div{background:var(--tile)!important;border:0!important}
+.px .slot{background:transparent!important;border:1px solid rgba(28,28,28,.14)!important}
+.px .slot.f{background:var(--tile)!important;border-color:transparent!important}

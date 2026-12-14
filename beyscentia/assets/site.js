@@ -237,7 +237,7 @@ function list(){
 function product(){
  const p=BY[params.get('h')]||BY['tonka-love'];document.title=p.n+' · Beyscentia';
  let f=p.fmt.find(x=>x.v==='100 ml'&&!x.off)||p.fmt.find(x=>!x.off)||p.fmt[p.fmt.length-1];let q=1;
- const gal=p.m!=='librery'?p.g:[p.h+'-pack',...p.g.filter(g=>g!==p.h+'-pack')].slice(0,5);
+ const gal=p.m==='bey'?[p.h+'-pk',...p.g.filter(g=>g!==p.h+'-pk')]:p.m!=='librery'?p.g:[p.h+'-pack',...p.g.filter(g=>g!==p.h+'-pack')].slice(0,5);
  const per={'Coralie Spicher':'coralie-spicher','Chris Maurice':'chris-maurice','Nathalie Feisthauer':'nathalie-feisthauer'}[p.per];
  $('#crumb').innerHTML=`<a href="index.html">Accueil</a> / <a href="parfums.html?maison=${p.m}">${MN[p.m]}</a> / ${p.m==='librery'?`<a href="parfums.html?col=${p.col}">${COLS[p.col]}</a> / `:''}${esc(p.n)}`;
  $('#gal').innerHTML=gal.map((g,i)=>`<figure><img src="${IMG+g}.webp" alt="${esc(p.n)}" class="${i===0&&OWN(p)?'pk':!OWN(p)?'mx':/pack/.test(g)?'pk2':''}" ${i?'loading="lazy"':''}></figure>`).join('');
