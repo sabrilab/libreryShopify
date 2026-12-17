@@ -321,7 +321,7 @@ const PRODUCTS = [
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
     gallery: ['milky-studio', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-salon', 'milky-velours-flamme', 'milky-velours-ruban'], // images générées du 2/12 ; les 3 non retenues ajoutées (Sabri, 17/12), jamais les photos téléphone
     formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
-    keyNotes: 'Prune · Amande · Cuir · Lait · Ambre', perfumer: 'coralie-spicher',   // notes et parfumeure (Sabri, 17/12 : « confectionnée par Coralie Spicher et dsm-firmenich »)
+    keyNotes: 'Lait · Prune · Amande · Ambre', perfumer: 'coralie-spicher',   // notes (Rafiq et Nolwenn, 17/12 : sans le cuir) et parfumeure (Sabri, 17/12 : « confectionnée par Coralie Spicher et dsm-firmenich »)
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
     description: [
       "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
