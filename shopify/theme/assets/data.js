@@ -319,7 +319,7 @@ const PRODUCTS = [
     // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
     handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
-    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
+    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-salon', 'milky-velours-flamme', 'milky-velours-ruban'], // images générées du 2/12 ; les 3 non retenues ajoutées (Sabri, 17/12), jamais les photos téléphone
     formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
     keyNotes: 'Prune · Amande · Cuir · Lait · Ambre', perfumer: 'coralie-spicher',   // notes et parfumeure (Sabri, 17/12 : « confectionnée par Coralie Spicher et dsm-firmenich »)
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
