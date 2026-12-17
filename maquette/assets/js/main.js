@@ -1970,7 +1970,7 @@
           <div class="pdp__crumbs"><span><a href="/bibliotheque">Bibliothèque</a> / <a href="/collection?c=${p.collection}">${esc(col.title)}</a></span></div>
           <h1 class="pdp__name">${nm(p.name)}</h1>
           <p class="pdp__type">${isPerfume ? `Extrait de parfum 25 %${p.isNew ? ' · Nouveauté' : ''}` : esc(p.subtitle)}</p>
-          ${p.keyNotes && isPerfume ? `<p class="pdp__notes-line">${esc(p.keyNotes.replace(/ · /g, ', '))}</p>` : ''}
+          ${p.keyNotes && (isPerfume || p.type === 'Bougie') ? `<p class="pdp__notes-line">${esc(p.keyNotes.replace(/ · /g, ', '))}</p>` : ''}
           ${p.families && isPerfume ? `<p class="pdp__fams">Famille ${p.families.map(f => `<a href="/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join(' · ')}</p>` : ''}
           <p class="pdp__desc">${p.tagline}</p>
           ${p.ecrin && fmts.length > 1 ? '<p class="builder__step">1. Votre coffret</p>' : ''}
@@ -1988,7 +1988,7 @@
           ${isPerfume && sample ? `<button type="button" class="tlink pdp__try" id="try">Essayer d’abord : échantillon 2 ml, ${eur(sample.price)}</button>` : ''}
           <p class="pdp__small">${isPerfume ? `<b>Essayez-le avant de l’ouvrir.</b> Un 2 ml de ${esc(p.name)} accompagne chaque flacon ; s’il ne vous ressemble pas, renvoyez le flacon scellé, le retour est offert.` : p.setOf ? `<b>Une collection entière.</b> Chaque parfum de la collection en extrait 30 ml, réunis dans un même coffret.` : p.type === 'Bougie' ? `<b>Un objet de bibliothèque.</b> Son couvercle doré se repose sur le pot une fois la flamme éteinte, pour garder le parfum de la cire.` : pickF ? `<b>Composé par vous.</b> Choisissez vos extraits parmi les ${pickF} ml disponibles ; le coffret rouge et sa carte « Merry Christmas » les accompagnent.` : `<b>Valeur recréditée.</b> Après votre commande, saisissez le code <b>COFFRET40</b> au paiement d’un flacon 100 ml : 40&nbsp;€ déduits, une fois, pendant 30 jours, non cumulable avec un autre code.`}</p>
           <p class="pdp__small">Expédié sous 24 h ouvrées depuis Paris, livré ${eta()}.${p.type === 'Bougie' ? '' : ' Deux échantillons offerts avec chaque flacon.'}</p>
-          ${perf ? `<p class="pdp__by">Composé par <a href="#parfumeur">${esc(perf.name)}</a></p>` : ''}
+          ${perf ? `<p class="pdp__by">${p.type === 'Bougie' ? 'Confectionnée' : 'Composé'} par <a href="#parfumeur">${esc(perf.name)}</a>${p.type === 'Bougie' ? ' et dsm&#8209;firmenich' : ''}</p>` : ''}
           <div class="accordion">
             ${notes ? acc('Notes', `<dl class="notes-dl"><div><dt>Tête</dt><dd>${notes.tete}</dd></div><div><dt>Cœur</dt><dd>${notes.coeur}</dd></div><div><dt>Fond</dt><dd>${notes.fond}</dd></div></dl>`) : ''}
             ${isPerfume ? acc('Conseils d’utilisation', '<p>Un extrait se dépose, il ne se frotte pas. Deux ou trois vaporisations à vingt centimètres, sur le cou, les poignets ou les vêtements.</p>') : ''}

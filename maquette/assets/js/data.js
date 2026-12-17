@@ -96,7 +96,7 @@ const PERFUMERS = {
   },
   'coralie-spicher': {
     name: 'Coralie Spicher', role: 'Parfumeure · dsm-firmenich', image: 'coralie-spicher',
-    works: 'Vanilla Plum · Magnetic Flowers · Tonka Love',
+    works: 'Vanilla Plum · Magnetic Flowers · Tonka Love · Bougie Milky',
     quote: "J’aime l’idée que chaque parfum puisse être une vie que je n’ai pas vécue. C’est peut-être pour cela que je fais ce métier : pour en vivre mille.",
     bio: [
       "Depuis l’enfance, Coralie Spicher entretient une relation intime avec les odeurs. Son premier souvenir olfactif — l’herbe fraîchement coupée du jardin familial, à Genève — est resté fondateur et nourrit encore son lien profond à la nature et aux matières premières.",
@@ -321,7 +321,7 @@ const PRODUCTS = [
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
     gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
     formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
-    keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
+    keyNotes: 'Prune · Amande · Cuir · Lait · Ambre', perfumer: 'coralie-spicher',   // notes et parfumeure (Sabri, 17/12 : « confectionnée par Coralie Spicher et dsm-firmenich »)
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
     description: [
       "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
