@@ -1420,7 +1420,7 @@ body .s-hero--noel.is-clair .btn.btn--light, body.noel .s-hero--noel.is-clair .b
 @media (max-width: 800px) { .noel-offres__in { grid-template-columns: 1fr; } .noel-offres__o + .noel-offres__o { border-left: 0; border-top: 1px solid rgba(255,255,255,.25); } .noel-offres__o { padding: 20px 8px; } }
 .noel-offres__o b span { font: inherit; opacity: 1; }
 /* offre « bougie offerte » en pause (NOEL.bougie.offerte = false, Nolwenn 7/12) : deux offres sur la bande, la tuile 10 ml prend la hauteur de la bougie */
-@media (min-width: 801px) { .sans-bougie .noel-offres__in { grid-template-columns: repeat(2, 1fr); } .sans-bougie .noel-home__tile--offre { grid-row: span 2; } }
+@media (min-width: 801px) { .sans-bougie .noel-offres__in { grid-template-columns: repeat(2, 1fr); } }
 .story .prose .story__t { margin: 0 0 .9em; }
 
 /* 3/12 (Nolwenn) : « nouveau » à côté de Noël dans le menu, comme Skin Obsession */

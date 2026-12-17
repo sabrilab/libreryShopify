@@ -96,7 +96,7 @@ const PERFUMERS = {
   },
   'coralie-spicher': {
     name: 'Coralie Spicher', role: 'Parfumeure · dsm-firmenich', image: 'coralie-spicher',
-    works: 'Vanilla Plum · Magnetic Flowers · Tonka Love',
+    works: 'Vanilla Plum · Magnetic Flowers · Tonka Love · Bougie Milky',
     quote: "J’aime l’idée que chaque parfum puisse être une vie que je n’ai pas vécue. C’est peut-être pour cela que je fais ce métier : pour en vivre mille.",
     bio: [
       "Depuis l’enfance, Coralie Spicher entretient une relation intime avec les odeurs. Son premier souvenir olfactif — l’herbe fraîchement coupée du jardin familial, à Genève — est resté fondateur et nourrit encore son lien profond à la nature et aux matières premières.",
@@ -317,11 +317,11 @@ const PRODUCTS = [
   {
     // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
     // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
-    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true, paused: true,   // en pause (Bola, 8/12 : bougies invisibles pour le moment) ; retirer paused pour la remettre
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
-    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-salon'], // les images retenues par le fil bougie (2/12)
+    gallery: ['milky-studio', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-salon', 'milky-velours-flamme', 'milky-velours-ruban'], // images générées du 2/12 ; les 3 non retenues ajoutées (Sabri, 17/12), jamais les photos téléphone
     formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
-    keyNotes: 'Pot en verre mat, couvercle doré gravé du blason',
+    keyNotes: 'Lait · Prune · Amande · Ambre', perfumer: 'coralie-spicher',   // notes (Rafiq et Nolwenn, 17/12 : sans le cuir) et parfumeure (Sabri, 17/12 : « confectionnée par Coralie Spicher et dsm-firmenich »)
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
     description: [
       "Milky ouvre le chapitre des bougies LIBRERY : un pot de verre au ton lacté, son couvercle doré gravé du blason de la maison.",
