@@ -62,7 +62,7 @@ const SOON_FMT = {
    (Shopify : variante « 10 ml » à 0 en stock = « En janvier »).
    Offert : un 10 ml au choix dès NOEL.seuil € d'achat (attribut « 10 ml offert » de la commande). */
 const NOEL = { on: true, seuil: 150, fin: '2026-12-31',
-  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 45, seuil: 300, offerte: false },   // offerte: false = offre « bougie offerte » masquée partout (Nolwenn, 7/12 : pas encore en stock) ; remettre true pour la réafficher
+  coffret: 'coffret-noel', bougie: { name: 'La bougie Milky', handle: 'bougie-milky', price: 49, seuil: 300, offerte: false },   // offerte: false = offre « bougie offerte » masquée partout (Nolwenn, 7/12 : pas encore en stock) ; remettre true pour la réafficher
   code: 'CHRISTMAS10', remise: 10 };   // offres de Noël (Bola et Nolwenn, 3/12) : −10 % avec le code, 10 ml offert dès `seuil`, bougie offerte dès `bougie.seuil` dans la limite des stocks
 // Les quatre 10 ml disponibles (photos de Rafiq, 28/11) ; les autres arrivent en janvier
 const DIX_ML_DISPO = ['vanilla-plum', 'magnetic-flowers', 'tonka-love', 'hot-sand'];
@@ -320,7 +320,7 @@ const PRODUCTS = [
     handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
     gallery: ['milky-studio', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-salon', 'milky-velours-flamme', 'milky-velours-ruban'], // images générées du 2/12 ; les 3 non retenues ajoutées (Sabri, 17/12), jamais les photos téléphone
-    formats: [{ id: 'bougie', label: 'Bougie', price: 45 }],   // 45 € (Bola, 3/12)
+    formats: [{ id: 'bougie', label: 'Bougie', price: 49 }],   // 49 € (Sabri, 18/12 ; 45 € avant)
     keyNotes: 'Lait · Prune · Amande · Ambre', perfumer: 'coralie-spicher',   // notes (Rafiq et Nolwenn, 17/12 : sans le cuir) et parfumeure (Sabri, 17/12 : « confectionnée par Coralie Spicher et dsm-firmenich »)
     tagline: 'Un récit LIBRERY qui quitte la peau pour habiter la pièce.',
     description: [
