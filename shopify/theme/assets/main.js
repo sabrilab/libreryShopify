@@ -123,13 +123,13 @@
                     <a href="/collections/summer-vibes">Summer <em>Vibes</em></a>
                     <a href="/collections/coffrets">Coffrets</a>
                     <a href="/collections/travel-size">Travel Size<small>30 ml · 10 ml</small></a>
-                    ${COLLECTIONS.bougies && !COLLECTIONS.bougies.hidden ? '<a href="/collections/bougies">Bougies<small>bientôt</small></a>' : ''}
                     <a href="/pages/bibliotheque">Tous les parfums</a></div>
                   <div class="mega__col"><span class="ui">Choisir</span>
                     <a href="/pages/portrait-olfactif">Portrait olfactif</a>
                     <a href="/products/coffret-decouverte">Coffret Découverte</a>
                     <a href="/pages/offrir">Offrir</a>
-                    <a href="${CATALOGUE_URL}">Le catalogue</a></div>
+                    <a href="${CATALOGUE_URL}">Le catalogue</a>
+                    <a href="/collections/bougies">Bougie parfumée<small>nouveau</small></a></div>
                   <div class="mega__col"><span class="ui">Familles</span>
                     ${Object.keys(FAMILIES).map(f => `<a href="/pages/bibliotheque?famille=${encodeURIComponent(f)}#familles">${f}</a>`).join('')}</div>
                 </div>
@@ -159,6 +159,7 @@
             <a href="/collections/travel-size">Travel Size</a>
             <a href="/pages/bibliotheque#familles">Par famille olfactive</a>
             <a href="/pages/portrait-olfactif">Portrait olfactif</a>
+            <a href="/collections/bougies">Bougie parfumée</a>
           </div>
           ${noel ? '<a href="/pages/offres-noel">Les offres de Noël<small class="nav__new">nouveau</small></a>' : ''}
           <a href="/pages/preface">Préface</a>
@@ -226,6 +227,7 @@
             <li><a href="/collections/summer-vibes">Summer Vibes</a></li>
             <li><a href="/collections/coffrets">Coffrets</a></li>
             <li><a href="/collections/travel-size">Travel Size</a></li>
+            <li><a href="/collections/bougies">Bougie parfumée</a></li>
             <li><a href="/pages/bibliotheque#familles">Par famille</a></li></ul></div>
           <div><h4>La maison</h4><ul>
             <li><a href="/pages/preface">La Préface</a></li>
@@ -1082,7 +1084,7 @@
           <div><h2 class="h2">Être prévenu de la sortie</h2><p>Un e-mail, le jour où ce chapitre s’ouvre.</p></div>
           <form class="field-line" data-news><input type="email" required placeholder="Votre adresse e-mail" aria-label="E-mail"><button>M’inscrire</button></form></div></section>` : ''}
       ${items.length ? `<section class="block"><div class="wrap">
-          <div class="row-head"><div><h2 class="h2">Les parfums</h2></div><span class="ui muted">${items.length} ${items.length > 1 ? 'créations' : 'création'}</span></div>
+          <div class="row-head"><div><h2 class="h2">${col.gridTitle || 'Les parfums'}</h2></div><span class="ui muted">${items.length} ${items.length > 1 ? 'créations' : 'création'}</span></div>
           <div class="grid">${items.map(card).join('')}${tileInGrid ? trialTile() : ''}</div></div></section>` : ''}
       ${travelHTML}
       ${col.mosaic ? `<section class="${ANIMATIONS ? 'ed-sec' : 'block block--tight'}"><div class="wrap">${mosaic(key)}</div></section>` : ''}

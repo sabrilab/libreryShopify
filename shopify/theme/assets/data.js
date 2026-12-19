@@ -317,7 +317,7 @@ const PRODUCTS = [
   {
     // Bougie Milky (photos de Nolwenn du 2/12) : packshot studio comme les flacons, puis la bougie allumée sur velours et le salon le soir (Seedream 5.5 depuis les vraies photos), retenus le 2/12.
     // Prix : NOEL.bougie.price. Shopify : produit « bougie-milky ».
-    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée', collection: 'bougies', type: 'Bougie', exclusive: true,
+    handle: 'bougie-milky', name: 'Bougie Milky', subtitle: 'Bougie parfumée · 180 g', collection: 'bougies', type: 'Bougie', exclusive: true,   // 180 g (Rafiq, 19/12)
     card: 'milky-studio', scene: 'milky-velours-allumee', photoFirst: true,
     gallery: ['milky-studio', 'milky-velours-allumee', 'milky-velours-fermee', 'milky-salon', 'milky-velours-flamme', 'milky-velours-ruban'], // images générées du 2/12 ; les 3 non retenues ajoutées (Sabri, 17/12), jamais les photos téléphone
     formats: [{ id: 'bougie', label: 'Bougie', price: 49 }],   // 49 € (Sabri, 18/12 ; 45 € avant)
@@ -411,11 +411,12 @@ const COLLECTIONS = {
     intro: ["Chaque parfum LIBRERY existe en 30 ml, et désormais en 10 ml : de quoi glisser son extrait dans un sac, une poche de manteau ou une valise, et le garder près de soi toute la journée."],
     chapters: []
   },
+  /* Bougies parfumées (Sabri, 19/12 : entrée « Bougies parfumées » du menu, un petit catalogue). Shopify : collection « bougies » publiée */
   'bougies': {
-    title: 'Bougies', number: '—', chapter: 'Chapitre à venir', kicker: 'Bientôt',
-    hero: 'hero-collection', soon: true, hidden: true, // en pause en attendant les photos (12/10) ; Shopify : collection dépubliée + redirection d'URL
-    epigraph: 'Un nouveau chapitre s’écrit.',
-    intro: ["Les récits LIBRERY s’apprêtent à quitter la peau pour habiter l’espace. Inscrivez-vous pour être parmi les premiers à les découvrir."],
+    title: 'Bougies parfumées', number: '—', chapter: 'Un nouveau chapitre', kicker: 'Bougies', gridTitle: 'Les bougies',
+    hero: 'milky-salon',
+    epigraph: 'Les récits LIBRERY quittent la peau pour habiter la pièce.',
+    intro: ["Coulées dans un pot de verre au ton lacté et coiffées d’un couvercle doré gravé du blason de la maison, nos bougies prolongent le soir comme une page qu’on ne referme pas. Fermées, elles se posent sur une étagère comme un objet de bibliothèque."],
     chapters: []
   }
 };
